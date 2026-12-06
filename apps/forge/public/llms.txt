@@ -1,8 +1,10 @@
 # AsterForge
 
-> Shared runtime foundation and infrastructure kernel for Aster services.
-> Forge owns reusable runtime mechanics; products own business rules,
-> permissions, and product-specific migrations.
+> AsterCommunity's shared Rust service kernel. Product-neutral crates for
+> storage, auth, mail, background tasks, runtime lifecycle and transport,
+> used by AsterDrive, AsterYggdrasil and other Aster services.
+> Forge owns reusable mechanisms; products own business rules,
+> permissions, and their own migrations.
 
 ## Links
 
@@ -10,7 +12,8 @@
 - [首页（中文）](https://forge.astercosm.com/zh/)
 - [Documentation (EN)](https://forge.docs.astercosm.com/en/)
 - [文档（中文）](https://forge.docs.astercosm.com/)
-- [Rust API reference](https://forge.docs.astercosm.com/crates/rustdoc/)
+- [Crate overview (integration guides and docs.rs API references)](https://forge.docs.astercosm.com/en/crates/)
+- [RFCs: crate layers (0001), crate test plans (0002), TLS backends (0003)](https://forge.docs.astercosm.com/en/rfcs/)
 - [New project integration guide](https://forge.docs.astercosm.com/guide/new-project-integration)
 - [Integration principles](https://forge.docs.astercosm.com/guide/integration-principles)
 - [Reference projects](https://forge.docs.astercosm.com/guide/reference-projects)

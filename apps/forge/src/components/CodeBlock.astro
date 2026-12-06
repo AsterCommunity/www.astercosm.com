@@ -4,10 +4,12 @@ import type { CodeLine } from "@/i18n/code";
 interface Props {
 	lines: CodeLine[];
 	label?: string;
+	/** 卡片里的单行样例：更小的字号与内边距 */
+	compact?: boolean;
 	class?: string;
 }
 
-const { lines, label, class: className } = Astro.props;
+const { lines, label, compact = false, class: className } = Astro.props;
 
 const escapeHtml = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -31,7 +33,10 @@ const html = lines
 
 <pre
 	class:list={[
-		"code-panel overflow-x-auto rounded-xl p-5 font-mono text-[13px] leading-relaxed",
+		"code-panel overflow-x-auto font-mono leading-relaxed",
+		compact
+			? "rounded-lg p-3.5 text-xs whitespace-pre-wrap break-words"
+			: "rounded-xl p-5 text-[13px]",
 		className,
 	]}
 	tabindex="0"

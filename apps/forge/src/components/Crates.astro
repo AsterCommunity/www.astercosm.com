@@ -1,5 +1,5 @@
 ---
-import { crateGroups, DOCS_URL, type Lang, t } from "@/i18n/ui";
+import { crateLayers, docsUrl, type Lang, type LayerKey, t } from "@/i18n/ui";
 
 interface Props {
 	lang: Lang;
@@ -9,20 +9,17 @@ const { lang } = Astro.props;
 const m = t(lang);
 
 /**
- * 组件链接指向 rustdoc 的真实 crate 页面（/crates/rustdoc/<crate>/），
- * 而不是文档站的 /crates/<crate>——后者只有中文版，且讲的是用法不是 API。
- * rustdoc 由 docs 构建脚本 publish-rustdoc.mjs 生成，路径稳定。
+ * crate 链接指向文档站的接入指南页（/crates/<crate>/，英文站在 /en/ 下），与 README
+ * 的 crate 表一致；没有指南页的 crate 退回 docs.rs。文档站已不再自建 rustdoc
+ * （API 参考在 docs.rs），旧的 /crates/rustdoc/<crate>/ 路径已 404。
  */
-const crateDocUrl = (name: string) => `${DOCS_URL}/crates/rustdoc/${name}/`;
+const crateUrl = (item: { name: string; guide: boolean }) =>
+	item.guide
+		? docsUrl(lang, `/crates/${item.name}/`)
+		: `https://docs.rs/${item.name}`;
 
-const groups = [
-	{ key: "runtime", items: crateGroups.runtime.items },
-	{ key: "web", items: crateGroups.web.items },
-	{ key: "data", items: crateGroups.data.items },
-	{ key: "storage", items: crateGroups.storage.items },
-	{ key: "utilities", items: crateGroups.utilities.items },
-	{ key: "auth", items: crateGroups.auth.items },
-] as const;
+/** L0 最多，整行铺开分栏；L1–L3 三栏并排 */
+const upper: LayerKey[] = ["l1", "l2", "l3"];
 ---
 
 <section id="crates" class="scroll-mt-16 bg-surface-2">
@@ -38,7 +35,7 @@ const groups = [
 			<div>
 				<p class="leading-relaxed text-muted-foreground">{m.crates.body}</p>
 				<a
-					href={`${DOCS_URL}/crates/rustdoc/`}
+					href={docsUrl(lang, "/crates/")}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="mt-5 inline-flex items-center gap-1.5 text-sm text-primary transition-opacity hover:opacity-80"
@@ -49,31 +46,57 @@ const groups = [
 			</div>
 		</div>
 
-		{/* 目录按 README 的 Areas 分组，名字与数量取自 Cargo.toml workspace；stagger 入场 */}
-		<div class="reveal-stagger mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
-			{
-				groups.map((group) => (
-					<div data-reveal class="min-w-0">
-						<h3 class="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-							{m.crates.groups[group.key]}
-						</h3>
-						<ul class="mt-4 space-y-2">
-							{group.items.map((item) => (
-								<li>
-									<a
-										href={crateDocUrl(item.name)}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="block font-mono text-[13px] break-all text-foreground transition-colors hover:text-primary"
-									>
-										{item.name}
-									</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				))
-			}
+		{/* 目录按 RFC 0001 的层分组，名字与层取自 Cargo.toml；stagger 入场 */}
+		<div class="reveal-stagger mt-14 space-y-12">
+			<div data-reveal class="min-w-0">
+				<h3 class="font-mono text-xs tracking-wide text-muted-foreground uppercase">
+					{m.crates.layers.l0.title}
+				</h3>
+				<p class="mt-2 max-w-3xl text-sm text-faint-foreground">{m.crates.layers.l0.body}</p>
+				<ul class="mt-4 gap-x-10 sm:columns-2 xl:columns-3">
+					{
+						crateLayers.l0.map((item) => (
+							<li class="break-inside-avoid pb-2">
+								<a
+									href={crateUrl(item)}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="block font-mono text-[13px] break-all text-foreground transition-colors hover:text-primary"
+								>
+									{item.name}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+				{
+					upper.map((key) => (
+						<div data-reveal class="min-w-0">
+							<h3 class="font-mono text-xs tracking-wide text-muted-foreground uppercase">
+								{m.crates.layers[key].title}
+							</h3>
+							<p class="mt-2 text-sm text-faint-foreground">{m.crates.layers[key].body}</p>
+							<ul class="mt-4 space-y-2">
+								{crateLayers[key].map((item) => (
+									<li>
+										<a
+											href={crateUrl(item)}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="block font-mono text-[13px] break-all text-foreground transition-colors hover:text-primary"
+										>
+											{item.name}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
 		</div>
 	</div>
 </section>
