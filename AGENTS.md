@@ -76,7 +76,10 @@ app 差异：
   `docs/.vitepress/theme/custom.css` 色板（青 teal + 琥珀 amber，墨绿黑底）。
   **不共用 `packages/tokens` 的 D9 蓝**——那是 AsterDrive 的色板，与 Forge 自己的标识
   冲突。物料例外：库没有 UI，其原生物料是代码与 crate 目录，代码样例在
-  `src/i18n/code.ts`（事实源为 Forge 仓库 README，token 手工标注，不跑高亮器）。
+  `src/i18n/code.ts`（事实源为 Forge 仓库 README 与服务模板，token 手工标注，不跑高亮器）。
+  crate 链接指向文档站接入指南页（`/crates/<crate>/`，无指南页的退回 docs.rs）；
+  文档站已不自建 rustdoc，别再链 `/crates/rustdoc/<crate>/`。版本号只出现在折叠线以下的
+  代码样例里。
 - **apps/acme**：视觉 token 与 drive/gate 同源——`@astercosm/tokens` 的 D9 色板，
   不设站内 tokens.css，不发明色值；代码块高亮色从 D9 蓝推导（hue 258–260 及近邻，
   锚点取 dark `--primary`，见 `src/styles/global.css` 注释）。物料例外同 forge：
@@ -129,13 +132,13 @@ AsterDrive 前端更新后 `bun run capture:scenes -- --binary /path/to/aster_dr
 
 ### apps/forge（来源：AsterForge 主仓库）
 
-| 本站路径                           | 来源                                                                                         |
-| ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| `apps/forge/public/favicon.svg`    | `docs/public/favicon.svg`（Forge 自有标识：青 + 琥珀，墨绿黑底）                             |
-| `apps/forge/src/styles/tokens.css` | `docs/.vitepress/theme/custom.css` 的品牌色板（hex→oklch 换算，文件头保留原值）              |
-| `apps/forge/src/i18n/code.ts`      | 仓库 README 的入口示例与 `cargo generate` 命令（逐 token 手工标注）                          |
-| `apps/forge/src/i18n/ui.ts`        | crate 目录取自 `Cargo.toml` workspace members（34 个）；分组沿用 README 的 Areas 口径        |
-| `apps/forge/public/og.svg`、`.png` | 自绘：复用 `docs/public/favicon.svg` 的标识形状与品牌色，PNG 由 `rsvg-convert` 渲染 1200×630 |
+| 本站路径                           | 来源                                                                                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/forge/public/favicon.svg`    | `docs/public/favicon.svg`（Forge 自有标识：青 + 琥珀，墨绿黑底）                                                                                                                                  |
+| `apps/forge/src/styles/tokens.css` | `docs/.vitepress/theme/custom.css` 的品牌色板（hex→oklch 换算，文件头保留原值；文档站已迁 Starlight，现行样式在 `docs/src/styles/custom.css`）                                                    |
+| `apps/forge/src/i18n/code.ts`      | 服务模板 `src/runtime/assembly.rs` 的入口、README「Getting started」三段与「约定」卡片的单行物料（逐 token 手工标注，来源写在文件头）                                                             |
+| `apps/forge/src/i18n/ui.ts`        | crate 目录取自 `Cargo.toml` workspace members（37 个），按各 crate `[package.metadata.aster-forge] layer` 分 L0–L3（RFC 0001）；约定一节对照 CHANGELOG、RFC 0001–0003 与 AGENTS.md「Error types」 |
+| `apps/forge/public/og.svg`、`.png` | 自绘：复用 `docs/public/favicon.svg` 的标识形状与品牌色，PNG 由 `rsvg-convert` 渲染 1200×630                                                                                                      |
 
 ### apps/acme（来源：AsterACME 主仓库）
 

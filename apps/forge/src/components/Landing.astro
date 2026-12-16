@@ -1,5 +1,6 @@
 ---
 import Boundary from "@/components/Boundary.astro";
+import Conventions from "@/components/Conventions.astro";
 import Crates from "@/components/Crates.astro";
 import Cta from "@/components/Cta.astro";
 import Footer from "@/components/Footer.astro";
@@ -22,6 +23,7 @@ const { lang } = Astro.props;
 	<main id="main">
 		<Hero lang={lang} />
 		<Crates lang={lang} />
+		<Conventions lang={lang} />
 		<Boundary lang={lang} />
 		<Start lang={lang} />
 		<Reference lang={lang} />
