@@ -181,14 +181,6 @@ const en = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterGate",
-						tagline:
-							"Self-hosted identity and authorization platform: accounts, organizations, and OAuth/OIDC for the services you run. In active development.",
-						href: ASTERGATE_URL,
-						site: GATE_URL,
-						tech: "Rust",
-					},
-					{
 						name: "AsterACME",
 						tagline:
 							"Rust ACME client and CLI: the full certificate lifecycle — issue, renew, deploy, revoke — against real CAs today.",
@@ -197,17 +189,25 @@ const en = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterPulse",
-						tagline: "A distributed uptime monitoring system.",
-						href: "https://github.com/AsterCommunity/AsterPulse",
-						tech: "Rust",
-					},
-					{
 						name: "AsterYggdrasil",
 						tagline:
 							"Self-hosted Minecraft skin site and Yggdrasil/authlib-injector authentication server.",
 						href: "https://github.com/AsterCommunity/AsterYggdrasil",
 						site: YGGDRASIL_SITE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterGate",
+						tagline:
+							"Self-hosted identity and authorization platform: accounts, organizations, and OAuth/OIDC for the services you run. In active development.",
+						href: ASTERGATE_URL,
+						site: GATE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterPulse",
+						tagline: "A distributed uptime monitoring system.",
+						href: "https://github.com/AsterCommunity/AsterPulse",
 						tech: "Rust",
 					},
 					{
@@ -574,14 +574,6 @@ const zh: Messages = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterGate",
-						tagline:
-							"自托管身份与授权平台：为你运行的服务提供账号、组织与 OAuth/OIDC。正在积极构建中",
-						href: ASTERGATE_URL,
-						site: GATE_URL,
-						tech: "Rust",
-					},
-					{
 						name: "AsterACME",
 						tagline:
 							"Rust ACME 客户端与 CLI：签发、续期、部署、吊销，证书全生命周期今天就能对接真实 CA",
@@ -590,17 +582,25 @@ const zh: Messages = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterPulse",
-						tagline: "分布式可用性监控系统",
-						href: "https://github.com/AsterCommunity/AsterPulse",
-						tech: "Rust",
-					},
-					{
 						name: "AsterYggdrasil",
 						tagline:
 							"自托管 Minecraft 皮肤站与 Yggdrasil/authlib-injector 认证服务器",
 						href: "https://github.com/AsterCommunity/AsterYggdrasil",
 						site: YGGDRASIL_SITE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterGate",
+						tagline:
+							"自托管身份与授权平台：为你运行的服务提供账号、组织与 OAuth/OIDC。正在积极构建中",
+						href: ASTERGATE_URL,
+						site: GATE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterPulse",
+						tagline: "分布式可用性监控系统",
+						href: "https://github.com/AsterCommunity/AsterPulse",
 						tech: "Rust",
 					},
 					{
