@@ -13,23 +13,43 @@ const { lang } = Astro.props;
 const m = t(lang);
 const heroLight = lang === "zh" ? heroLightZh : heroLightEn;
 const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
+
+// 打字机：逐字拆 span，纯 CSS 按 --i 依次显形；中文每字比英文稍慢
+const stepMs = lang === "zh" ? 58 : 38;
+const words = m.hero.title.split(" ").map((word) => [...word]);
+let charIndex = 0;
+const typedWords = words.map((chars) =>
+	chars.map((ch) => ({ ch, i: charIndex++ })),
+);
+const totalMs = charIndex * stepMs;
 ---
 
 <section class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28">
-	<div class="mx-auto max-w-4xl text-center">
+	<div class="mx-auto max-w-4xl text-center" style={`--tw-step: ${stepMs}ms; --tw-total: ${totalMs}ms;`}>
 		<h1
 			class="text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
 		>
-			{m.hero.title}
+			{
+				typedWords.map((chars, wi) => (
+					<>
+						{wi > 0 && " "}
+						<span class="tw-word">
+							{chars.map(({ ch, i }) => (
+								<span class="tw-char" style={`--i: ${i}`}>
+									{ch}
+								</span>
+							))}
+						</span>
+					</>
+				))
+			}
 		</h1>
 		<p
-			class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
+			class="float-up mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
 		>
 			{m.hero.subtitle}
 		</p>
-		<div
-			class="mt-10 flex flex-wrap items-center justify-center gap-3"
-		>
+		<div class="float-up float-up-2 mt-10 flex flex-wrap items-center justify-center gap-3">
 			<a
 				href={docsUrl(lang, "/start/quick-trial/")}
 				class="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
