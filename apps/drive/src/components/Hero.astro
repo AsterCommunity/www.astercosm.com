@@ -16,28 +16,51 @@ const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 ---
 
 <section class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28">
-	<div class="mx-auto max-w-3xl text-center">
+	<div class="mx-auto max-w-4xl text-center">
 		<h1
-			class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+			class="hero-title text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
 		>
 			{m.hero.title}
 		</h1>
-		<p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+		<p
+			class="hero-fade mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
+			style="animation-delay: 220ms"
+		>
 			{m.hero.subtitle}
 		</p>
-		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+		<div
+			class="hero-fade mt-10 flex flex-wrap items-center justify-center gap-3"
+			style="animation-delay: 340ms"
+		>
 			<a
 				href={docsUrl(lang, "/start/quick-trial/")}
-				class="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+				class="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
 			>
 				{m.hero.primaryCta}
+				<svg
+					width="15"
+					height="15"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M5 12h14" />
+					<path d="m12 5 7 7-7 7" />
+				</svg>
 			</a>
 			<a
 				href={GITHUB_URL}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex h-11 items-center rounded-lg bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				class="inline-flex h-12 items-center gap-2 rounded-full bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 			>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+				</svg>
 				{m.hero.secondaryCta}
 			</a>
 		</div>
@@ -45,7 +68,7 @@ const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 
 	{/* 第一眼就要看到产品长什么样：全宽真实截图，底部 fade 融入背景。
 	    亮主题用亮色面板截图，暗主题用 D9 暖夜色实拍（沙盒实例截取） */}
-	<div class="hero-rise relative mt-16">
+	<div class="hero-shot relative mt-16 lg:mt-20">
 		<div
 			class="overflow-hidden rounded-t-2xl [mask-image:linear-gradient(to_bottom,black_72%,transparent)] [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.18))] dark:[filter:drop-shadow(0_24px_56px_rgba(0,0,0,0.55))]"
 		>

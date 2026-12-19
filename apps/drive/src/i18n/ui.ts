@@ -37,11 +37,12 @@ const en = {
 		toggleTheme: "Toggle color theme",
 		toggleLang: "切换到中文",
 		skipToContent: "Skip to content",
+		menu: "Navigation menu",
 	},
 	hero: {
 		title: "Your files. Your storage. Your rules.",
 		subtitle:
-			"AsterDrive is a self-hosted file service for small teams — upload, organize, and share with confidence, connect the tools you already use, and decide exactly where every file lives.",
+			"AsterDrive is a self-hosted file service for small teams: upload, organize, and share files, connect the tools you already use, and decide where every file lives.",
 		primaryCta: "Quick start",
 		secondaryCta: "Star on GitHub",
 		screenshotAlt: "AsterDrive web panel screenshot",
@@ -51,11 +52,11 @@ const en = {
 		items: [
 			{
 				title: "Storage control",
-				body: "Route uploads to local disk, S3-compatible buckets, Azure Blob, Tencent COS, Alibaba OSS, Huawei OBS, Qiniu Kodo, OneDrive, Google Drive, SFTP, or remote follower nodes — by user, team, and file size. Policies decide where bytes live; you decide the policies.",
+				body: "Route uploads to local disk, S3-compatible buckets, Azure Blob, Tencent COS, Alibaba OSS, Huawei OBS, Qiniu Kodo, OneDrive, Google Drive, SFTP, or remote follower nodes — by user, team, and file size. Policies decide where bytes live.",
 			},
 			{
 				title: "Large files, first class",
-				body: "Direct, resumable chunked, presigned, and multipart uploads. The backend negotiates the right path by policy and object size instead of forcing every file through one funnel.",
+				body: "Direct, resumable chunked, presigned, and multipart uploads. The backend picks the path by policy and object size, instead of forcing every file through one funnel.",
 			},
 			{
 				title: "Operations built in",
@@ -66,13 +67,13 @@ const en = {
 	connectors: {
 		title: "{count} backends, one contract",
 		subtitle:
-			"Every storage backend implements the same connector contract: descriptor-driven admin UI, versioned typed config, encrypted credentials. Adding a provider no longer means forking the core.",
+			"Every storage backend implements the same connector contract: a descriptor-driven admin UI, versioned typed config, and encrypted credentials. Adding a provider doesn't mean forking the core.",
 		docsCta: "Storage backend guides",
 	},
 	coverage: {
 		title: "One install, the whole workflow",
 		subtitle:
-			"The complete drive workflow out of the box — no plugin marketplace required.",
+			"The whole drive workflow out of the box, without a plugin marketplace.",
 		groups: [
 			{
 				title: "File management",
@@ -124,7 +125,7 @@ const en = {
 	deploy: {
 		title: "From zero to drive in three commands",
 		subtitle:
-			"One container, embedded frontend, SQLite out of the box. PostgreSQL or MySQL when you grow. Kubernetes and Helm charts when you grow a lot.",
+			"One container, embedded frontend, SQLite out of the box. PostgreSQL or MySQL when you grow. Kubernetes and Helm charts when you outgrow that.",
 		dockerCta: "Docker deployment guide",
 		k8sCta: "Kubernetes & Helm",
 	},
@@ -155,8 +156,7 @@ const en = {
 			"Spin up a local trial in minutes. Keep it because it stays out of your way.",
 		primary: "Quick start",
 		secondary: "Read the docs",
-		license:
-			"Free and open source under MIT OR Apache-2.0 — read the code, modify it, run it anywhere. No vendor lock-in, ever.",
+		license: "MIT OR Apache-2.0. Read the code, modify it, run it anywhere.",
 	},
 	footer: {
 		tagline: "Self-hosted file service for small teams.",
@@ -173,7 +173,7 @@ const en = {
 		license: "MIT OR Apache-2.0",
 		copyright: "© 2026 AsterCosmos & AptS:1547",
 		licenseNotice:
-			"Code: Apache 2.0 · Content: CC-BY 4.0 · Brand: all rights reserved",
+			"Code: MIT OR Apache-2.0 · Content: CC-BY 4.0 · Brand: all rights reserved",
 	},
 };
 
@@ -196,11 +196,12 @@ const zh: Messages = {
 		toggleTheme: "切换颜色主题",
 		toggleLang: "Switch to English",
 		skipToContent: "跳到正文",
+		menu: "导航菜单",
 	},
 	hero: {
 		title: "文件归你，存储归你，规矩也归你",
 		subtitle:
-			"AsterDrive 是小团队的自托管文件服务——安心上传、整理和分享，接上你已经在用的工具，并且由你决定每个文件存在哪里",
+			"AsterDrive 是小团队的自托管文件服务：上传、整理、分享文件，接上你已经在用的工具，每个文件存在哪里由你决定",
 		primaryCta: "快速开始",
 		secondaryCta: "GitHub 加星",
 		screenshotAlt: "AsterDrive Web 面板截图",
@@ -210,27 +211,27 @@ const zh: Messages = {
 		items: [
 			{
 				title: "存储控制",
-				body: "按用户、团队和文件大小，把上传路由到本机磁盘、S3 兼容存储、Azure Blob、腾讯云 COS、阿里云 OSS、华为云 OBS、七牛 Kodo、OneDrive、Google Drive、SFTP 或远程从节点。策略决定字节的落点，你决定策略",
+				body: "按用户、团队和文件大小，把上传路由到本机磁盘、S3 兼容存储、Azure Blob、腾讯云 COS、阿里云 OSS、华为云 OBS、七牛 Kodo、OneDrive、Google Drive、SFTP 或远程从节点。策略决定字节的落点",
 			},
 			{
 				title: "大文件是一等公民",
-				body: "直连、断点续传分块、预签名和 multipart 上传。后端按策略和对象大小协商最合适的路径，而不是把所有文件挤进同一条管道",
+				body: "直连、断点续传分块、预签名和 multipart 上传。后端按策略和对象大小选择路径，不必把所有文件挤进同一条管道",
 			},
 			{
 				title: "运维内生",
-				body: "健康端点、审计日志、后台任务记录、存储连接测试、doctor 诊断和迁移命令都是一等功能——因为跑这套系统的人是你自己",
+				body: "健康端点、审计日志、后台任务记录、存储连接测试、doctor 诊断和迁移命令都是一等功能，因为跑这套系统的人是你自己",
 			},
 		],
 	},
 	connectors: {
 		title: "{count} 个后端，一个契约",
 		subtitle:
-			"每个存储后端实现同一套 connector 契约：descriptor 驱动的管理界面、版本化类型配置、加密凭据。新增 provider 不再需要改动核心",
+			"每个存储后端实现同一套 connector 契约：descriptor 驱动的管理界面、版本化类型配置、加密凭据。新增 provider 不必改动核心",
 		docsCta: "存储后端指南",
 	},
 	coverage: {
 		title: "一次部署，覆盖整个文件工作流",
-		subtitle: "完整的文件工作流开箱即有——不用逛插件市场",
+		subtitle: "完整的文件工作流开箱即有，不用逛插件市场",
 		groups: [
 			{
 				title: "文件管理",
@@ -282,7 +283,7 @@ const zh: Messages = {
 	deploy: {
 		title: "三条命令，从零到网盘",
 		subtitle:
-			"一个容器，内嵌前端，SQLite 开箱即用。长大了换 PostgreSQL 或 MySQL。长很大还有 Kubernetes 和 Helm chart",
+			"一个容器，内嵌前端，SQLite 开箱即用。长大了换 PostgreSQL 或 MySQL。规模再大还有 Kubernetes 和 Helm chart",
 		dockerCta: "Docker 部署指南",
 		k8sCta: "Kubernetes 与 Helm",
 	},
@@ -312,8 +313,7 @@ const zh: Messages = {
 		subtitle: "几分钟起一个本地试用。留下它，因为它不碍事",
 		primary: "快速开始",
 		secondary: "阅读文档",
-		license:
-			"MIT OR Apache-2.0 双许可的自由开源软件——代码可读、可改、可部署在任何地方，永远没有厂商锁定",
+		license: "MIT OR Apache-2.0 双许可：代码可读、可改，部署在任何地方",
 	},
 	footer: {
 		tagline: "小团队的自托管文件服务",
@@ -329,7 +329,8 @@ const zh: Messages = {
 		security: "安全",
 		license: "MIT OR Apache-2.0",
 		copyright: "© 2026 AsterCosmos & AptS:1547",
-		licenseNotice: "代码：Apache 2.0 · 内容：CC-BY 4.0 · 品牌：保留所有权利",
+		licenseNotice:
+			"代码：MIT OR Apache-2.0 · 内容：CC-BY 4.0 · 品牌：保留所有权利",
 	},
 };
 
