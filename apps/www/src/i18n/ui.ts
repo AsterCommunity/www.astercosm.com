@@ -371,7 +371,7 @@ const en = {
 			"ESAP keeps characters, timelines, worldbuilding, and creative archives. AsterCosmos keeps engineering projects, running systems, and technical entry points. They share membership while preserving separate public identities.",
 		pillars: [
 			{
-				heading: "ESAP",
+				heading: "The ESAP Project",
 				subheading: "Creative archive",
 				body: "Characters, timelines, worldbuilding.",
 				cta: "Visit WeAreESAP",
@@ -757,7 +757,7 @@ const zh: Messages = {
 			"ESAP 保存角色、时间线、世界构建和创作档案；AsterCosmos 保存工程项目、运行系统和技术入口。它们共享成员关系，但保留各自的公开身份",
 		pillars: [
 			{
-				heading: "ESAP",
+				heading: "The ESAP Project",
 				subheading: "创作档案",
 				body: "角色、时间线、世界构建",
 				cta: "访问 WeAreESAP",

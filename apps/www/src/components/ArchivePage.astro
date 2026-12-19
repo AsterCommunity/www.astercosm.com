@@ -11,41 +11,68 @@ const { lang } = Astro.props;
 const m = t(lang);
 const a = m.archive;
 
-/* ESAP 粉 / AsterCosmos 蓝：两个同级组织的对照卡 */
-const pillarAccents = ["border-esap-pink", "border-esap-blue"] as const;
-
 /* ESAP 站实拍只有 dark 版（其标志性观感），亮暗主题同用 */
 const esapShot = lang === "zh" ? esapDarkZh : esapDarkEn;
+
+const pillarIcons = ["/brand/esap.svg", "/favicon.svg"] as const;
 ---
 
-<section class="mx-auto max-w-6xl px-6 pt-20 pb-24 lg:pt-24">
+<section class="mx-auto max-w-6xl px-6 pt-20 pb-16 lg:pt-28">
 	<header class="max-w-3xl">
-		<p class="font-mono text-sm text-esap-pink-strong">{a.kicker}</p>
-		<h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+		<h1
+			class="hero-title text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
+		>
 			{a.title}
 		</h1>
-		<p class="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+		<p class="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
 			{a.description}
 		</p>
 	</header>
+</section>
 
-	<div data-reveal class="mt-14 grid gap-px overflow-hidden rounded-2xl bg-border sm:grid-cols-2">
+<section class="mx-auto max-w-6xl px-6 pb-20 lg:pb-24">
+	<div data-reveal class="reveal-stagger grid gap-4 sm:grid-cols-2">
 		{
 			a.pillars.map((pillar, i) => (
-				<div class={`border-t-2 bg-surface-3 p-7 ${pillarAccents[i]}`}>
-					<p class="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-						{pillar.subheading}
+				<div data-reveal class="flex flex-col rounded-2xl bg-surface-2 p-7 sm:p-9">
+					<div class="flex items-center gap-3">
+						<img
+							src={pillarIcons[i]}
+							alt=""
+							class="size-9"
+							loading="lazy"
+							decoding="async"
+							draggable="false"
+						/>
+						<div>
+							<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+								{pillar.subheading}
+							</p>
+							<h2 class="text-xl font-semibold tracking-tight">{pillar.heading}</h2>
+						</div>
+					</div>
+					<p class="mt-5 flex-1 text-base leading-relaxed text-muted-foreground">
+						{pillar.body}
 					</p>
-					<h2 class="mt-3 text-xl font-semibold tracking-tight">{pillar.heading}</h2>
-					<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
 					<a
 						href={pillar.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-esap-blue-strong transition-opacity hover:opacity-80"
+						class="group mt-7 inline-flex items-center gap-2 self-start rounded-full bg-surface-3 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 					>
 						{pillar.cta}
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<svg
+							class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
 							<path d="M7 17 17 7" />
 							<path d="M7 7h10v10" />
 						</svg>
@@ -55,81 +82,105 @@ const esapShot = lang === "zh" ? esapDarkZh : esapDarkEn;
 		}
 	</div>
 
-	<ul class="mt-10 grid gap-4 sm:grid-cols-3">
+	<ul data-reveal class="mt-10 grid gap-4 sm:grid-cols-3">
 		{
 			a.points.map((point) => (
 				<li class="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-					<span class="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-esap-pink" aria-hidden="true" />
+					<span
+						class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-esap-pink"
+						aria-hidden="true"
+					/>
 					{point}
 				</li>
 			))
 		}
 	</ul>
+</section>
 
-	{/* 看一眼 ESAP：线上实拍截图（scripts/capture-esap.mts 产出） */}
-	<figure data-reveal class="mt-16">
-		<p class="font-mono text-sm text-muted-foreground">{a.look.kicker}</p>
-		<div
-			class="mt-6 overflow-hidden rounded-xl [filter:drop-shadow(0_18px_36px_rgba(0,0,0,0.14))] dark:[filter:drop-shadow(0_18px_40px_rgba(0,0,0,0.5))]"
-		>
-			<img
-				src={esapShot.src}
-				alt={a.look.alt}
-				width={1600}
-				height={1000}
-				class="h-auto w-full"
-				loading="lazy"
-				decoding="async"
-			/>
-		</div>
-		<figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-			<span class="text-muted-foreground">{a.look.caption}</span>
-			<a
-				href={ESAP_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="font-medium text-esap-pink-strong transition-opacity hover:opacity-80"
+{/* 看一眼 ESAP：线上实拍截图（scripts/capture-esap.mts 产出） */}
+<section class="bg-surface-2">
+	<div class="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+		<figure data-reveal>
+			<div
+				class="overflow-hidden rounded-2xl [filter:drop-shadow(0_24px_48px_rgba(15,23,42,0.16))] dark:[filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.5))]"
 			>
-				{a.look.cta} →
-			</a>
-		</figcaption>
-	</figure>
-
-	{/* ESAP 侧站点入口 */}
-	<section data-reveal class="mt-16">
-		<p class="font-mono text-sm text-muted-foreground">{a.esapSites.kicker}</p>
-		<div class="mt-6 grid gap-px overflow-hidden rounded-2xl bg-border sm:grid-cols-2">
-			{
-				a.esapSites.items.map((site) => (
-					<a
-						href={site.href}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="group flex flex-col bg-surface-3 p-7 transition-colors hover:bg-surface-2"
+				<img
+					src={esapShot.src}
+					alt={a.look.alt}
+					width={1600}
+					height={1000}
+					class="h-auto w-full"
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
+			<figcaption class="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+				<span class="text-muted-foreground">{a.look.caption}</span>
+				<a
+					href={ESAP_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="group inline-flex items-center gap-2 rounded-full bg-surface-3 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				>
+					{a.look.cta}
+					<svg
+						class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
 					>
-						<h3 class="font-mono text-base font-medium tracking-tight">{site.name}</h3>
-						<p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{site.body}</p>
-						<span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-esap-pink-strong">
-							{site.href.replace("https://", "")}
-							<svg
-								width="14"
-								height="14"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-								class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-							>
-								<path d="M7 17 17 7" />
-								<path d="M7 7h10v10" />
-							</svg>
-						</span>
-					</a>
-				))
-			}
-		</div>
-	</section>
+						<path d="M7 17 17 7" />
+						<path d="M7 7h10v10" />
+					</svg>
+				</a>
+			</figcaption>
+		</figure>
+	</div>
+</section>
+
+{/* ESAP 侧站点入口 */}
+<section class="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+	<h2 data-reveal class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+		{a.esapSites.kicker}
+	</h2>
+	<div data-reveal class="reveal-stagger mt-8 grid gap-4 sm:grid-cols-2">
+		{
+			a.esapSites.items.map((site) => (
+				<a
+					href={site.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-reveal
+					class="group flex flex-col rounded-2xl bg-surface-2 p-7 transition-colors hover:bg-muted sm:p-8"
+				>
+					<h3 class="font-mono text-base font-medium tracking-tight">{site.name}</h3>
+					<p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{site.body}</p>
+					<span class="mt-8 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+						{site.href.replace("https://", "")}
+						<svg
+							width="12"
+							height="12"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+						>
+							<path d="M7 17 17 7" />
+							<path d="M7 7h10v10" />
+						</svg>
+					</span>
+				</a>
+			))
+		}
+	</div>
 </section>
