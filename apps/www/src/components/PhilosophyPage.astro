@@ -62,15 +62,15 @@ const principleAccents = [
 		class="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-2 lg:gap-16 lg:py-24"
 		data-reveal
 	>
-		<div>
+		<div class="lg:col-start-2 lg:row-start-1 lg:justify-self-end lg:text-right">
 			<h2 class="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
 				{p.infrastructure.title}
 			</h2>
-			<p class="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
+			<p class="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground lg:ml-auto">
 				{p.infrastructure.description}
 			</p>
 		</div>
-		<div class="reveal-stagger flex flex-col gap-4">
+		<div class="reveal-stagger flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
 			{
 				p.infrastructure.points.map((point, i) => (
 					<div data-reveal class="rounded-2xl bg-surface-3 p-6 sm:p-7">

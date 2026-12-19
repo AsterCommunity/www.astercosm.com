@@ -101,7 +101,7 @@ const en = {
 		projects: {
 			kicker: "Our projects",
 			title: "A growing ecosystem of open source projects.",
-			body: "Seven self-hosted systems and four shared foundations.",
+			body: "Self-hosted systems, and the shared foundations they build on.",
 			cta: "Explore all projects",
 			tabs: { systems: "Systems", foundations: "Foundations" },
 			siteLabel: "Live site",
@@ -166,7 +166,7 @@ const en = {
 		kicker: "Projects",
 		title: "Everything here is meant to stay running.",
 		description:
-			"A curated index of AsterCommunity repositories. The complete list lives on GitHub; this page presents the ones with a public story.",
+			"The AsterCommunity repositories with a public story. The full list lives on GitHub.",
 		groups: [
 			{
 				heading: "Systems",
@@ -248,7 +248,7 @@ const en = {
 			},
 			{
 				heading: "Sites",
-				note: "The public surface you are looking at.",
+				note: "The public face of the organization.",
 				items: [
 					{
 						name: "www.astercosm.com",
@@ -261,7 +261,7 @@ const en = {
 		],
 		fullListCta: "Full repository list on GitHub",
 		involve:
-			"Want to get involved? Each repository's README is the entry point — issues and discussions are open.",
+			"Want to help? Start with a repository's README — issues and discussions are open.",
 	},
 	philosophy: {
 		meta: {
@@ -272,7 +272,7 @@ const en = {
 		kicker: "Philosophy",
 		title: "How AsterCosmos builds.",
 		intro:
-			"These are not aspirations. They are the constraints every AsterCosmos project is expected to satisfy before it is called done.",
+			"The constraints every AsterCosmos project has to satisfy before it is called done.",
 		systems: {
 			kicker: "01 / Systems",
 			title: "Products are treated as running systems, not demos.",
@@ -288,15 +288,15 @@ const en = {
 			kicker: "02 / Infrastructure",
 			title: "The path from code to maintenance stays visible.",
 			description:
-				"AsterCosmos exists so code, services, documentation, deployment, and ownership boundaries can be managed together instead of scattered across personal repositories.",
+				"Code, services, docs, deployment, and ownership live in one place, instead of scattered across personal repositories.",
 			points: [
 				{
 					title: "Runtime and deployment defaults",
-					body: "Every project ships with a documented way to run it: configuration boundaries, deployment targets, and the commands that get it there.",
+					body: "Every project documents how to run it: configuration boundaries, deployment targets, and the commands that get it there.",
 				},
 				{
 					title: "Identity, storage, monitoring, automation",
-					body: "Shared operational concerns are owned by the organization, not re-invented per project.",
+					body: "The organization owns the shared operational work, so no project reinvents it.",
 				},
 				{
 					title: "Maintainable boundaries between projects",
@@ -308,25 +308,25 @@ const en = {
 			kicker: "03 / Operating principles",
 			title: "How we work.",
 			description:
-				"AsterCosmos projects begin with the parts that keep them alive: deployment, ownership, configuration, documentation, and the path back into maintenance.",
+				"Projects start with the parts that keep them alive: deployment, ownership, configuration, documentation, and the way back into maintenance.",
 			items: [
 				{
 					title: "Build for deployment",
-					body: "Every project should have a clear runtime path, configuration boundary, and deployment story.",
+					body: "Every project has a clear way to run, a configuration boundary, and a deployment path.",
 				},
 				{
 					title: "Keep ownership visible",
-					body: "The organization should make projects, permissions, and maintainers easier to find, not hide complexity.",
+					body: "Projects, permissions, and maintainers are easy to find.",
 				},
 				{
 					title: "Document the running system",
-					body: "Documentation is not only for the first install. It is also for the person who returns six months later to repair the system.",
+					body: "Docs are written for the first install and for the person who comes back six months later to fix something.",
 				},
 			],
 		},
 		practice: {
 			kicker: "04 / In practice",
-			title: "Already true, not aspirational.",
+			title: "Already true.",
 			items: [
 				{
 					principle: "Build for deployment",
@@ -338,14 +338,14 @@ const en = {
 				{
 					principle: "Document the running system",
 					evidence:
-						"AsterDrive's landing screenshots are captured from a real running instance by an automated pipeline — docs and UI never drift apart.",
+						"AsterDrive's landing screenshots are captured from a real running instance by an automated pipeline, so the docs and the UI don't drift apart.",
 					cta: "See the pipeline",
 					href: SOURCE_URL,
 				},
 				{
 					principle: "Keep ownership visible",
 					evidence:
-						"Every public project sits on one index page, repository and live site side by side — including this site itself.",
+						"Every public project sits on one index page, with its repository and live site side by side — this site included.",
 					cta: "The projects index",
 					href: "",
 					page: "projects",
@@ -395,7 +395,7 @@ const en = {
 			items: [
 				{
 					name: "weare.esaps.net",
-					body: "The character archive and main site of the ESAP project.",
+					body: "The character archive and main site of The ESAP Project.",
 					href: ESAP_URL,
 				},
 				{
@@ -407,7 +407,7 @@ const en = {
 		},
 		look: {
 			kicker: "A look inside",
-			caption: "weare.esaps.net — the character archive, live.",
+			caption: "The character archive, live.",
 			alt: "WeAreESAP homepage screenshot",
 			cta: "Visit WeAreESAP",
 		},
@@ -494,7 +494,7 @@ const zh: Messages = {
 		projects: {
 			kicker: "我们的项目",
 			title: "一个持续生长的开源项目生态",
-			body: "七个自托管系统与四个共享底座",
+			body: "自托管系统，以及支撑它们的共享底座",
 			cta: "浏览全部项目",
 			tabs: { systems: "系统", foundations: "底座" },
 			siteLabel: "在线站点",
@@ -559,7 +559,7 @@ const zh: Messages = {
 		kicker: "项目",
 		title: "这里的一切都是为了持续运行",
 		description:
-			"这是 AsterCommunity 仓库的策展视图。完整列表在 GitHub 上；本页展示那些有公开故事可讲的",
+			"这里收录 AsterCommunity 有公开故事的仓库；完整列表在 GitHub 上",
 		groups: [
 			{
 				heading: "系统",
@@ -639,7 +639,7 @@ const zh: Messages = {
 			},
 			{
 				heading: "站点",
-				note: "你正在看的公开界面",
+				note: "组织的公开门面",
 				items: [
 					{
 						name: "www.astercosm.com",
@@ -651,7 +651,7 @@ const zh: Messages = {
 			},
 		],
 		fullListCta: "GitHub 上的完整仓库列表",
-		involve: "想参与？每个仓库的 README 就是入口——issues 和 discussions 都开着",
+		involve: "想参与？从仓库的 README 开始——issues 和 discussions 都开着",
 	},
 	philosophy: {
 		meta: {
@@ -661,8 +661,7 @@ const zh: Messages = {
 		},
 		kicker: "理念",
 		title: "AsterCosmos 的构建方式",
-		intro:
-			"这些不是愿望清单。它们是每个 AsterCosmos 项目在被称为「完成」之前必须满足的约束",
+		intro: "每个 AsterCosmos 项目在被称为「完成」之前必须满足的约束",
 		systems: {
 			kicker: "01 / 系统",
 			title: "产品首先是正在运行的系统，不是演示样板",
@@ -674,15 +673,15 @@ const zh: Messages = {
 			kicker: "02 / 基础设施",
 			title: "从代码到维护的路径，应该一直可见",
 			description:
-				"AsterCosmos 存在的意义，是让代码、服务、文档、部署和责任边界能被统一管理，而不是散落在个人仓库里",
+				"让代码、服务、文档、部署和责任边界放在一起管理，不再散落在个人仓库里",
 			points: [
 				{
 					title: "运行时与部署默认值",
-					body: "每个项目都附带文档化的运行方式：配置边界、部署目标，以及抵达那里的命令",
+					body: "每个项目都写清楚怎么跑：配置边界、部署目标，以及抵达那里的命令",
 				},
 				{
 					title: "身份、存储、监控、自动化",
-					body: "共享的运维事项由组织统一负责，而不是每个项目重新发明一遍",
+					body: "共享的运维事项由组织统一负责，各项目不用重复造轮子",
 				},
 				{
 					title: "项目之间可维护的边界",
@@ -698,11 +697,11 @@ const zh: Messages = {
 			items: [
 				{
 					title: "为部署而构建",
-					body: "每个项目都应该有清晰的运行方式、配置边界和部署路径",
+					body: "每个项目都有清晰的运行方式、配置边界和部署路径",
 				},
 				{
 					title: "让责任边界可见",
-					body: "组织不是用来藏复杂度的；它应该让项目、权限和维护者更容易被找到",
+					body: "项目、权限和维护者都容易找到",
 				},
 				{
 					title: "记录正在运行的系统",
@@ -712,7 +711,7 @@ const zh: Messages = {
 		},
 		practice: {
 			kicker: "04 / 在实践中",
-			title: "已经是事实，不是愿望",
+			title: "已经是事实",
 			items: [
 				{
 					principle: "为部署而构建",
@@ -777,7 +776,7 @@ const zh: Messages = {
 			items: [
 				{
 					name: "weare.esaps.net",
-					body: "ESAP 企划的角色档案与主站",
+					body: "The ESAP Project 的角色档案与主站",
 					href: ESAP_URL,
 				},
 				{
@@ -789,7 +788,7 @@ const zh: Messages = {
 		},
 		look: {
 			kicker: "看一眼里面",
-			caption: "weare.esaps.net —— 角色档案，运行中",
+			caption: "角色档案，运行中",
 			alt: "WeAreESAP 首页截图",
 			cta: "访问 WeAreESAP",
 		},
