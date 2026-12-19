@@ -18,19 +18,17 @@ const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 <section class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28">
 	<div class="mx-auto max-w-4xl text-center">
 		<h1
-			class="hero-title text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
+			class="text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
 		>
 			{m.hero.title}
 		</h1>
 		<p
-			class="hero-fade mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
-			style="animation-delay: 220ms"
+			class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
 		>
 			{m.hero.subtitle}
 		</p>
 		<div
-			class="hero-fade mt-10 flex flex-wrap items-center justify-center gap-3"
-			style="animation-delay: 340ms"
+			class="mt-10 flex flex-wrap items-center justify-center gap-3"
 		>
 			<a
 				href={docsUrl(lang, "/start/quick-trial/")}

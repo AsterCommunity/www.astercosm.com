@@ -108,46 +108,16 @@ body {
 	}
 }
 
-/* 首屏入场：标题遮罩上滑 + 文案错峰淡入 + 截图升起 */
-@keyframes hero-title-in {
-	from {
-		opacity: 0;
-		transform: translateY(40px);
-		filter: blur(8px);
-		clip-path: inset(0 0 100% 0);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-		filter: blur(0);
-		clip-path: inset(0 0 -10% 0);
-	}
-}
-
-@keyframes hero-fade-in {
-	from {
-		opacity: 0;
-		transform: translateY(18px);
-	}
-}
-
+/* 产品页首屏：文字直接呈现，只让产品截图轻轻升起 */
 @keyframes hero-shot-in {
 	from {
 		opacity: 0;
-		transform: translateY(48px) scale(0.97);
+		transform: translateY(28px);
 	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.hero-title {
-		animation: hero-title-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-	}
-
-	.hero-fade {
-		animation: hero-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-	}
-
 	.hero-shot {
-		animation: hero-shot-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+		animation: hero-shot-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 	}
 }
