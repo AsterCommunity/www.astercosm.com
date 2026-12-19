@@ -8,12 +8,6 @@ interface Props {
 const { lang } = Astro.props;
 const m = t(lang);
 const p = m.philosophy;
-
-const principleAccents = [
-	"text-esap-yellow-strong",
-	"text-esap-pink-strong",
-	"text-esap-blue-strong",
-] as const;
 ---
 
 <section class="mx-auto max-w-6xl px-6 pt-20 pb-16 lg:pt-28">
@@ -72,12 +66,9 @@ const principleAccents = [
 		</div>
 		<div class="reveal-stagger flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
 			{
-				p.infrastructure.points.map((point, i) => (
+				p.infrastructure.points.map((point) => (
 					<div data-reveal class="rounded-2xl bg-surface-3 p-6 sm:p-7">
-						<p class="font-mono text-xs text-muted-foreground tabular-nums">
-							{String(i + 1).padStart(2, "0")}
-						</p>
-						<h3 class="mt-2 text-lg font-semibold tracking-tight">{point.title}</h3>
+						<h3 class="text-lg font-semibold tracking-tight">{point.title}</h3>
 						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
 					</div>
 				))
@@ -96,12 +87,9 @@ const principleAccents = [
 	</p>
 	<div class="reveal-stagger mt-14 grid gap-10 md:grid-cols-3">
 		{
-			p.principles.items.map((item, i) => (
+			p.principles.items.map((item) => (
 				<div data-reveal>
-					<span class={`font-mono text-sm tabular-nums ${principleAccents[i]}`}>
-						{String(i + 1).padStart(2, "0")}
-					</span>
-					<h3 class="mt-3 text-xl font-semibold tracking-tight">{item.title}</h3>
+					<h3 class="text-xl font-semibold tracking-tight">{item.title}</h3>
 					<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
 				</div>
 			))

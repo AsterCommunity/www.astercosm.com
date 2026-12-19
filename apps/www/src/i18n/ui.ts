@@ -274,7 +274,6 @@ const en = {
 		intro:
 			"The constraints every AsterCosmos project has to satisfy before it is called done.",
 		systems: {
-			kicker: "01 / Systems",
 			title: "Products are treated as running systems, not demos.",
 			description:
 				"AsterCosmos maintains the things that need to stay alive: self-hosted services, engineering foundations, management panels, and the infrastructure that lets them be deployed, observed, and modified again.",
@@ -285,7 +284,6 @@ const en = {
 			],
 		},
 		infrastructure: {
-			kicker: "02 / Infrastructure",
 			title: "The path from code to maintenance stays visible.",
 			description:
 				"Code, services, docs, deployment, and ownership live in one place, instead of scattered across personal repositories.",
@@ -305,7 +303,6 @@ const en = {
 			],
 		},
 		principles: {
-			kicker: "03 / Operating principles",
 			title: "How we work.",
 			description:
 				"Projects start with the parts that keep them alive: deployment, ownership, configuration, documentation, and the way back into maintenance.",
@@ -325,7 +322,6 @@ const en = {
 			],
 		},
 		practice: {
-			kicker: "04 / In practice",
 			title: "Already true.",
 			items: [
 				{
@@ -663,14 +659,12 @@ const zh: Messages = {
 		title: "AsterCosmos 的构建方式",
 		intro: "每个 AsterCosmos 项目在被称为「完成」之前必须满足的约束",
 		systems: {
-			kicker: "01 / 系统",
 			title: "产品首先是正在运行的系统，不是演示样板",
 			description:
 				"AsterCosmos 维护那些需要长期运行的东西：自托管服务、工程底座、管理面板，以及让它们能被部署、观察和继续修改的基础设施",
 			points: ["自托管产品系统", "面向开发者的工程底座", "小团队运维界面"],
 		},
 		infrastructure: {
-			kicker: "02 / 基础设施",
 			title: "从代码到维护的路径，应该一直可见",
 			description:
 				"让代码、服务、文档、部署和责任边界放在一起管理，不再散落在个人仓库里",
@@ -690,7 +684,6 @@ const zh: Messages = {
 			],
 		},
 		principles: {
-			kicker: "03 / 工作原则",
 			title: "我们如何工作",
 			description:
 				"AsterCosmos 的项目从维持运行的部分开始：部署、责任边界、配置、文档，以及重新回到维护状态的路径",
@@ -710,7 +703,6 @@ const zh: Messages = {
 			],
 		},
 		practice: {
-			kicker: "04 / 在实践中",
 			title: "已经是事实",
 			items: [
 				{
