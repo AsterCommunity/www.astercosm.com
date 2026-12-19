@@ -9,20 +9,20 @@ const { lang } = Astro.props;
 const m = t(lang);
 ---
 
-<section data-reveal class="mx-auto max-w-6xl px-6 py-24">
-	<h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+<section data-reveal class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+	<h2 class="max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl">
 		{m.fit.title}
 	</h2>
 
-	<div class="mt-14 grid gap-12 md:grid-cols-2">
-		<div>
-			<h3 class="text-sm font-medium tracking-wide text-primary uppercase">
+	<div class="mt-14 grid gap-4 md:grid-cols-2 lg:mt-16">
+		<div class="rounded-2xl bg-surface-2 p-7 sm:p-9">
+			<h3 class="text-sm font-medium tracking-[0.14em] text-primary uppercase">
 				{m.fit.fitsTitle}
 			</h3>
-			<ul class="mt-6 space-y-4">
+			<ul class="mt-7 space-y-4">
 				{
 					m.fit.fits.map((item) => (
-						<li class="flex gap-3 text-sm leading-relaxed">
+						<li class="flex gap-3 text-[15px] leading-relaxed">
 							<svg
 								width="16"
 								height="16"
@@ -33,7 +33,7 @@ const m = t(lang);
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								aria-hidden="true"
-								class="mt-0.5 shrink-0 text-primary"
+								class="mt-1 shrink-0 text-primary"
 							>
 								<path d="M20 6 9 17l-5-5" />
 							</svg>
@@ -44,14 +44,14 @@ const m = t(lang);
 			</ul>
 		</div>
 
-		<div>
-			<h3 class="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+		<div class="rounded-2xl bg-surface-2 p-7 sm:p-9">
+			<h3 class="text-sm font-medium tracking-[0.14em] text-muted-foreground uppercase">
 				{m.fit.notFitsTitle}
 			</h3>
-			<ul class="mt-6 space-y-4">
+			<ul class="mt-7 space-y-4">
 				{
 					m.fit.notFits.map((item) => (
-						<li class="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+						<li class="flex gap-3 text-[15px] leading-relaxed text-muted-foreground">
 							<svg
 								width="16"
 								height="16"
@@ -61,7 +61,7 @@ const m = t(lang);
 								stroke-width="2.5"
 								stroke-linecap="round"
 								aria-hidden="true"
-								class="mt-0.5 shrink-0"
+								class="mt-1 shrink-0"
 							>
 								<path d="M18 6 6 18M6 6l12 12" />
 							</svg>

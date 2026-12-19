@@ -107,3 +107,106 @@ body {
 		animation-delay: 350ms;
 	}
 }
+
+/* 首屏：标题逐字打出（纯 CSS，无 JS 依赖）+ 副文案/按钮从下方飘入 + 截图升起 */
+@keyframes tw-char-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* 光标跟着当前字符走：每个字符的伪元素光标只在自己被“打出”的那一格显示 */
+@keyframes caret-follow {
+	0%,
+	99% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes caret-end-blink {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	99% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes float-up {
+	from {
+		opacity: 0;
+		transform: translateY(22px);
+	}
+}
+
+@keyframes hero-shot-in {
+	from {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+}
+
+/* 静态默认：文字完整呈现，不显示光标；只有允许动效时才播放 */
+.tw-char {
+	position: relative;
+}
+
+.tw-char::after {
+	content: "";
+	position: absolute;
+	right: -0.05em;
+	top: 50%;
+	width: 0.07em;
+	height: 0.72em;
+	transform: translateY(-50%);
+	border-radius: 2px;
+	background: var(--primary);
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tw-word {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.tw-char {
+		animation: tw-char-in 1ms linear both;
+		animation-delay: calc(var(--i) * var(--tw-step, 38ms));
+	}
+
+	.tw-char::after {
+		animation: caret-follow var(--tw-step, 38ms) linear both;
+		animation-delay: calc(var(--i) * var(--tw-step, 38ms));
+	}
+
+	/* 最后一个字：光标闪烁三下后消失 */
+	.tw-word:last-of-type .tw-char:last-child::after {
+		animation: caret-end-blink 0.42s linear 3 calc(var(--tw-total, 0ms));
+		animation-fill-mode: both;
+	}
+
+	/* 副标题与产品截图同一时刻入场，按钮稍后跟上 */
+	.float-up {
+		animation: float-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+		animation-delay: calc(var(--tw-total, 0ms) + 120ms);
+	}
+
+	.float-up-2 {
+		animation-delay: calc(var(--tw-total, 0ms) + 240ms);
+	}
+
+	.hero-shot {
+		animation: hero-shot-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+		animation-delay: calc(var(--tw-total, 0ms) + 120ms);
+	}
+}
