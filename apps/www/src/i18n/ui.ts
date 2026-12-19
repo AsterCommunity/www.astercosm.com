@@ -11,10 +11,12 @@ export const SOURCE_URL = "https://github.com/AsterCommunity/www.astercosm.com";
 export const DRIVE_URL = "https://drive.astercosm.com";
 export const DRIVE_DOCS_URL = "https://drive.docs.astercosm.com";
 export const DRIVE_GITHUB_URL = "https://github.com/AsterCommunity/AsterDrive";
+export const DRIVE_QUICK_TRIAL_URL = `${DRIVE_DOCS_URL}/start/quick-trial/`;
 export const ESAP_URL = "https://weare.esaps.net";
 export const ESAP_STORY_URL = "https://story.esaps.net";
 export const PULSE_URL = "https://github.com/AsterCommunity/AsterPulse";
 export const YGGDRASIL_URL = "https://github.com/AsterCommunity/AsterYggdrasil";
+export const YGGDRASIL_SITE_URL = "https://yggdrasil.astercosm.com";
 export const ASTERGIT_URL = "https://github.com/AsterCommunity/AsterGit";
 export const ASTERGATE_URL = "https://github.com/AsterCommunity/AsterGate";
 export const GATE_URL = "https://gate.astercosm.com";
@@ -53,6 +55,7 @@ const en = {
 		projects: "Projects",
 		philosophy: "Philosophy",
 		archive: "Archive",
+		esap: "ESAP",
 		github: "GitHub",
 	},
 	a11y: {
@@ -60,62 +63,98 @@ const en = {
 		toggleLang: "切换到中文",
 		skipToContent: "Skip to content",
 		brandHome: "AsterCosmos home",
+		menu: "Navigation menu",
 	},
 	home: {
 		hero: {
-			kicker: "The Aster project's engineering arm",
 			title: "Built to be operated.",
-			subtitle: "AsterCosmos is the engineering home of Aster projects.",
-			description:
-				"Built for systems that need to run, evolve, and be maintained. AsterCosmos is a peer organization to ESAP, sharing membership while keeping engineering work in its own public space.",
-			primaryCta: "Explore projects",
-			secondaryCta: "View GitHub",
-		},
-		relation: {
-			text: "Creative archives? That's ESAP — our peer organization.",
-			cta: "How we fit together",
+			subtitle:
+				"AsterCosmos is the engineering home of Aster projects — {projects} open source projects, {sites} with live sites, and a shared foundation for a growing ecosystem.",
+			primaryCta: "Open live demo",
+			secondaryCta: "View on GitHub",
+			stats: [
+				{ value: "{projects}", label: "Projects" },
+				{ value: "{sites}", label: "Live sites" },
+				{ value: "{foundations}", label: "Foundations" },
+				{ value: "ESAP", label: "Peer organization" },
+			] as { value: string; label: string }[],
 		},
 		featured: {
-			kicker: "Featured system",
-			title: "AsterDrive — self‑hosted file infrastructure",
-			body: "Reliable uploads, storage policies across S3 and remote-node backends, WebDAV/WOPI, and first-class ops tooling. The reference for how AsterCosmos builds and runs software.",
+			kicker: "Featured product",
+			title: "AsterDrive",
+			tagline: "Your files. Your server.",
+			body: "A self-hosted file infrastructure with a simple quick trial.",
+			terminalLabel: "Quick trial",
 			alt: "AsterDrive web panel screenshot",
-			cta: "Visit AsterDrive",
+			cta: "Try it in 5 minutes",
 			repoCta: "Repository",
 			alsoRunning: {
 				label: "Also running",
 				items: [
-					{ name: "AsterGate", href: GATE_URL },
-					{ name: "AsterACME", href: ACME_URL },
-					{ name: "AsterPulse", href: PULSE_URL },
 					{ name: "AsterYggdrasil", href: YGGDRASIL_URL },
-					{ name: "AsterGit", href: ASTERGIT_URL },
+					{ name: "AsterACME", href: ACME_URL },
+					{ name: "AsterForge", href: FORGE_URL },
 				] as { name: string; href: string }[],
 				allCta: "All projects",
 			},
 		},
-		entries: {
-			kicker: "Entry points",
+		projects: {
+			kicker: "Our projects",
+			title: "A growing ecosystem of open source projects.",
+			body: "Self-hosted systems, and the shared foundations they build on.",
+			cta: "Explore all projects",
+			tabs: { systems: "Systems", foundations: "Foundations" },
+			siteLabel: "Live site",
+			repoLabel: "Repository",
+		},
+		foundation: {
+			kicker: "Foundation",
+			title: "AsterForge",
+			body: "A runtime kernel with 37 crates, powering AsterDrive, AsterYggdrasil and more.",
+			cta: "Learn more",
+			layersLabel: "Four layers, one direction",
+			layers: [
+				{ code: "L3", name: "Compositions and test support" },
+				{ code: "L2", name: "Domains" },
+				{ code: "L1", name: "Infrastructure" },
+				{ code: "L0", name: "Primitives" },
+			] as { code: string; name: string }[],
+			how: {
+				kicker: "How we build",
+				cta: "Read the philosophy",
+			},
+		},
+		banner: {
+			title: "Built in the open.",
+			license: "Code: Apache-2.0 · Content: CC-BY 4.0",
+			cta: "Browse the organization on GitHub",
+		},
+		relation: {
+			kicker: "Our relationship",
+			title: "AsterCosmos and ESAP, beside, not underneath.",
+			body: "Two organizations, one community.",
+			cta: "Learn more",
+			cardCta: "Visit",
 			cards: [
 				{
-					title: "Projects",
-					body: "Running systems, engineering foundations, and the sites that present them.",
-					cta: "Browse the index",
-					page: "projects",
+					name: "AsterCosmos",
+					body: "The engineering home of Aster projects.",
+					href: "",
+					external: false,
 				},
 				{
-					title: "Philosophy",
-					body: "Products are running systems, and the path from code to maintenance stays visible.",
-					cta: "How we build",
-					page: "philosophy",
+					name: "The ESAP Project",
+					body: "The creative home of our community.",
+					href: ESAP_URL,
+					external: true,
 				},
-				{
-					title: "Archive",
-					body: "ESAP remains beside AsterCosmos, not underneath it — shared membership, separate identities.",
-					cta: "The other half",
-					page: "archive",
-				},
-			] as { title: string; body: string; cta: string; page: PageId }[],
+			] as { name: string; body: string; href: string; external: boolean }[],
+		},
+		cta: {
+			title: "Start with AsterDrive.",
+			body: "A five-minute quick trial, and a growing ecosystem.",
+			primary: "Try AsterDrive",
+			secondary: "Explore projects",
 		},
 	},
 	projects: {
@@ -127,7 +166,7 @@ const en = {
 		kicker: "Projects",
 		title: "Everything here is meant to stay running.",
 		description:
-			"A curated index of AsterCommunity repositories. The complete list lives on GitHub; this page presents the ones with a public story.",
+			"The AsterCommunity repositories with a public story. The full list lives on GitHub.",
 		groups: [
 			{
 				heading: "Systems",
@@ -142,14 +181,6 @@ const en = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterGate",
-						tagline:
-							"Self-hosted identity and authorization platform: accounts, organizations, and OAuth/OIDC for the services you run. In active development.",
-						href: ASTERGATE_URL,
-						site: GATE_URL,
-						tech: "Rust",
-					},
-					{
 						name: "AsterACME",
 						tagline:
 							"Rust ACME client and CLI: the full certificate lifecycle — issue, renew, deploy, revoke — against real CAs today.",
@@ -158,16 +189,25 @@ const en = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterPulse",
-						tagline: "A distributed uptime monitoring system.",
-						href: "https://github.com/AsterCommunity/AsterPulse",
-						tech: "Rust",
-					},
-					{
 						name: "AsterYggdrasil",
 						tagline:
 							"Self-hosted Minecraft skin site and Yggdrasil/authlib-injector authentication server.",
 						href: "https://github.com/AsterCommunity/AsterYggdrasil",
+						site: YGGDRASIL_SITE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterGate",
+						tagline:
+							"Self-hosted identity and authorization platform: accounts, organizations, and OAuth/OIDC for the services you run. In active development.",
+						href: ASTERGATE_URL,
+						site: GATE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterPulse",
+						tagline: "A distributed uptime monitoring system.",
+						href: "https://github.com/AsterCommunity/AsterPulse",
 						tech: "Rust",
 					},
 					{
@@ -204,24 +244,11 @@ const en = {
 						href: "https://github.com/AsterCommunity/aster-automation",
 						tech: "JavaScript",
 					},
-					{
-						name: "AsterDriveClients",
-						tagline: "Client applications for AsterDrive.",
-						href: "https://github.com/AsterCommunity/AsterDriveClients",
-						tech: "—",
-					},
-					{
-						name: "AsterDriveMigration",
-						tagline:
-							"Migration tooling for moving existing file services onto AsterDrive.",
-						href: "https://github.com/AsterCommunity/AsterDriveMigration",
-						tech: "Rust",
-					},
 				],
 			},
 			{
 				heading: "Sites",
-				note: "The public surface you are looking at.",
+				note: "The public face of the organization.",
 				items: [
 					{
 						name: "www.astercosm.com",
@@ -234,7 +261,7 @@ const en = {
 		],
 		fullListCta: "Full repository list on GitHub",
 		involve:
-			"Want to get involved? Each repository's README is the entry point — issues and discussions are open.",
+			"Want to help? Start with a repository's README — issues and discussions are open.",
 	},
 	philosophy: {
 		meta: {
@@ -245,9 +272,8 @@ const en = {
 		kicker: "Philosophy",
 		title: "How AsterCosmos builds.",
 		intro:
-			"These are not aspirations. They are the constraints every AsterCosmos project is expected to satisfy before it is called done.",
+			"The constraints every AsterCosmos project has to satisfy before it is called done.",
 		systems: {
-			kicker: "01 / Systems",
 			title: "Products are treated as running systems, not demos.",
 			description:
 				"AsterCosmos maintains the things that need to stay alive: self-hosted services, engineering foundations, management panels, and the infrastructure that lets them be deployed, observed, and modified again.",
@@ -258,18 +284,17 @@ const en = {
 			],
 		},
 		infrastructure: {
-			kicker: "02 / Infrastructure",
 			title: "The path from code to maintenance stays visible.",
 			description:
-				"AsterCosmos exists so code, services, documentation, deployment, and ownership boundaries can be managed together instead of scattered across personal repositories.",
+				"Code, services, docs, deployment, and ownership live in one place, instead of scattered across personal repositories.",
 			points: [
 				{
 					title: "Runtime and deployment defaults",
-					body: "Every project ships with a documented way to run it: configuration boundaries, deployment targets, and the commands that get it there.",
+					body: "Every project documents how to run it: configuration boundaries, deployment targets, and the commands that get it there.",
 				},
 				{
 					title: "Identity, storage, monitoring, automation",
-					body: "Shared operational concerns are owned by the organization, not re-invented per project.",
+					body: "The organization owns the shared operational work, so no project reinvents it.",
 				},
 				{
 					title: "Maintainable boundaries between projects",
@@ -278,28 +303,26 @@ const en = {
 			],
 		},
 		principles: {
-			kicker: "03 / Operating principles",
 			title: "How we work.",
 			description:
-				"AsterCosmos projects begin with the parts that keep them alive: deployment, ownership, configuration, documentation, and the path back into maintenance.",
+				"Projects start with the parts that keep them alive: deployment, ownership, configuration, documentation, and the way back into maintenance.",
 			items: [
 				{
 					title: "Build for deployment",
-					body: "Every project should have a clear runtime path, configuration boundary, and deployment story.",
+					body: "Every project has a clear way to run, a configuration boundary, and a deployment path.",
 				},
 				{
 					title: "Keep ownership visible",
-					body: "The organization should make projects, permissions, and maintainers easier to find, not hide complexity.",
+					body: "Projects, permissions, and maintainers are easy to find.",
 				},
 				{
 					title: "Document the running system",
-					body: "Documentation is not only for the first install. It is also for the person who returns six months later to repair the system.",
+					body: "Docs are written for the first install and for the person who comes back six months later to fix something.",
 				},
 			],
 		},
 		practice: {
-			kicker: "04 / In practice",
-			title: "Already true, not aspirational.",
+			title: "Already true.",
 			items: [
 				{
 					principle: "Build for deployment",
@@ -311,14 +334,14 @@ const en = {
 				{
 					principle: "Document the running system",
 					evidence:
-						"AsterDrive's landing screenshots are captured from a real running instance by an automated pipeline — docs and UI never drift apart.",
+						"AsterDrive's landing screenshots are captured from a real running instance by an automated pipeline, so the docs and the UI don't drift apart.",
 					cta: "See the pipeline",
 					href: SOURCE_URL,
 				},
 				{
 					principle: "Keep ownership visible",
 					evidence:
-						"Every public project sits on one index page, repository and live site side by side — including this site itself.",
+						"Every public project sits on one index page, with its repository and live site side by side — this site included.",
 					cta: "The projects index",
 					href: "",
 					page: "projects",
@@ -344,7 +367,7 @@ const en = {
 			"ESAP keeps characters, timelines, worldbuilding, and creative archives. AsterCosmos keeps engineering projects, running systems, and technical entry points. They share membership while preserving separate public identities.",
 		pillars: [
 			{
-				heading: "ESAP",
+				heading: "The ESAP Project",
 				subheading: "Creative archive",
 				body: "Characters, timelines, worldbuilding.",
 				cta: "Visit WeAreESAP",
@@ -368,7 +391,7 @@ const en = {
 			items: [
 				{
 					name: "weare.esaps.net",
-					body: "The character archive and main site of the ESAP project.",
+					body: "The character archive and main site of The ESAP Project.",
 					href: ESAP_URL,
 				},
 				{
@@ -380,7 +403,7 @@ const en = {
 		},
 		look: {
 			kicker: "A look inside",
-			caption: "weare.esaps.net — the character archive, live.",
+			caption: "The character archive, live.",
 			alt: "WeAreESAP homepage screenshot",
 			cta: "Visit WeAreESAP",
 		},
@@ -421,6 +444,7 @@ const zh: Messages = {
 		projects: "项目",
 		philosophy: "理念",
 		archive: "档案",
+		esap: "ESAP",
 		github: "GitHub",
 	},
 	a11y: {
@@ -428,62 +452,98 @@ const zh: Messages = {
 		toggleLang: "Switch to English",
 		skipToContent: "跳到正文",
 		brandHome: "AsterCosmos 首页",
+		menu: "导航菜单",
 	},
 	home: {
 		hero: {
-			kicker: "Aster 项目的工程组织",
 			title: "为运行而构建",
-			subtitle: "AsterCosmos 是 Aster 项目的工程归档与运行入口",
-			description:
-				"为需要运行、演进和维护的系统而建。AsterCosmos 与 ESAP 同级，共享成员关系，同时把工程项目保留在自己的公开空间里",
-			primaryCta: "浏览项目",
-			secondaryCta: "访问 GitHub",
-		},
-		relation: {
-			text: "创作档案？那是 ESAP —— 我们的同级组织",
-			cta: "我们如何拼在一起",
+			subtitle:
+				"AsterCosmos 是 Aster 项目的工程之家——{projects} 个开源项目、{sites} 个已上线站点，以及支撑整个生态持续生长的共享底座",
+			primaryCta: "打开在线演示",
+			secondaryCta: "在 GitHub 查看",
+			stats: [
+				{ value: "{projects}", label: "项目" },
+				{ value: "{sites}", label: "在线站点" },
+				{ value: "{foundations}", label: "工程底座" },
+				{ value: "ESAP", label: "同级组织" },
+			] as { value: string; label: string }[],
 		},
 		featured: {
-			kicker: "精选系统",
-			title: "AsterDrive —— 自托管文件基础设施",
-			body: "可靠上传、跨 S3 与远程节点后端的存储策略、WebDAV/WOPI，以及一等公民的运维工具。它是 AsterCosmos 如何构建和运行软件的参考实现",
+			kicker: "精选产品",
+			title: "AsterDrive",
+			tagline: "你的文件，你的服务器。",
+			body: "自托管文件基础设施，几分钟就能跑起来",
+			terminalLabel: "快速试用",
 			alt: "AsterDrive 网盘面板截图",
-			cta: "访问 AsterDrive",
+			cta: "5 分钟上手",
 			repoCta: "仓库",
 			alsoRunning: {
 				label: "同样在运行",
 				items: [
-					{ name: "AsterGate", href: GATE_URL },
-					{ name: "AsterACME", href: ACME_URL },
-					{ name: "AsterPulse", href: PULSE_URL },
 					{ name: "AsterYggdrasil", href: YGGDRASIL_URL },
-					{ name: "AsterGit", href: ASTERGIT_URL },
+					{ name: "AsterACME", href: ACME_URL },
+					{ name: "AsterForge", href: FORGE_URL },
 				] as { name: string; href: string }[],
 				allCta: "全部项目",
 			},
 		},
-		entries: {
-			kicker: "入口",
+		projects: {
+			kicker: "我们的项目",
+			title: "一个持续生长的开源项目生态",
+			body: "自托管系统，以及支撑它们的共享底座",
+			cta: "浏览全部项目",
+			tabs: { systems: "系统", foundations: "底座" },
+			siteLabel: "在线站点",
+			repoLabel: "仓库",
+		},
+		foundation: {
+			kicker: "底座",
+			title: "AsterForge",
+			body: "一个包含 37 个 crate 的运行时内核，驱动着 AsterDrive、AsterYggdrasil 等项目",
+			cta: "了解更多",
+			layersLabel: "四层，一个方向",
+			layers: [
+				{ code: "L3", name: "组合与测试支持" },
+				{ code: "L2", name: "业务领域" },
+				{ code: "L1", name: "基础设施" },
+				{ code: "L0", name: "原语" },
+			] as { code: string; name: string }[],
+			how: {
+				kicker: "我们如何构建",
+				cta: "阅读理念",
+			},
+		},
+		banner: {
+			title: "公开构建",
+			license: "代码：Apache-2.0 · 内容：CC-BY 4.0",
+			cta: "在 GitHub 浏览组织",
+		},
+		relation: {
+			kicker: "我们的关系",
+			title: "AsterCosmos 与 ESAP，并肩而立，而非隶属",
+			body: "两个组织，一个社区",
+			cta: "了解更多",
+			cardCta: "前往",
 			cards: [
 				{
-					title: "项目",
-					body: "运行中的系统、工程底座，以及展示它们的站点",
-					cta: "浏览索引",
-					page: "projects",
+					name: "AsterCosmos",
+					body: "Aster 项目的工程之家",
+					href: "",
+					external: false,
 				},
 				{
-					title: "理念",
-					body: "产品是正在运行的系统，从代码到维护的路径始终可见",
-					cta: "我们如何构建",
-					page: "philosophy",
+					name: "The ESAP Project",
+					body: "社区的创作之家",
+					href: ESAP_URL,
+					external: true,
 				},
-				{
-					title: "档案",
-					body: "ESAP 在 AsterCosmos 旁边，不在它下面——共享成员，各自独立",
-					cta: "另一半",
-					page: "archive",
-				},
-			] as { title: string; body: string; cta: string; page: PageId }[],
+			] as { name: string; body: string; href: string; external: boolean }[],
+		},
+		cta: {
+			title: "从 AsterDrive 开始",
+			body: "五分钟快速试用，和一个持续生长的生态",
+			primary: "试用 AsterDrive",
+			secondary: "浏览项目",
 		},
 	},
 	projects: {
@@ -495,7 +555,7 @@ const zh: Messages = {
 		kicker: "项目",
 		title: "这里的一切都是为了持续运行",
 		description:
-			"这是 AsterCommunity 仓库的策展视图。完整列表在 GitHub 上；本页展示那些有公开故事可讲的",
+			"这里收录 AsterCommunity 有公开故事的仓库；完整列表在 GitHub 上",
 		groups: [
 			{
 				heading: "系统",
@@ -510,14 +570,6 @@ const zh: Messages = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterGate",
-						tagline:
-							"自托管身份与授权平台：为你运行的服务提供账号、组织与 OAuth/OIDC。正在积极构建中",
-						href: ASTERGATE_URL,
-						site: GATE_URL,
-						tech: "Rust",
-					},
-					{
 						name: "AsterACME",
 						tagline:
 							"Rust ACME 客户端与 CLI：签发、续期、部署、吊销，证书全生命周期今天就能对接真实 CA",
@@ -526,16 +578,25 @@ const zh: Messages = {
 						tech: "Rust",
 					},
 					{
-						name: "AsterPulse",
-						tagline: "分布式可用性监控系统",
-						href: "https://github.com/AsterCommunity/AsterPulse",
-						tech: "Rust",
-					},
-					{
 						name: "AsterYggdrasil",
 						tagline:
 							"自托管 Minecraft 皮肤站与 Yggdrasil/authlib-injector 认证服务器",
 						href: "https://github.com/AsterCommunity/AsterYggdrasil",
+						site: YGGDRASIL_SITE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterGate",
+						tagline:
+							"自托管身份与授权平台：为你运行的服务提供账号、组织与 OAuth/OIDC。正在积极构建中",
+						href: ASTERGATE_URL,
+						site: GATE_URL,
+						tech: "Rust",
+					},
+					{
+						name: "AsterPulse",
+						tagline: "分布式可用性监控系统",
+						href: "https://github.com/AsterCommunity/AsterPulse",
 						tech: "Rust",
 					},
 					{
@@ -570,23 +631,11 @@ const zh: Messages = {
 						href: "https://github.com/AsterCommunity/aster-automation",
 						tech: "JavaScript",
 					},
-					{
-						name: "AsterDriveClients",
-						tagline: "AsterDrive 的客户端应用",
-						href: "https://github.com/AsterCommunity/AsterDriveClients",
-						tech: "—",
-					},
-					{
-						name: "AsterDriveMigration",
-						tagline: "把现有文件服务迁移到 AsterDrive 的工具集",
-						href: "https://github.com/AsterCommunity/AsterDriveMigration",
-						tech: "Rust",
-					},
 				],
 			},
 			{
 				heading: "站点",
-				note: "你正在看的公开界面",
+				note: "组织的公开门面",
 				items: [
 					{
 						name: "www.astercosm.com",
@@ -598,7 +647,7 @@ const zh: Messages = {
 			},
 		],
 		fullListCta: "GitHub 上的完整仓库列表",
-		involve: "想参与？每个仓库的 README 就是入口——issues 和 discussions 都开着",
+		involve: "想参与？从仓库的 README 开始——issues 和 discussions 都开着",
 	},
 	philosophy: {
 		meta: {
@@ -608,28 +657,25 @@ const zh: Messages = {
 		},
 		kicker: "理念",
 		title: "AsterCosmos 的构建方式",
-		intro:
-			"这些不是愿望清单。它们是每个 AsterCosmos 项目在被称为「完成」之前必须满足的约束",
+		intro: "每个 AsterCosmos 项目在被称为「完成」之前必须满足的约束",
 		systems: {
-			kicker: "01 / 系统",
 			title: "产品首先是正在运行的系统，不是演示样板",
 			description:
 				"AsterCosmos 维护那些需要长期运行的东西：自托管服务、工程底座、管理面板，以及让它们能被部署、观察和继续修改的基础设施",
 			points: ["自托管产品系统", "面向开发者的工程底座", "小团队运维界面"],
 		},
 		infrastructure: {
-			kicker: "02 / 基础设施",
 			title: "从代码到维护的路径，应该一直可见",
 			description:
-				"AsterCosmos 存在的意义，是让代码、服务、文档、部署和责任边界能被统一管理，而不是散落在个人仓库里",
+				"让代码、服务、文档、部署和责任边界放在一起管理，不再散落在个人仓库里",
 			points: [
 				{
 					title: "运行时与部署默认值",
-					body: "每个项目都附带文档化的运行方式：配置边界、部署目标，以及抵达那里的命令",
+					body: "每个项目都写清楚怎么跑：配置边界、部署目标，以及抵达那里的命令",
 				},
 				{
 					title: "身份、存储、监控、自动化",
-					body: "共享的运维事项由组织统一负责，而不是每个项目重新发明一遍",
+					body: "共享的运维事项由组织统一负责，各项目不用重复造轮子",
 				},
 				{
 					title: "项目之间可维护的边界",
@@ -638,18 +684,17 @@ const zh: Messages = {
 			],
 		},
 		principles: {
-			kicker: "03 / 工作原则",
 			title: "我们如何工作",
 			description:
 				"AsterCosmos 的项目从维持运行的部分开始：部署、责任边界、配置、文档，以及重新回到维护状态的路径",
 			items: [
 				{
 					title: "为部署而构建",
-					body: "每个项目都应该有清晰的运行方式、配置边界和部署路径",
+					body: "每个项目都有清晰的运行方式、配置边界和部署路径",
 				},
 				{
 					title: "让责任边界可见",
-					body: "组织不是用来藏复杂度的；它应该让项目、权限和维护者更容易被找到",
+					body: "项目、权限和维护者都容易找到",
 				},
 				{
 					title: "记录正在运行的系统",
@@ -658,8 +703,7 @@ const zh: Messages = {
 			],
 		},
 		practice: {
-			kicker: "04 / 在实践中",
-			title: "已经是事实，不是愿望",
+			title: "已经是事实",
 			items: [
 				{
 					principle: "为部署而构建",
@@ -704,7 +748,7 @@ const zh: Messages = {
 			"ESAP 保存角色、时间线、世界构建和创作档案；AsterCosmos 保存工程项目、运行系统和技术入口。它们共享成员关系，但保留各自的公开身份",
 		pillars: [
 			{
-				heading: "ESAP",
+				heading: "The ESAP Project",
 				subheading: "创作档案",
 				body: "角色、时间线、世界构建",
 				cta: "访问 WeAreESAP",
@@ -724,7 +768,7 @@ const zh: Messages = {
 			items: [
 				{
 					name: "weare.esaps.net",
-					body: "ESAP 企划的角色档案与主站",
+					body: "The ESAP Project 的角色档案与主站",
 					href: ESAP_URL,
 				},
 				{
@@ -736,7 +780,7 @@ const zh: Messages = {
 		},
 		look: {
 			kicker: "看一眼里面",
-			caption: "weare.esaps.net —— 角色档案，运行中",
+			caption: "角色档案，运行中",
 			alt: "WeAreESAP 首页截图",
 			cta: "访问 WeAreESAP",
 		},

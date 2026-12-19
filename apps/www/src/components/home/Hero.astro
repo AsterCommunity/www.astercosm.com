@@ -1,5 +1,5 @@
 ---
-import { GITHUB_ORG_URL, type Lang, pagePath, t } from "@/i18n/ui";
+import { DRIVE_URL, GITHUB_ORG_URL, type Lang, t } from "@/i18n/ui";
 
 interface Props {
 	lang: Lang;
@@ -7,43 +7,143 @@ interface Props {
 
 const { lang } = Astro.props;
 const m = t(lang);
+
+// 数字全部从 projects 分组实时推导，不硬编码
+const groups = m.projects.groups;
+const foundations =
+	groups.find((g) => g.heading === "Foundations" || g.heading === "底座")?.items
+		.length ?? 0;
+const systems = groups[0]?.items.length ?? 0;
+const projects = systems + foundations;
+const sites = groups
+	.flatMap((g) => g.items)
+	.filter((i) => "site" in i && i.site).length;
+
+const tokens: Record<string, string> = {
+	projects: String(projects),
+	sites: String(sites),
+	foundations: String(foundations),
+};
+const fill = (s: string) =>
+	s.replace(/\{(\w+)\}/g, (_, k: string) => tokens[k] ?? `{${k}}`);
 ---
 
-<section class="mx-auto max-w-6xl px-6 pt-24 pb-16 lg:pt-32 lg:pb-20">
-	<div class="mx-auto max-w-3xl text-center">
-		{/* 三色 asterisk 点题：品牌元素，不是插画 */}
-		<p class="flex items-center justify-center gap-2 font-mono text-sm text-muted-foreground">
-			<span class="inline-block size-1.5 rounded-full bg-esap-yellow" aria-hidden="true"></span>
-			<span class="inline-block size-1.5 rounded-full bg-esap-pink" aria-hidden="true"></span>
-			<span class="inline-block size-1.5 rounded-full bg-esap-blue" aria-hidden="true"></span>
-			<span class="ml-2">{m.home.hero.kicker}</span>
-		</p>
-		<h1
-			class="mt-6 text-5xl leading-[1.02] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+<section class="relative overflow-hidden">
+	<div class="mx-auto max-w-6xl px-6">
+		<div
+			class="grid items-center gap-12 pt-20 pb-14 lg:min-h-[calc(100svh-15rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pt-24 lg:pb-16"
 		>
-			{m.home.hero.title}
-		</h1>
-		<p class="mt-6 text-xl leading-relaxed text-balance sm:text-2xl">
-			{m.home.hero.subtitle}
-		</p>
-		<p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-			{m.home.hero.description}
-		</p>
-		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-			<a
-				href={pagePath(lang, "projects")}
-				class="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+			<div class="hero-rise relative z-10">
+				<h1
+					class="hero-title text-[clamp(3.4rem,8.6vw,7.25rem)] leading-[0.9] font-semibold tracking-[-0.04em] text-balance"
+				>
+					{m.home.hero.title}
+				</h1>
+				<p class="hero-fade mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl" style="animation-delay: 220ms">
+					{fill(m.home.hero.subtitle)}
+				</p>
+				<div class="hero-fade mt-9 flex flex-wrap items-center gap-3" style="animation-delay: 340ms">
+					<a
+						href={DRIVE_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-surface-1 transition-opacity hover:opacity-85"
+					>
+						{m.home.hero.primaryCta}
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+					<a
+						href={GITHUB_ORG_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex h-12 items-center gap-2 rounded-full bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+					>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+						</svg>
+						{m.home.hero.secondaryCta}
+					</a>
+				</div>
+			</div>
+
+			{/* 组织图腾：三色 asterisk（几何同 favicon）放大，品牌色只在这里满饱和出现 */}
+			<div
+				class="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[420px] lg:max-w-none lg:translate-x-10"
+				aria-hidden="true"
 			>
-				{m.home.hero.primaryCta}
-			</a>
-			<a
-				href={GITHUB_ORG_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex h-11 items-center rounded-lg bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-			>
-				{m.home.hero.secondaryCta}
-			</a>
+				<svg viewBox="0 0 520 520" class="h-full w-full overflow-visible" fill="none">
+					<g class="totem-rings"><g class="totem-orbit">
+					<ellipse
+						cx="260"
+						cy="260"
+						rx="248"
+						ry="104"
+						transform="rotate(-26 260 260)"
+						stroke="var(--foreground)"
+						stroke-opacity="0.14"
+						stroke-width="1.5"
+					/>
+					<ellipse
+						cx="260"
+						cy="260"
+						rx="248"
+						ry="104"
+						transform="rotate(36 260 260)"
+						stroke="var(--foreground)"
+						stroke-opacity="0.14"
+						stroke-width="1.5"
+					/>
+					<circle
+						cx="260"
+						cy="260"
+						r="236"
+						stroke="var(--foreground)"
+						stroke-opacity="0.12"
+						stroke-width="1.2"
+						stroke-dasharray="2 9"
+					/>
+					</g></g>
+					{/* 三色 asterisk，几何同 favicon（viewBox 64，stroke 7，圆头）：三笔依次从中心弹出 */}
+					<g stroke-width="40" stroke-linecap="round">
+						<line class="totem-line totem-line-1" x1="260" y1="126" x2="260" y2="394" stroke="var(--esap-yellow)" />
+						<line class="totem-line totem-line-2" x1="260" y1="126" x2="260" y2="394" transform="rotate(60 260 260)" stroke="var(--esap-pink)" />
+						<line class="totem-line totem-line-3" x1="260" y1="126" x2="260" y2="394" transform="rotate(-60 260 260)" stroke="var(--esap-blue)" />
+					</g>
+					{/* 轨道节点：弹入后保持 */}
+					<circle class="totem-dot totem-dot-1" cx="72" cy="322" r="5" fill="var(--esap-blue)" />
+					<circle class="totem-dot totem-dot-2" cx="462" cy="190" r="4" fill="var(--esap-pink)" />
+					<circle class="totem-dot totem-dot-3" cx="152" cy="90" r="3.5" fill="var(--esap-yellow)" />
+				</svg>
+			</div>
 		</div>
+
+		{/* 组织规模数据条：surface-2 色块分区，无边框 */}
+		<dl class="mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-surface-2 sm:grid-cols-4 lg:mb-28">
+			{
+				m.home.hero.stats.map((stat, i) => (
+					<div class="hero-fade flex flex-col-reverse gap-1.5 px-6 py-7 sm:px-8 sm:py-9" style={`animation-delay: ${460 + i * 90}ms`}>
+						<dt class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+							{stat.label}
+						</dt>
+						<dd class="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+							{fill(stat.value)}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
 	</div>
 </section>

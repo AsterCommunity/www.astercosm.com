@@ -1,0 +1,157 @@
+---
+import { type Lang, pagePath, t } from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+
+// 真实品牌图标来自各产品自己的 favicon（apps/www/public/brand/，见 AGENTS.md 素材同步表）。
+// 没有自有 favicon 的产品退回本站 favicon，不伪造标识。
+const icons: Record<string, string> = {
+	AsterDrive: "/brand/asterdrive.svg",
+	AsterForge: "/brand/asterforge.svg",
+	AsterACME: "/brand/asteracme.svg",
+	AsterYggdrasil: "/brand/asteryggdrasil.svg",
+};
+const fallbackIcon = "/favicon.svg";
+
+type Item = (typeof m.projects.groups)[number]["items"][number];
+const groups = m.projects.groups;
+const systems =
+	groups.find((g) => g.heading === "Systems" || g.heading === "系统") ??
+	groups[0];
+const foundations =
+	groups.find((g) => g.heading === "Foundations" || g.heading === "底座") ??
+	groups[1];
+const tabs = [
+	{
+		id: "systems",
+		label: m.home.projects.tabs.systems,
+		items: systems?.items ?? ([] as Item[]),
+	},
+	{
+		id: "foundations",
+		label: m.home.projects.tabs.foundations,
+		items: foundations?.items ?? ([] as Item[]),
+	},
+];
+
+const siteHost = (item: Item) =>
+	"site" in item && item.site ? new URL(item.site).hostname : null;
+---
+
+{/* surface-2 整幅色带分区：无框化，靠明度台阶而不是边框切区 */}
+<section data-reveal class="bg-surface-2">
+	<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+		<div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
+			<div class="lg:sticky lg:top-24 lg:self-start">
+				<h2 class="text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl">
+					{m.home.projects.title}
+				</h2>
+				<p class="mt-6 max-w-sm text-base leading-relaxed text-muted-foreground">
+					{m.home.projects.body}
+				</p>
+				<a
+					href={pagePath(lang, "projects")}
+					class="group mt-7 inline-flex items-center gap-2 rounded-full bg-surface-3 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				>
+					{m.home.projects.cta}
+					<svg
+						class="transition-transform group-hover:translate-x-0.5"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+
+			{/* 纯 CSS 单选 tab：无 JS 时同样可切换，两个面板都在 DOM 中 */}
+			<div class="project-tabs min-w-0">
+				<div role="tablist" aria-label={m.home.projects.kicker} class="flex items-center gap-2">
+					{
+						tabs.map((tab, i) => (
+							<label class="flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground has-[:checked]:bg-surface-3 has-[:checked]:font-medium has-[:checked]:text-foreground has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
+								<input
+									type="radio"
+									name="home-projects-tab"
+									value={tab.id}
+									checked={i === 0}
+									class="sr-only"
+								/>
+								{tab.label}
+								<span class="font-mono text-xs tabular-nums">{tab.items.length}</span>
+							</label>
+						))
+					}
+				</div>
+
+				{
+					tabs.map((tab) => (
+						<ol data-tab-panel={tab.id} class="reveal-stagger mt-4 flex flex-col gap-1">
+							{tab.items.map((item) => (
+								<li data-reveal>
+									<a
+										href={item.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 rounded-xl px-3 py-4 transition-colors hover:bg-surface-3 sm:gap-4 sm:px-4"
+									>
+										<span class="flex size-10 items-center justify-center overflow-hidden rounded-lg bg-surface-3 transition-transform group-hover:scale-105">
+											<img
+												src={icons[item.name] ?? fallbackIcon}
+												alt=""
+												class="size-8"
+												loading="lazy"
+												decoding="async"
+											/>
+										</span>
+										<span class="min-w-0">
+											<span class="flex flex-wrap items-baseline gap-x-2.5">
+												<span class="text-[15px] font-semibold tracking-tight">
+													{item.name}
+												</span>
+												{siteHost(item) && (
+													<span class="font-mono text-[11px] text-muted-foreground">
+														{siteHost(item)}
+													</span>
+												)}
+											</span>
+											<span class="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
+												{item.tagline}
+											</span>
+										</span>
+										<svg
+											class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M7 17 17 7" />
+											<path d="M7 7h10v10" />
+										</svg>
+									</a>
+								</li>
+							))}
+						</ol>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

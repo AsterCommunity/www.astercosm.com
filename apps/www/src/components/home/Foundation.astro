@@ -1,0 +1,105 @@
+---
+import { FORGE_URL, type Lang, pagePath, t } from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+const principles = m.philosophy.principles.items;
+---
+
+<section data-reveal>
+	<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+		<div class="grid gap-10 lg:grid-cols-[0.95fr_0.85fr_1fr] lg:gap-12">
+			<div>
+				<h2 class="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+					{m.home.foundation.title}
+				</h2>
+				<p class="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
+					{m.home.foundation.body}
+				</p>
+				<a
+					href={FORGE_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="group mt-7 inline-flex items-center gap-2 rounded-full bg-surface-2 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				>
+					{m.home.foundation.cta}
+					<svg
+						class="transition-transform group-hover:translate-x-0.5"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+
+			{/* 真实数据：crate 分层（Cargo metadata），文字列表而非示意图 */}
+			<div class="rounded-2xl bg-surface-2 p-7 sm:p-8">
+				<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+					{m.home.foundation.layersLabel}
+				</p>
+				<ul class="mt-5 flex flex-col gap-4">
+					{
+						m.home.foundation.layers.map((layer) => (
+							<li class="flex items-baseline gap-4">
+								<span class="font-mono text-lg font-medium text-foreground tabular-nums">
+									{layer.code}
+								</span>
+								<span class="text-sm">{layer.name}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="rounded-2xl bg-surface-2 p-6">
+				<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+					{m.home.foundation.how.kicker}
+				</p>
+				<ol class="mt-5 flex flex-col gap-5">
+					{
+						principles.map((p) => (
+							<li>
+								<p class="text-sm font-semibold">{p.title}</p>
+								<p class="mt-1 text-xs leading-relaxed text-muted-foreground">{p.body}</p>
+							</li>
+						))
+					}
+				</ol>
+				<a
+					href={pagePath(lang, "philosophy")}
+					class="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-esap-blue-strong"
+				>
+					{m.home.foundation.how.cta}
+					<svg
+						class="transition-transform group-hover:translate-x-0.5"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

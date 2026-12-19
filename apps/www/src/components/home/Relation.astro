@@ -1,5 +1,5 @@
 ---
-import { type Lang, navPath, t } from "@/i18n/ui";
+import { ESAP_URL, type Lang, navPath, t } from "@/i18n/ui";
 
 interface Props {
 	lang: Lang;
@@ -9,25 +9,98 @@ const { lang } = Astro.props;
 const m = t(lang);
 ---
 
-{/* ESAP 关系条带：双组织叙事是品牌核心，首页不能只靠入口卡一句话 */}
-<section data-reveal class="mx-auto max-w-6xl px-6 pb-16">
-	<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
-		{/* 点与文字同段同行（窄屏换行不落孤点），段内用 flex 做数学居中，
-		    不靠 inline 对齐模式猜基线 */}
-		<p class="flex items-center gap-2.5 text-sm text-muted-foreground">
-			<span class="inline-block size-1.5 shrink-0 rounded-full bg-esap-pink" aria-hidden="true"></span>
-			{m.home.relation.text}
-		</p>
-		<a
-			href={navPath(lang, "archive")}
-			class="text-sm font-medium text-esap-pink-strong transition-opacity hover:opacity-80"
-		>
-			{m.home.relation.cta}
-			{/* 行内跟随文字，不用 inline-flex：flex 容器自算 baseline 会浮起 */}
-			<svg class="ml-1 inline-block align-[-1.5px]" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M5 12h14" />
-				<path d="m12 5 7 7-7 7" />
-			</svg>
-		</a>
+<section data-reveal>
+	<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+		<div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14">
+			<div>
+				<h2 class="text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl">
+					{m.home.relation.title}
+				</h2>
+				<p class="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
+					{m.home.relation.body}
+				</p>
+				<a
+					href={navPath(lang, "archive")}
+					class="group mt-7 inline-flex items-center gap-2 rounded-full bg-surface-2 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				>
+					{m.home.relation.cta}
+					<svg
+						class="transition-transform group-hover:translate-x-0.5"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+
+			<div class="reveal-stagger grid gap-4 sm:grid-cols-2">
+				{
+					m.home.relation.cards.map((card, i) => {
+						const isAster = i === 0;
+						const href = isAster ? navPath(lang, "home") : card.href;
+						return (
+							<a
+								href={href}
+								target={card.external ? "_blank" : undefined}
+								rel={card.external ? "noopener noreferrer" : undefined}
+								data-reveal
+								class="group flex flex-col rounded-2xl bg-surface-2 p-7 transition-colors hover:bg-muted sm:p-8"
+							>
+								<div class="flex items-center gap-3">
+									{isAster ? (
+										<img
+											src="/favicon.svg"
+											alt=""
+											class="size-9"
+											loading="lazy"
+											draggable="false"
+										/>
+									) : (
+										<img
+											src="/brand/esap.svg"
+											alt=""
+											class="size-9"
+											loading="lazy"
+											decoding="async"
+										/>
+									)}
+									<h3 class="text-xl font-semibold tracking-tight">{card.name}</h3>
+								</div>
+								<p class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+									{card.body}
+								</p>
+								<span class="mt-8 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+									{card.external ? ESAP_URL.replace("https://", "") : "www.astercosm.com"}
+									<svg
+										class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+										width="12"
+										height="12"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M7 17 17 7" />
+										<path d="M7 7h10v10" />
+									</svg>
+								</span>
+							</a>
+						);
+					})
+				}
+			</div>
+		</div>
 	</div>
 </section>
