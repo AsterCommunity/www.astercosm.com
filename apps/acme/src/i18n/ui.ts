@@ -127,6 +127,7 @@ const en = {
 		toggleTheme: "Toggle color theme",
 		toggleLang: "切换到中文",
 		skipToContent: "Skip to content",
+		menu: "Navigation menu",
 	},
 	hero: {
 		title: "The ACME client built from the protocol up.",
@@ -142,14 +143,12 @@ const en = {
 			"A real command against a real CA, straight from the README. The key stays local; the CLI finds or creates the account.",
 	},
 	cratesSection: {
-		kicker: "What is in the box",
 		title: "Eleven crates, layered by ownership.",
 		docsCta: "Browse the repository",
 	},
 	status: {
-		kicker: "Status",
 		title: "The certificate lifecycle, working today.",
-		body: "The CLI issues, renews, deploys, and revokes certificates for DNS names and IP addresses against real CAs — and keeps them fresh unattended. Pre-release crates are on crates.io, with built-in DNS automation for Cloudflare, Alibaba Cloud, Tencent Cloud, and Huawei Cloud shipping today.",
+		body: "The CLI issues, renews, deploys, and revokes certificates for DNS names and IP addresses against real CAs, and keeps them fresh unattended. Pre-release crates are on crates.io; built-in DNS automation covers Cloudflare, Alibaba Cloud, Tencent Cloud, and Huawei Cloud.",
 		available: "Available",
 		inDevelopment: "In development",
 		planned: "Planned",
@@ -210,7 +209,6 @@ const en = {
 		cta: "Read the changelog",
 	},
 	start: {
-		kicker: "Start here",
 		title: "Meet the CLI.",
 		body: "One binary manages the certificate lifecycle against public CAs — issue, renew, deploy, revoke. Install the published CLI from crates.io, or embed the library crates directly.",
 		step1: "Install the CLI and register an account",
@@ -222,7 +220,7 @@ const en = {
 	},
 	cta: {
 		title: "Issue your first certificate.",
-		body: "Everything is open source, MIT or Apache-2.0 licensed, and growing in the open.",
+		body: "Open source under MIT OR Apache-2.0.",
 		primary: "View on GitHub",
 		secondary: "AsterCosmos",
 	},
@@ -250,6 +248,7 @@ const zh: Messages = {
 		toggleTheme: "切换颜色主题",
 		toggleLang: "Switch to English",
 		skipToContent: "跳到正文",
+		menu: "导航菜单",
 	},
 	hero: {
 		title: "协议优先的 ACME 客户端",
@@ -265,12 +264,10 @@ const zh: Messages = {
 			"对着真实 CA 跑的真实命令，直接来自 README。密钥保存在本地，CLI 查找或创建账户",
 	},
 	cratesSection: {
-		kicker: "里面有什么",
 		title: "十一个 crate，按所有权分层",
 		docsCta: "浏览仓库",
 	},
 	status: {
-		kicker: "进展",
 		title: "证书全生命周期，今天就能用",
 		body: "CLI 今天就能对真实 CA 的域名与 IP 地址签发、续期、部署和吊销证书，并无人值守地保持更新。预发布 crate 已上 crates.io，内置 Cloudflare、阿里云、腾讯云与华为云的 DNS 自动化今天可用",
 		available: "已可用",
@@ -330,7 +327,6 @@ const zh: Messages = {
 		cta: "查看更新日志",
 	},
 	start: {
-		kicker: "从这里开始",
 		title: "先认识 CLI",
 		body: "一个二进制，对接公开 CA 管理证书全生命周期——签发、续期、部署、吊销。CLI 已发布到 crates.io，库 crate 也可直接嵌入",
 		step1: "安装 CLI 并注册账户",
@@ -341,7 +337,7 @@ const zh: Messages = {
 	},
 	cta: {
 		title: "签发你的第一张证书",
-		body: "全部开源，MIT OR Apache-2.0 授权，在公开开发中成长",
+		body: "以 MIT OR Apache-2.0 开源",
 		primary: "在 GitHub 查看",
 		secondary: "AsterCosmos",
 	},

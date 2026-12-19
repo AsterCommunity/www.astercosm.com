@@ -10,7 +10,7 @@ const m = t(lang);
 ---
 
 <section class="mx-auto max-w-6xl px-6 pt-20 pb-16 lg:pt-28">
-	<div class="hero-rise mx-auto max-w-3xl text-center">
+	<div class="mx-auto max-w-4xl text-center">
 		<p
 			class="inline-flex items-center gap-2 rounded-full bg-surface-2 px-4 py-1.5 text-sm text-muted-foreground"
 		>
@@ -23,11 +23,11 @@ const m = t(lang);
 			{m.hero.status}
 		</p>
 		<h1
-			class="mt-7 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+			class="mt-7 text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
 		>
 			{m.hero.title}
 		</h1>
-		<p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+		<p class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
 			{m.hero.subtitle}
 		</p>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -35,13 +35,13 @@ const m = t(lang);
 				href={GITHUB_URL}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+				class="inline-flex h-12 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
 			>
 				{m.hero.primaryCta}
 			</a>
 			<a
 				href={WWW_URL}
-				class="inline-flex h-11 items-center rounded-lg bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				class="inline-flex h-12 items-center rounded-full bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 			>
 				{m.hero.secondaryCta}
 			</a>

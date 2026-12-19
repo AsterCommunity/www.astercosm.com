@@ -170,8 +170,9 @@ AsterDrive 前端更新后 `bun run capture:scenes -- --binary /path/to/aster_dr
 `astergate-landing` → gate.astercosm.com，`asterforge-landing` → forge.astercosm.com，
 `asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com）。
 Worker 与自定义域名配置在各自 `wrangler.jsonc`，不手动编辑生成产物；DNS、zone 与
-Cloudflare 账号侧设置由仓库所有者管理。前置：GitHub secrets `CLOUDFLARE_API_TOKEN`
-（Account → Workers Scripts → Admin + Zone → DNS → Write + Workers Routes → Write）与
+Cloudflare 账号侧设置由仓库所有者管理。CI 只负责部署 Worker：GitHub secrets
+`CLOUDFLARE_API_TOKEN` 只需 Workers Scripts 权限（不含 DNS / Zone 写权限），DNS 记录与
+自定义域名变更由人工在 Cloudflare 控制台完成，workflow 不做 DNS 操作；另需
 `CLOUDFLARE_ACCOUNT_ID`。接入新站点：新建 `apps/<name>/`（Astro 站点 + `wrangler.jsonc`），
 在 `deploy.yml` 加一个部署步骤即可。
 
