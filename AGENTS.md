@@ -17,6 +17,7 @@ apps/gate/          @astercosm/gate — gate.astercosm.com AsterGate 预告页�
 apps/forge/         @astercosm/forge — forge.astercosm.com AsterForge 落地页（无 JS 框架运行时）
 apps/acme/          @astercosm/acme — acme.astercosm.com AsterACME 落地页（无 JS 框架运行时）
 apps/yggdrasil/     @astercosm/yggdrasil — yggdrasil.astercosm.com AsterYggdrasil 落地页（无 JS 框架运行时）
+apps/security/      @astercosm/security — security.astercosm.com 组织级安全公告站（内容集合读 advisory 投影）
 packages/tokens/    @astercosm/tokens — AsterDrive D9 设计 token 事实源在 AsterDrive（drive、gate、acme 依赖）
 ```
 
@@ -24,8 +25,8 @@ packages/tokens/    @astercosm/tokens — AsterDrive D9 设计 token 事实源�
 
 ```bash
 bun install
-bun run dev                   # 六站并行：www 4321 / drive 4322 / gate 4323 / forge 4324 / acme 4325 / yggdrasil 4326
-bun run dev:www / dev:drive / dev:gate / dev:forge / dev:acme / dev:yggdrasil   # 单独拉起某一站
+bun run dev                   # 七站并行：www 4321 / drive 4322 / gate 4323 / forge 4324 / acme 4325 / yggdrasil 4326 / security 4327
+bun run dev:www / dev:drive / dev:gate / dev:forge / dev:acme / dev:yggdrasil / dev:security   # 单独拉起某一站
 bun run build                 # 构建全部站点
 bun run check                 # biome + 全部 app 的 astro check（必须全绿才算完）
 bun run capture:esap          # www 的 ESAP 实拍管线（见 README）
@@ -104,7 +105,26 @@ app 差异：
   **状态分节口径同 acme**（Available / In development 两档，无 Planned 就不
   渲染该档），能力清单与主仓库 README/changelog 保持一致。
 
+- **apps/security**：组织级安全公告站。**数据管线**：公告内容来自 public 的
+  AsterCommunity/security-advisories 投影仓库（内容是产品仓库 GHSA 的生成物，禁手写），
+  `scripts/fetch-advisories.sh` 在 dev/build 前浅克隆到 `.advisories/`（gitignore），
+  content layer 的 glob loader 直接读，仓库公开所以 CI 与本地都无凭据；投影仓库更新后
+  重跑 fetch 即得新版。**语言口径**：导航/标签/页面结构双语（`src/i18n/ui.ts`），公告
+  正文保持 GitHub advisory 的英文发布原文（官方文本，不翻译改写），双语一一对应体现在
+  结构上。**视觉 token**：唯一事实源 `src/styles/tokens.css`，取自 `apps/www` 的
+  org 门面色板（D9 骨架 + ESAP 三色 accent）——组织级站点不引入任何单一产品的品牌色相
+  （蓝归 Drive、teal 归 Forge、emerald 归 Yggdrasil）；severity 三档语义色映射既有值
+  （high/critical=通用 destructive 红、medium=ESAP 黄 strong、low=ESAP 蓝 strong），
+  色值不发明，出处见 tokens.css 文件头。
+
 ## 素材同步
+
+### apps/security（来源：AsterCommunity/security-advisories 投影仓库）
+
+| 本站路径                                                  | 来源                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------- |
+| `apps/security/public/favicon.svg`、`og.png`              | 复制自 `apps/www/public/`（组织品牌素材；www 改版时手工同步） |
+| `apps/security/src/content.config.ts` 读的 `.advisories/` | 构建时由 `scripts/fetch-advisories.sh` 克隆投影仓库，不入库   |
 
 ### apps/drive（来源：AsterDrive 主仓库）
 
@@ -168,7 +188,8 @@ AsterDrive 前端更新后 `bun run capture:scenes -- --binary /path/to/aster_dr
 `main` 推送 → GitHub Actions 构建全部站点 → `wrangler deploy` 到 Cloudflare Workers
 （`astercosm-www` → www.astercosm.com，`asterdrive-landing` → drive.astercosm.com，
 `astergate-landing` → gate.astercosm.com，`asterforge-landing` → forge.astercosm.com，
-`asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com）。
+`asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com，
+`astersecurity-advisories` → security.astercosm.com）。
 Worker 与自定义域名配置在各自 `wrangler.jsonc`，不手动编辑生成产物；DNS、zone 与
 Cloudflare 账号侧设置由仓库所有者管理。CI 只负责部署 Worker：GitHub secrets
 `CLOUDFLARE_API_TOKEN` 只需 Workers Scripts 权限（不含 DNS / Zone 写权限），DNS 记录与

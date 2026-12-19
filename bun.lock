@@ -78,6 +78,21 @@
         "typescript": "^6.0.3",
       },
     },
+    "apps/security": {
+      "name": "@astercosm/security",
+      "version": "0.1.0",
+      "dependencies": {
+        "@astrojs/sitemap": "^3.7.4",
+        "astro": "^7.4.2",
+      },
+      "devDependencies": {
+        "@astrojs/check": "^0.9.12",
+        "@fontsource-variable/geist": "^5.3.0",
+        "@tailwindcss/vite": "^4.3.3",
+        "tailwindcss": "^4.3.3",
+        "typescript": "^6.0.3",
+      },
+    },
     "apps/www": {
       "name": "@astercosm/www",
       "version": "1.0.0",
@@ -125,6 +140,8 @@
     "@astercosm/forge": ["@astercosm/forge@workspace:apps/forge"],
 
     "@astercosm/gate": ["@astercosm/gate@workspace:apps/gate"],
+
+    "@astercosm/security": ["@astercosm/security@workspace:apps/security"],
 
     "@astercosm/tokens": ["@astercosm/tokens@workspace:packages/tokens"],
 
