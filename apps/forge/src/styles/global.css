@@ -171,3 +171,17 @@ body {
 .code-panel .tok-plain {
 	color: oklch(0.8662 0.0177 183.47);
 }
+
+/* 首屏代码面板轻升入场（文字保持静态） */
+@keyframes hero-shot-in {
+	from {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero-shot {
+		animation: hero-shot-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+}

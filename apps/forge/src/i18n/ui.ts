@@ -111,12 +111,12 @@ const en = {
 		toggleTheme: "Toggle color theme",
 		toggleLang: "切换到中文",
 		skipToContent: "Skip to content",
+		menu: "Navigation menu",
 	},
 	hero: {
-		kicker: "Shared foundation for Aster services",
 		title: "The runtime your service plugs into.",
 		subtitle:
-			"Every service needs the same hard parts: consistent data, sign-in, mail that actually goes out, background jobs, and a clean start and stop. AsterForge builds them once, instead of each product keeping its own copy. Your product keeps its own rules.",
+			"Every service needs the same hard parts: consistent data, sign-in, outgoing mail, background jobs, and a clean start and stop. AsterForge builds them once. Your product keeps its own rules.",
 		primaryCta: "Read the guide",
 		secondaryCta: "Browse crates",
 		note: "Used by AsterDrive, AsterYggdrasil and other Aster services",
@@ -127,7 +127,6 @@ const en = {
 			"Register what you need, then run. Startup order, health checks and graceful shutdown are handled for you.",
 	},
 	crates: {
-		kicker: "What is in the box",
 		title: "Thirty-seven crates in four layers.",
 		body: "Every crate is product-neutral and declares its layer. A crate depends only on the layers below it, and CI checks that from Cargo metadata. Take the ones your service needs.",
 		layers: {
@@ -151,9 +150,8 @@ const en = {
 		docsCta: "Crate overview",
 	},
 	conventions: {
-		kicker: "Conventions",
 		title: "Every crate follows the same rules.",
-		body: "This release cycle turned many shared rules into checks: break one and the compiler or CI fails, so nobody has to catch it in review.",
+		body: "Shared rules are enforced by the compiler and CI: break one and the build fails, before review.",
 		items: conventionItems([
 			{
 				key: "layers",
@@ -207,7 +205,6 @@ const en = {
 		cta: "Read the RFCs",
 	},
 	boundary: {
-		kicker: "The boundary",
 		title: "Forge owns the mechanics. Your product owns the meaning.",
 		body: "Forge holds mechanisms, not product semantics. Permissions, user-facing API behavior, product entities, task payloads, audit actions and business repositories stay in your repository.",
 		ours: {
@@ -237,7 +234,6 @@ const en = {
 		cta: "Read the integration principles",
 	},
 	start: {
-		kicker: "Start here",
 		title: "One command to a running service.",
 		body: "The bundled Actix service template wires the runtime, database, migrations, background tasks, mail outbox and audit components, with a frontend panel and CI. Your own migrations get their own crate.",
 		step1: "Generate the project",
@@ -251,7 +247,6 @@ const en = {
 		apiCta: "Crate overview",
 	},
 	reference: {
-		kicker: "Proof, not promises",
 		title: "Already running inside real products.",
 		body: "AsterDrive and AsterYggdrasil are reference integrations. Read their code to see exactly where shared infrastructure stops and product behavior begins.",
 		items: [
@@ -270,7 +265,7 @@ const en = {
 	},
 	cta: {
 		title: "Give your next service a foundation.",
-		body: "Everything is open source, documented, and MIT or Apache-2.0 licensed.",
+		body: "Open source, documented, MIT OR Apache-2.0.",
 		primary: "Read the guide",
 		secondary: "AsterCosmos",
 	},
@@ -301,12 +296,12 @@ const zh: Messages = {
 		toggleTheme: "切换颜色主题",
 		toggleLang: "Switch to English",
 		skipToContent: "跳到正文",
+		menu: "导航菜单",
 	},
 	hero: {
-		kicker: "Aster 服务共享的底座",
 		title: "你的服务接入的运行时底座",
 		subtitle:
-			"每个服务都绕不开同一批难写对的事：数据一致、用户登录、邮件真正发出去、后台任务，以及干净地启动和停止。AsterForge 把这些只做一份，产品不必各自重写。产品自己的规则，仍归产品自己",
+			"每个服务都绕不开同一批难写对的事：数据一致、用户登录、邮件真正发出去、后台任务，以及干净地启动和停止。AsterForge 把这些只做一份，产品只写自己的规则",
 		primaryCta: "阅读接入指南",
 		secondaryCta: "浏览模块",
 		note: "AsterDrive、AsterYggdrasil 等 Aster 服务正在使用",
@@ -317,7 +312,6 @@ const zh: Messages = {
 			"注册你需要的组件，然后启动。启动顺序、健康检查与优雅关闭都由底座处理",
 	},
 	crates: {
-		kicker: "里面有什么",
 		title: "三十七个 crate，分四层",
 		body: "每个 crate 都与具体产品无关，并声明自己所在的层。crate 只依赖比自己低的层，CI 根据 Cargo metadata 检查。服务需要哪些，就接哪些",
 		layers: {
@@ -341,9 +335,8 @@ const zh: Messages = {
 		docsCta: "crate 总览",
 	},
 	conventions: {
-		kicker: "约定",
 		title: "每个 crate 守同一套规矩",
-		body: "这一轮把不少共享规矩写成了检查：违反了，编译或 CI 直接失败，不用指望 review 时有人记得",
+		body: "共享规矩由编译器和 CI 把关：违反一条，构建直接失败，不用等 review 时有人记得",
 		items: conventionItems([
 			{
 				key: "layers",
@@ -397,7 +390,6 @@ const zh: Messages = {
 		cta: "阅读 RFC",
 	},
 	boundary: {
-		kicker: "边界",
 		title: "机制归底座，意义归产品",
 		body: "Forge 只管机制，不管产品语义。权限、对外的 API 行为、产品实体、任务载荷、审计动作与业务仓储，都留在你的仓库里",
 		ours: {
@@ -427,7 +419,6 @@ const zh: Messages = {
 		cta: "阅读接入原则",
 	},
 	start: {
-		kicker: "从这里开始",
 		title: "一条命令，得到一个能跑的服务",
 		body: "内置的 Actix 服务模板已经接好运行时、数据库、migration、后台任务、邮件发件箱与审计组件，还带前端面板和 CI。你自己的 migration 放在单独的 crate 里",
 		step1: "生成项目",
@@ -441,7 +432,6 @@ const zh: Messages = {
 		apiCta: "crate 总览",
 	},
 	reference: {
-		kicker: "不是承诺，是证据",
 		title: "已经在真实产品里跑着",
 		body: "AsterDrive 与 AsterYggdrasil 是接入参考。读它们的代码，能看清共享基础设施在哪里停下、产品行为从哪里开始",
 		items: [

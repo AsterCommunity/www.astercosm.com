@@ -15,20 +15,19 @@ const principlesUrl =
 ---
 
 {/* 与上一节「约定」同为页面底色，用 hairline 分隔 */}
-<section id="boundary" class="scroll-mt-16 border-t border-border">
-	<div class="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+<section id="boundary" class="scroll-mt-16">
+	<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
 		{/* 通栏标题 + 左右对开的硬边界。左边是底座（品牌色），
 		    右边是产品（中性色），两栏之间不留模糊地带。 */}
 		<div data-reveal class="max-w-3xl">
-			<p class="font-mono text-sm text-primary">{m.boundary.kicker}</p>
-			<h2 class="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+			<h2 class="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl">
 				{m.boundary.title}
 			</h2>
 			<p class="mt-5 leading-relaxed text-muted-foreground">{m.boundary.body}</p>
 		</div>
 
 		<div class="reveal-stagger mt-12 grid gap-6 sm:grid-cols-2">
-			<div data-reveal class="rounded-xl border border-primary/25 bg-surface-2 p-6">
+			<div data-reveal class="rounded-2xl bg-surface-2 p-7 sm:p-8">
 				<h3 class="font-mono text-xs tracking-wide text-primary uppercase">
 					{m.boundary.ours.title}
 				</h3>
@@ -47,7 +46,7 @@ const principlesUrl =
 				</ul>
 			</div>
 
-			<div data-reveal class="rounded-xl border border-border bg-surface-2 p-6">
+			<div data-reveal class="rounded-2xl bg-surface-2 p-7 sm:p-8">
 				<h3 class="font-mono text-xs tracking-wide text-muted-foreground uppercase">
 					{m.boundary.yours.title}
 				</h3>

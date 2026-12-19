@@ -22,6 +22,7 @@ export const en = {
 		toggleTheme: "Toggle color theme",
 		toggleLang: "切换到中文",
 		skipToContent: "Skip to content",
+		menu: "Navigation menu",
 	},
 	hero: {
 		title: "Your world deserves its own login.",
@@ -37,14 +38,12 @@ export const en = {
 			"Boots with SQLite and local storage, seeds its defaults, and prints the listen address. No external services required.",
 	},
 	protocol: {
-		kicker: "Protocol surface",
 		title: "The endpoints your launcher already speaks.",
-		body: "Point an authlib-injector launcher at /api/yggdrasil and it just works — the full Yggdrasil protocol surface, implemented against the spec.",
+		body: "Point an authlib-injector launcher at /api/yggdrasil. The full Yggdrasil protocol surface, implemented against the spec.",
 	},
 	status: {
-		kicker: "Status",
 		title: "In beta, already serving worlds.",
-		body: "The core is stable and in active operation: the full Yggdrasil protocol, the skin site, multiple login methods, the texture library review workflow, and scoped operator management shipped through six alpha releases into beta.",
+		body: "The core is stable and in active use: the full Yggdrasil protocol, the skin site, multiple login methods, the texture library review workflow, and scoped operator management. Six alpha releases led to beta.",
 		available: "Available",
 		inDevelopment: "In development",
 		items: [
@@ -106,7 +105,6 @@ export const en = {
 		cta: "Read the changelog",
 	},
 	start: {
-		kicker: "Start here",
 		title: "Grow your server a login.",
 		body: "One binary serves the skin site and the Yggdrasil API on the same port. Start from SQLite and local storage, move to PostgreSQL/MySQL and S3/MinIO when you need to.",
 		step1: "Run from source",
@@ -121,7 +119,7 @@ export const en = {
 	},
 	cta: {
 		title: "Your world, your keys.",
-		body: "Player identities, texture files, signing keys, and the database stay on your own infrastructure — fully open source under MIT OR Apache-2.0, growing in the open.",
+		body: "Player identities, texture files, signing keys, and the database stay on your own infrastructure. Open source under MIT OR Apache-2.0.",
 		primary: "View on GitHub",
 		secondary: "AsterCosmos",
 	},

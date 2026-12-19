@@ -12,12 +12,11 @@ const m = t(lang);
 ---
 
 <section id="start" data-reveal class="scroll-mt-16 bg-surface-2">
-	<div class="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+	<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
 		{/* 版式与上一节错开：标题通栏，命令堆叠整宽——命令含长 URL/参数，
 		    并排会横向截断，改为整宽堆叠（同 forge Start 的处理） */}
 		<div class="max-w-2xl">
-			<p class="font-mono text-sm text-primary">{m.start.kicker}</p>
-			<h2 class="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+			<h2 class="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl">
 				{m.start.title}
 			</h2>
 			<p class="mt-5 leading-relaxed text-muted-foreground">{m.start.body}</p>
@@ -51,7 +50,7 @@ const m = t(lang);
 				href={GITHUB_URL}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+				class="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
 			>
 				{m.start.docsCta}
 				<span aria-hidden="true">↗</span>
@@ -60,7 +59,7 @@ const m = t(lang);
 				href={CRATES_TREE_URL}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex h-11 items-center gap-2 rounded-lg bg-surface-3 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				class="inline-flex h-12 items-center gap-2 rounded-full bg-surface-3 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 			>
 				{m.start.apiCta}
 				<span aria-hidden="true">↗</span>
