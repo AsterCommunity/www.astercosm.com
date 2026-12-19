@@ -163,9 +163,10 @@ body {
 	content: "";
 	position: absolute;
 	right: -0.05em;
-	top: 0.09em;
+	top: 50%;
 	width: 0.07em;
-	height: 0.84em;
+	height: 0.72em;
+	transform: translateY(-50%);
 	border-radius: 2px;
 	background: var(--primary);
 	opacity: 0;
@@ -194,6 +195,7 @@ body {
 		animation-fill-mode: both;
 	}
 
+	/* 副标题与产品截图同一时刻入场，按钮稍后跟上 */
 	.float-up {
 		animation: float-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 		animation-delay: calc(var(--tw-total, 0ms) + 120ms);
@@ -204,7 +206,7 @@ body {
 	}
 
 	.hero-shot {
-		animation: hero-shot-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-		animation-delay: calc(var(--tw-total, 0ms) + 360ms);
+		animation: hero-shot-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+		animation-delay: calc(var(--tw-total, 0ms) + 120ms);
 	}
 }

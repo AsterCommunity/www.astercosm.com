@@ -14,25 +14,37 @@ const m = t(lang);
 const heroLight = lang === "zh" ? heroLightZh : heroLightEn;
 const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 
-// 打字机：逐字拆 span，纯 CSS 按 --i 依次显形；中文每字比英文稍慢
+// 打字机：逐字拆 span，纯 CSS 按 --i 依次显形；中文每字比英文稍慢。
+// 换行分组：英文按单词；中文按“字 + 紧随标点”，标点不落行首，窄屏可正常折行
 const stepMs = lang === "zh" ? 58 : 38;
-const words = m.hero.title.split(" ").map((word) => [...word]);
+const groups =
+	lang === "zh"
+		? (
+				m.hero.title.match(
+					/[^，。！？、；：,.!?;:]+[，。！？、；：,.!?;:]*/g,
+				) ?? [m.hero.title]
+			).map((group) => [...group])
+		: m.hero.title.split(" ").map((word) => [...word]);
 let charIndex = 0;
-const typedWords = words.map((chars) =>
+const typedGroups = groups.map((chars) =>
 	chars.map((ch) => ({ ch, i: charIndex++ })),
 );
 const totalMs = charIndex * stepMs;
+const joiner = lang === "zh" ? "" : " ";
 ---
 
-<section class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28">
-	<div class="mx-auto max-w-4xl text-center" style={`--tw-step: ${stepMs}ms; --tw-total: ${totalMs}ms;`}>
+<section
+	class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28"
+	style={`--tw-step: ${stepMs}ms; --tw-total: ${totalMs}ms;`}
+>
+	<div class="mx-auto max-w-4xl text-center">
 		<h1
 			class="text-[clamp(2.6rem,6.4vw,5.25rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
 		>
 			{
-				typedWords.map((chars, wi) => (
+				typedGroups.map((chars, wi) => (
 					<>
-						{wi > 0 && " "}
+						{wi > 0 && joiner}
 						<span class="tw-word">
 							{chars.map(({ ch, i }) => (
 								<span class="tw-char" style={`--i: ${i}`}>
