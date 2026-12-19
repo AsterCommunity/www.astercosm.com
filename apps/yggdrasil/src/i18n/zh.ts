@@ -19,6 +19,7 @@ export const zh: Messages = {
 		toggleTheme: "切换颜色主题",
 		toggleLang: "Switch to English",
 		skipToContent: "跳到正文",
+		menu: "导航菜单",
 	},
 	hero: {
 		title: "自己的世界，自己的登录",
@@ -34,13 +35,11 @@ export const zh: Messages = {
 			"默认 SQLite 与本地存储，自动播种默认数据，启动后打印监听地址。不需要任何外部服务",
 	},
 	protocol: {
-		kicker: "协议面",
 		title: "启动器已经会说的话，它都会听",
 		body: "把 authlib-injector 启动器指向 /api/yggdrasil 就能用——完整的 Yggdrasil 协议面，按规范实现",
 	},
 	status: {
-		kicker: "现状",
-		title: "Beta 通道，已经在服务世界",
+		title: "Beta 阶段，已经在服务世界",
 		body: "核心已稳定并在真实运行：完整的 Yggdrasil 协议、皮肤站、多种登录方式、材质库审核工作流与细粒度 operator 管理，经过六个 alpha 版本进入 beta",
 		available: "已可用",
 		inDevelopment: "构建中",
@@ -100,7 +99,6 @@ export const zh: Messages = {
 		cta: "查看更新日志",
 	},
 	start: {
-		kicker: "从这里开始",
 		title: "给你的服务器种一棵登录树",
 		body: "一个二进制在同一端口上同时服务皮肤站与 Yggdrasil API。从 SQLite 与本地存储起步，需要时再迁到 PostgreSQL/MySQL 与 S3/MinIO",
 		step1: "从源码运行",
@@ -114,7 +112,7 @@ export const zh: Messages = {
 	},
 	cta: {
 		title: "你的世界，钥匙在你手里",
-		body: "玩家身份、材质文件、签名密钥和数据库都留在你自己的基础设施上——MIT OR Apache-2.0 完全开源，在公开开发中成长",
+		body: "玩家身份、材质文件、签名密钥和数据库都留在你自己的基础设施上。MIT OR Apache-2.0 开源",
 		primary: "在 GitHub 查看",
 		secondary: "AsterCosmos",
 	},

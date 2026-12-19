@@ -23,17 +23,17 @@ const stateStyles = {
 	<main id="main">
 	<Hero lang={lang} />
 
-	<section id="plan" class="mx-auto max-w-6xl px-6 py-20">
-		<h2 data-reveal class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+	<section id="plan" class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+		<h2 data-reveal class="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl">
 			{m.pillars.title}
 		</h2>
 		{/* 卡片 stagger 入场：动画式 delay 不碰卡片上可能有的 hover transition */}
-		<div class="reveal-stagger mt-10 grid gap-5 md:grid-cols-3">
+		<div class="reveal-stagger mt-14 grid gap-4 md:grid-cols-3">
 			{
 				m.pillars.items.map((item) => (
 					<div
 						data-reveal
-						class="rounded-xl bg-surface-3 p-6"
+						class="rounded-2xl bg-surface-2 p-7 sm:p-8"
 					>
 						<h3 class="text-lg font-semibold tracking-tight">{item.title}</h3>
 						<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
@@ -44,9 +44,8 @@ const stateStyles = {
 	</section>
 
 	<section id="status" data-reveal class="bg-surface-2">
-		<div class="mx-auto max-w-6xl px-6 py-20">
-			<p class="text-sm font-medium text-primary">{m.status.kicker}</p>
-			<h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+		<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+			<h2 class="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl">
 				{m.status.title}
 			</h2>
 			<p class="mt-5 max-w-2xl leading-relaxed text-muted-foreground">{m.status.body}</p>
@@ -67,26 +66,28 @@ const stateStyles = {
 		</div>
 	</section>
 
-	<section data-reveal class="mx-auto max-w-6xl px-6 py-24 text-center">
-		<h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-			{m.cta.title}
-		</h2>
-		<p class="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">{m.cta.subtitle}</p>
-		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-			<a
-				href={GITHUB_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-			>
-				{m.cta.primary}
-			</a>
-			<a
-				href={WWW_URL}
-				class="inline-flex h-11 items-center rounded-lg bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-			>
-				{m.cta.secondary}
-			</a>
+	<section data-reveal class="mx-auto max-w-6xl px-6 pt-4 pb-28 lg:pb-36">
+		<div class="rounded-3xl bg-surface-2 px-6 py-16 text-center sm:px-12 lg:py-24">
+			<h2 class="text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
+				{m.cta.title}
+			</h2>
+			<p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{m.cta.subtitle}</p>
+			<div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+				<a
+					href={GITHUB_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex h-12 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+				>
+					{m.cta.primary}
+				</a>
+				<a
+					href={WWW_URL}
+					class="inline-flex h-12 items-center rounded-full bg-surface-3 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+				>
+					{m.cta.secondary}
+				</a>
+			</div>
 		</div>
 	</section>
 </main>

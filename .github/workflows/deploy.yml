@@ -1,4 +1,5 @@
 name: Deploy
+# 只部署 Worker 静态资产；CLOUDFLARE_API_TOKEN 无 DNS/Zone 权限，DNS 与自定义域名由人工在 Cloudflare 控制台维护。
 
 on:
   push:

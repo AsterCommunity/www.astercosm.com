@@ -16,11 +16,11 @@ const m = t(lang);
 		{/* 左:文案 */}
 		<div class="lg:col-span-7">
 			<h1
-				class="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+				class="text-[clamp(2.6rem,5.6vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance"
 			>
 				{m.hero.title}
 			</h1>
-			<p class="mt-6 max-w-xl leading-relaxed text-muted-foreground sm:text-lg">
+			<p class="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
 				{m.hero.subtitle}
 			</p>
 
@@ -29,7 +29,7 @@ const m = t(lang);
 					href={docsUrl(lang, "/guide/getting-started")}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+					class="flex h-12 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
 				>
 					{m.hero.primaryCta}
 				</a>
@@ -37,7 +37,7 @@ const m = t(lang);
 					href={GITHUB_URL}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="flex h-11 items-center gap-2 rounded-lg bg-surface-3 border border-border px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+					class="flex h-12 items-center gap-2 rounded-lg bg-surface-3 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 				>
 					{m.hero.secondaryCta}
 				</a>
@@ -134,7 +134,7 @@ const m = t(lang);
 	</div>
 
 	{/* 命令块:README Quick start 原样(clone + cargo run) */}
-	<div class="hero-rise mt-14 lg:mt-16">
+	<div class="hero-shot mt-14 lg:mt-16">
 		<div class="mx-auto w-fit max-w-full">
 			<div class="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 				<p class="font-mono text-xs text-muted-foreground">{m.code.label}</p>
