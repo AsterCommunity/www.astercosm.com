@@ -23,6 +23,9 @@ export const GATE_URL = "https://gate.astercosm.com";
 export const ASTERACME_URL = "https://github.com/AsterCommunity/AsterACME";
 export const ACME_URL = "https://acme.astercosm.com";
 export const FORGE_URL = "https://forge.astercosm.com";
+export const SECURITY_SITE_URL = "https://security.astercosm.com";
+export const SECURITY_PROJECTION_URL =
+	"https://github.com/AsterCommunity/security-advisories";
 export const FORGE_DOCS_URL = "https://forge.docs.astercosm.com";
 
 /** 站内语言切换目标路径（根页） */
@@ -256,6 +259,14 @@ const en = {
 						href: SOURCE_URL,
 						tech: "Astro",
 					},
+					{
+						name: "security.astercosm.com",
+						tagline:
+							"Published security advisories for AsterCommunity projects, with OSV and CSAF records.",
+						href: SECURITY_PROJECTION_URL,
+						site: SECURITY_SITE_URL,
+						tech: "Astro",
+					},
 				],
 			},
 		],
@@ -419,6 +430,7 @@ const en = {
 			home: "Home",
 			philosophy: "Philosophy",
 			archive: "Archive",
+			security: "Security advisories",
 			source: "Site source",
 			github: "GitHub",
 			characterArchive: "Character archive",
@@ -643,6 +655,14 @@ const zh: Messages = {
 						href: SOURCE_URL,
 						tech: "Astro",
 					},
+					{
+						name: "security.astercosm.com",
+						tagline:
+							"AsterCommunity 各项目的已发布安全公告，提供 OSV 与 CSAF 记录",
+						href: SECURITY_PROJECTION_URL,
+						site: SECURITY_SITE_URL,
+						tech: "Astro",
+					},
 				],
 			},
 		],
@@ -796,6 +816,7 @@ const zh: Messages = {
 			home: "首页",
 			philosophy: "理念",
 			archive: "档案",
+			security: "安全公告",
 			source: "本站源码",
 			github: "GitHub",
 			characterArchive: "角色档案",
