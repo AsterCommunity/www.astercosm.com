@@ -1,5 +1,12 @@
 ---
-import { GITHUB_ORG_URL, type Lang, navPath, type PageId, t } from "@/i18n/ui";
+import {
+	ESAP_URL,
+	GITHUB_ORG_URL,
+	type Lang,
+	navPath,
+	type PageId,
+	t,
+} from "@/i18n/ui";
 
 interface Props {
 	lang: Lang;
@@ -9,6 +16,7 @@ interface Props {
 const { lang, page } = Astro.props;
 const m = t(lang);
 const otherLang: Lang = lang === "en" ? "zh" : "en";
+const otherLangLabel = otherLang === "zh" ? "中文" : "EN";
 
 const iconClass = "hidden data-[active]:block";
 
@@ -28,7 +36,26 @@ const links: { id: PageId; label: string }[] = [
 
 		<div class="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
 			{
-				links.map((link) =>
+				links.slice(0, 1).map((link) =>
+					link.id === page ? (
+						<span class="font-medium text-foreground" aria-current="page">{link.label}</span>
+					) : (
+						<a href={navPath(lang, link.id)} class="transition-colors hover:text-foreground">
+							{link.label}
+						</a>
+					),
+				)
+			}
+			<a
+				href={ESAP_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="transition-colors hover:text-foreground"
+			>
+				{m.nav.esap}
+			</a>
+			{
+				links.slice(1).map((link) =>
 					link.id === page ? (
 						<span class="font-medium text-foreground" aria-current="page">{link.label}</span>
 					) : (
@@ -53,11 +80,16 @@ const links: { id: PageId; label: string }[] = [
 				id="lang-toggle"
 				href={navPath(otherLang, page)}
 				data-target-lang={otherLang}
+				lang={otherLang === "zh" ? "zh-CN" : "en"}
 				aria-label={m.a11y.toggleLang}
 				title={m.a11y.toggleLang}
-				class="inline-flex h-9 items-center rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+				class="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
 			>
-				<span aria-hidden="true">A/文</span>
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="9.5"></circle>
+					<path d="M2.5 12h19M12 2.5c2.7 2.6 4 6 4 9.5s-1.3 6.9-4 9.5c-2.7-2.6-4-6-4-9.5s1.3-6.9 4-9.5Z"></path>
+				</svg>
+				<span>{otherLangLabel}</span>
 			</a>
 			<button
 				id="theme-toggle"
@@ -68,7 +100,7 @@ const links: { id: PageId; label: string }[] = [
 			>
 				<svg data-theme-icon="light" class={iconClass} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 					<circle cx="12" cy="12" r="4"></circle>
-					<path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+					<path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
 				</svg>
 				<svg data-theme-icon="dark" class={iconClass} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
@@ -78,6 +110,44 @@ const links: { id: PageId; label: string }[] = [
 					<path d="M8 21h8m-4-4v4"></path>
 				</svg>
 			</button>
+			{/* 移动端导航：details 原生展开，无 JS 可用 */}
+			<details class="group relative md:hidden">
+				<summary
+					class="flex size-9 cursor-pointer list-none items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden"
+					aria-label={m.a11y.menu}
+				>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+						<path d="M4 7h16M4 12h16M4 17h16"></path>
+					</svg>
+				</summary>
+				<div class="absolute top-11 right-0 w-52 rounded-xl border border-border bg-surface-3 p-2 shadow-[0_12px_32px_rgba(15,23,42,0.14)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+					<ul class="flex flex-col text-sm">
+						{
+							links.map((link) => (
+								<li>
+									<a
+										href={navPath(lang, link.id)}
+										aria-current={link.id === page ? "page" : undefined}
+										class={`block rounded-lg px-3 py-2 transition-colors hover:bg-muted ${link.id === page ? "font-medium text-foreground" : "text-muted-foreground"}`}
+									>
+										{link.label}
+									</a>
+								</li>
+							))
+						}
+						<li>
+							<a href={ESAP_URL} target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 text-muted-foreground transition-colors hover:bg-muted">
+								{m.nav.esap}
+							</a>
+						</li>
+						<li>
+							<a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 text-muted-foreground transition-colors hover:bg-muted">
+								{m.nav.github}
+							</a>
+						</li>
+					</ul>
+				</div>
+			</details>
 		</div>
 	</nav>
 </header>

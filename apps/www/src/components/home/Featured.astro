@@ -3,7 +3,13 @@ import heroDarkEn from "@/assets/scenes/hero-dark-en.webp";
 import heroDarkZh from "@/assets/scenes/hero-dark-zh.webp";
 import heroLightEn from "@/assets/scenes/hero-light-en.webp";
 import heroLightZh from "@/assets/scenes/hero-light-zh.webp";
-import { DRIVE_GITHUB_URL, DRIVE_URL, type Lang, pagePath, t } from "@/i18n/ui";
+import {
+	DRIVE_GITHUB_URL,
+	DRIVE_QUICK_TRIAL_URL,
+	type Lang,
+	pagePath,
+	t,
+} from "@/i18n/ui";
 
 interface Props {
 	lang: Lang;
@@ -13,67 +19,131 @@ const { lang } = Astro.props;
 const m = t(lang);
 const shotLight = lang === "zh" ? heroLightZh : heroLightEn;
 const shotDark = lang === "zh" ? heroDarkZh : heroDarkEn;
+
+// 真实快速试用命令，事实源 apps/drive/src/components/Deploy.astro（terminalLines）
+const commandLines = [
+	"mkdir -p ./data && sudo chown -R 10001:10001 ./data",
+	"docker run -d \\",
+	"  --name asterdrive \\",
+	"  -p 127.0.0.1:3000:3000 \\",
+	"  -e ASTER__SERVER__HOST=0.0.0.0 \\",
+	'  -e "ASTER__DATABASE__URL=sqlite:///data/asterdrive.db?mode=rwc" \\',
+	'  -v "$(pwd)/data:/data" \\',
+	"  ghcr.io/astercommunity/asterdrive:latest",
+];
 ---
 
-<section data-reveal class="mx-auto max-w-6xl px-6 pb-24">
-	<div class="overflow-hidden rounded-2xl bg-surface-2">
-		<div class="grid items-center gap-10 p-8 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
-			<div>
-				<p class="font-mono text-sm text-esap-blue-strong">{m.home.featured.kicker}</p>
-				<h2 class="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-					{m.home.featured.title}
+{/* 反色整幅区块：明暗节奏的支点，在亮/暗主题下互为反色 */}
+<section data-reveal class="bg-foreground text-surface-1">
+	<div class="mx-auto max-w-6xl px-6 py-24 lg:py-32">
+		<div class="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+			<div class="lg:sticky lg:top-24">
+				<h2 class="flex items-center">
+					{/* 反色区块：亮色主题下底色为深，用 light 版（浅色字）；暗色主题下底色为浅，用 dark 版 */}
+					<img
+						src="/brand/asterdrive-light.svg"
+						alt={m.home.featured.title}
+						width={3600}
+						height={1408}
+						class="h-10 w-auto dark:hidden sm:h-12"
+						draggable="false"
+					/>
+					<img
+						src="/brand/asterdrive-dark.svg"
+						alt={m.home.featured.title}
+						width={3600}
+						height={1408}
+						class="hidden h-10 w-auto dark:block sm:h-12"
+						draggable="false"
+					/>
 				</h2>
-				<p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+				<p class="mt-3 text-xl font-medium text-surface-1/90 sm:text-2xl">
+					{m.home.featured.tagline}
+				</p>
+				<p class="mt-5 max-w-md text-base leading-relaxed text-surface-1/65">
 					{m.home.featured.body}
 				</p>
-				<div class="mt-7 flex flex-wrap items-center gap-3">
+				<div class="mt-10 flex flex-wrap items-center gap-3">
 					<a
-						href={DRIVE_URL}
+						href={DRIVE_QUICK_TRIAL_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+						class="inline-flex h-11 items-center gap-2 rounded-full bg-surface-1 px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-85"
 					>
 						{m.home.featured.cta}
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
 					</a>
 					<a
 						href={DRIVE_GITHUB_URL}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex h-10 items-center rounded-lg bg-surface-3 px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+						class="inline-flex h-11 items-center px-3 text-sm font-medium text-surface-1/75 underline decoration-surface-1/25 underline-offset-4 transition-colors hover:text-surface-1"
 					>
 						{m.home.featured.repoCta}
 					</a>
 				</div>
 			</div>
 
-			{/* 物料必须产品原生：组织旗舰系统的真实面板截图，亮暗双版实拍 */}
-			<div
-				class="overflow-hidden rounded-xl [filter:drop-shadow(0_18px_36px_rgba(0,0,0,0.14))] dark:[filter:drop-shadow(0_18px_40px_rgba(0,0,0,0.5))]"
-			>
-				<img
-					src={shotLight.src}
-					alt={m.home.featured.alt}
-					width={1600}
-					height={1000}
-					class="h-auto w-full dark:hidden"
-					loading="lazy"
-					decoding="async"
-				/>
-				<img
-					src={shotDark.src}
-					alt={m.home.featured.alt}
-					width={1600}
-					height={1000}
-					class="hidden h-auto w-full dark:block"
-					loading="lazy"
-					decoding="async"
-				/>
+			<div class="min-w-0">
+				{/* 物料必须产品原生：组织旗舰系统的真实面板截图，亮暗双版实拍 */}
+				<div
+					class="overflow-hidden rounded-xl [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.35))]"
+				>
+					<img
+						src={shotLight.src}
+						alt={m.home.featured.alt}
+						width={1600}
+						height={1000}
+						class="h-auto w-full dark:hidden"
+						loading="lazy"
+						decoding="async"
+					/>
+					<img
+						src={shotDark.src}
+						alt={m.home.featured.alt}
+						width={1600}
+						height={1000}
+						class="hidden h-auto w-full dark:block"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+
+				{/* 产品原生物料：真实命令，压在截图左下 */}
+				<div
+					class="relative z-10 -mt-12 mr-6 ml-4 overflow-hidden rounded-xl bg-[#0b0e14] text-[#e6e9f0] shadow-[0_24px_48px_rgba(0,0,0,0.45)] sm:mr-16 lg:-mt-20 lg:mr-20"
+				>
+					<div class="flex items-center gap-1.5 bg-white/[0.04] px-4 py-2.5">
+						<span class="size-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true"></span>
+						<span class="size-2.5 rounded-full bg-[#febc2e]" aria-hidden="true"></span>
+						<span class="size-2.5 rounded-full bg-[#28c840]" aria-hidden="true"></span>
+						<span class="ml-2 font-mono text-[11px] text-white/45">
+							{m.home.featured.terminalLabel}
+						</span>
+					</div>
+					<pre
+						class="overflow-x-auto px-4 py-3.5 font-mono text-[10.5px] leading-[1.75] sm:text-[11.5px]"
+					><code><span class="block whitespace-pre text-white/35">$ # {m.home.featured.terminalLabel}</span>{commandLines.map((line, i) => (<span class={`block whitespace-pre ${i === 0 ? "text-[#7dd3fc]" : line.startsWith("  ") ? "text-[#c4b5fd]" : "text-[#fbcfe8]"}`}>{line}</span>))}</code></pre>
+				</div>
 			</div>
 		</div>
 
 		{/* 组织不只有一个产品的证据行 */}
-		<div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-8 py-4 sm:px-10">
-			<span class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+		<div class="mt-16 flex flex-wrap items-center gap-x-6 gap-y-2">
+			<span class="font-mono text-[11px] tracking-[0.16em] text-surface-1/50 uppercase">
 				{m.home.featured.alsoRunning.label}
 			</span>
 			{
@@ -82,7 +152,7 @@ const shotDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 						href={item.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="text-sm font-medium text-foreground transition-colors hover:text-esap-blue-strong"
+						class="text-sm font-medium text-surface-1/85 transition-colors hover:text-surface-1"
 					>
 						{item.name}
 					</a>
@@ -90,10 +160,21 @@ const shotDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 			}
 			<a
 				href={pagePath(lang, "projects")}
-				class="ml-auto text-sm font-medium text-esap-blue-strong transition-opacity hover:opacity-80"
+				class="group ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-surface-1/85 transition-colors hover:text-surface-1"
 			>
 				{m.home.featured.alsoRunning.allCta}
-				<svg class="ml-1 inline-block align-[-1.5px]" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<svg
+					class="transition-transform group-hover:translate-x-0.5"
+					width="13"
+					height="13"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
 					<path d="M5 12h14" />
 					<path d="m12 5 7 7-7 7" />
 				</svg>

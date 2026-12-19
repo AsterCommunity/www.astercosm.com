@@ -11,10 +11,12 @@ export const SOURCE_URL = "https://github.com/AsterCommunity/www.astercosm.com";
 export const DRIVE_URL = "https://drive.astercosm.com";
 export const DRIVE_DOCS_URL = "https://drive.docs.astercosm.com";
 export const DRIVE_GITHUB_URL = "https://github.com/AsterCommunity/AsterDrive";
+export const DRIVE_QUICK_TRIAL_URL = `${DRIVE_DOCS_URL}/start/quick-trial/`;
 export const ESAP_URL = "https://weare.esaps.net";
 export const ESAP_STORY_URL = "https://story.esaps.net";
 export const PULSE_URL = "https://github.com/AsterCommunity/AsterPulse";
 export const YGGDRASIL_URL = "https://github.com/AsterCommunity/AsterYggdrasil";
+export const YGGDRASIL_SITE_URL = "https://yggdrasil.astercosm.com";
 export const ASTERGIT_URL = "https://github.com/AsterCommunity/AsterGit";
 export const ASTERGATE_URL = "https://github.com/AsterCommunity/AsterGate";
 export const GATE_URL = "https://gate.astercosm.com";
@@ -53,6 +55,7 @@ const en = {
 		projects: "Projects",
 		philosophy: "Philosophy",
 		archive: "Archive",
+		esap: "ESAP",
 		github: "GitHub",
 	},
 	a11y: {
@@ -60,62 +63,98 @@ const en = {
 		toggleLang: "切换到中文",
 		skipToContent: "Skip to content",
 		brandHome: "AsterCosmos home",
+		menu: "Navigation menu",
 	},
 	home: {
 		hero: {
-			kicker: "The Aster project's engineering arm",
 			title: "Built to be operated.",
-			subtitle: "AsterCosmos is the engineering home of Aster projects.",
-			description:
-				"Built for systems that need to run, evolve, and be maintained. AsterCosmos is a peer organization to ESAP, sharing membership while keeping engineering work in its own public space.",
-			primaryCta: "Explore projects",
-			secondaryCta: "View GitHub",
-		},
-		relation: {
-			text: "Creative archives? That's ESAP — our peer organization.",
-			cta: "How we fit together",
+			subtitle:
+				"AsterCosmos is the engineering home of Aster projects — {projects} open source projects, {sites} with live sites, and a shared foundation for a growing ecosystem.",
+			primaryCta: "Open live demo",
+			secondaryCta: "View on GitHub",
+			stats: [
+				{ value: "{projects}", label: "Projects" },
+				{ value: "{sites}", label: "Live sites" },
+				{ value: "{foundations}", label: "Foundations" },
+				{ value: "ESAP", label: "Peer organization" },
+			] as { value: string; label: string }[],
 		},
 		featured: {
-			kicker: "Featured system",
-			title: "AsterDrive — self‑hosted file infrastructure",
-			body: "Reliable uploads, storage policies across S3 and remote-node backends, WebDAV/WOPI, and first-class ops tooling. The reference for how AsterCosmos builds and runs software.",
+			kicker: "Featured product",
+			title: "AsterDrive",
+			tagline: "Your files. Your server.",
+			body: "A self-hosted file infrastructure with a simple quick trial.",
+			terminalLabel: "Quick trial",
 			alt: "AsterDrive web panel screenshot",
-			cta: "Visit AsterDrive",
+			cta: "Try it in 5 minutes",
 			repoCta: "Repository",
 			alsoRunning: {
 				label: "Also running",
 				items: [
-					{ name: "AsterGate", href: GATE_URL },
-					{ name: "AsterACME", href: ACME_URL },
-					{ name: "AsterPulse", href: PULSE_URL },
 					{ name: "AsterYggdrasil", href: YGGDRASIL_URL },
-					{ name: "AsterGit", href: ASTERGIT_URL },
+					{ name: "AsterACME", href: ACME_URL },
+					{ name: "AsterForge", href: FORGE_URL },
 				] as { name: string; href: string }[],
 				allCta: "All projects",
 			},
 		},
-		entries: {
-			kicker: "Entry points",
+		projects: {
+			kicker: "Our projects",
+			title: "A growing ecosystem of open source projects.",
+			body: "Seven self-hosted systems and four shared foundations.",
+			cta: "Explore all projects",
+			tabs: { systems: "Systems", foundations: "Foundations" },
+			siteLabel: "Live site",
+			repoLabel: "Repository",
+		},
+		foundation: {
+			kicker: "Foundation",
+			title: "AsterForge",
+			body: "A runtime kernel with 37 crates, powering AsterDrive, AsterYggdrasil and more.",
+			cta: "Learn more",
+			layersLabel: "Four layers, one direction",
+			layers: [
+				{ code: "L3", name: "Compositions and test support" },
+				{ code: "L2", name: "Domains" },
+				{ code: "L1", name: "Infrastructure" },
+				{ code: "L0", name: "Primitives" },
+			] as { code: string; name: string }[],
+			how: {
+				kicker: "How we build",
+				cta: "Read the philosophy",
+			},
+		},
+		banner: {
+			title: "Built in the open.",
+			license: "Code: Apache-2.0 · Content: CC-BY 4.0",
+			cta: "Browse the organization on GitHub",
+		},
+		relation: {
+			kicker: "Our relationship",
+			title: "AsterCosmos and ESAP, beside, not underneath.",
+			body: "Two organizations, one community.",
+			cta: "Learn more",
+			cardCta: "Visit",
 			cards: [
 				{
-					title: "Projects",
-					body: "Running systems, engineering foundations, and the sites that present them.",
-					cta: "Browse the index",
-					page: "projects",
+					name: "AsterCosmos",
+					body: "The engineering home of Aster projects.",
+					href: "",
+					external: false,
 				},
 				{
-					title: "Philosophy",
-					body: "Products are running systems, and the path from code to maintenance stays visible.",
-					cta: "How we build",
-					page: "philosophy",
+					name: "The ESAP Project",
+					body: "The creative home of our community.",
+					href: ESAP_URL,
+					external: true,
 				},
-				{
-					title: "Archive",
-					body: "ESAP remains beside AsterCosmos, not underneath it — shared membership, separate identities.",
-					cta: "The other half",
-					page: "archive",
-				},
-			] as { title: string; body: string; cta: string; page: PageId }[],
+			] as { name: string; body: string; href: string; external: boolean }[],
+		},
+		cta: {
+			title: "Start with AsterDrive.",
+			body: "A five-minute quick trial, and a growing ecosystem.",
+			primary: "Try AsterDrive",
+			secondary: "Explore projects",
 		},
 	},
 	projects: {
@@ -168,6 +207,7 @@ const en = {
 						tagline:
 							"Self-hosted Minecraft skin site and Yggdrasil/authlib-injector authentication server.",
 						href: "https://github.com/AsterCommunity/AsterYggdrasil",
+						site: YGGDRASIL_SITE_URL,
 						tech: "Rust",
 					},
 					{
@@ -203,19 +243,6 @@ const en = {
 							"Deterministic GitHub PR and CI lifecycle automation for AsterCommunity repositories.",
 						href: "https://github.com/AsterCommunity/aster-automation",
 						tech: "JavaScript",
-					},
-					{
-						name: "AsterDriveClients",
-						tagline: "Client applications for AsterDrive.",
-						href: "https://github.com/AsterCommunity/AsterDriveClients",
-						tech: "—",
-					},
-					{
-						name: "AsterDriveMigration",
-						tagline:
-							"Migration tooling for moving existing file services onto AsterDrive.",
-						href: "https://github.com/AsterCommunity/AsterDriveMigration",
-						tech: "Rust",
 					},
 				],
 			},
@@ -421,6 +448,7 @@ const zh: Messages = {
 		projects: "项目",
 		philosophy: "理念",
 		archive: "档案",
+		esap: "ESAP",
 		github: "GitHub",
 	},
 	a11y: {
@@ -428,62 +456,98 @@ const zh: Messages = {
 		toggleLang: "Switch to English",
 		skipToContent: "跳到正文",
 		brandHome: "AsterCosmos 首页",
+		menu: "导航菜单",
 	},
 	home: {
 		hero: {
-			kicker: "Aster 项目的工程组织",
 			title: "为运行而构建",
-			subtitle: "AsterCosmos 是 Aster 项目的工程归档与运行入口",
-			description:
-				"为需要运行、演进和维护的系统而建。AsterCosmos 与 ESAP 同级，共享成员关系，同时把工程项目保留在自己的公开空间里",
-			primaryCta: "浏览项目",
-			secondaryCta: "访问 GitHub",
-		},
-		relation: {
-			text: "创作档案？那是 ESAP —— 我们的同级组织",
-			cta: "我们如何拼在一起",
+			subtitle:
+				"AsterCosmos 是 Aster 项目的工程之家——{projects} 个开源项目、{sites} 个已上线站点，以及支撑整个生态持续生长的共享底座",
+			primaryCta: "打开在线演示",
+			secondaryCta: "在 GitHub 查看",
+			stats: [
+				{ value: "{projects}", label: "项目" },
+				{ value: "{sites}", label: "在线站点" },
+				{ value: "{foundations}", label: "工程底座" },
+				{ value: "ESAP", label: "同级组织" },
+			] as { value: string; label: string }[],
 		},
 		featured: {
-			kicker: "精选系统",
-			title: "AsterDrive —— 自托管文件基础设施",
-			body: "可靠上传、跨 S3 与远程节点后端的存储策略、WebDAV/WOPI，以及一等公民的运维工具。它是 AsterCosmos 如何构建和运行软件的参考实现",
+			kicker: "精选产品",
+			title: "AsterDrive",
+			tagline: "你的文件，你的服务器。",
+			body: "自托管文件基础设施，几分钟就能跑起来",
+			terminalLabel: "快速试用",
 			alt: "AsterDrive 网盘面板截图",
-			cta: "访问 AsterDrive",
+			cta: "5 分钟上手",
 			repoCta: "仓库",
 			alsoRunning: {
 				label: "同样在运行",
 				items: [
-					{ name: "AsterGate", href: GATE_URL },
-					{ name: "AsterACME", href: ACME_URL },
-					{ name: "AsterPulse", href: PULSE_URL },
 					{ name: "AsterYggdrasil", href: YGGDRASIL_URL },
-					{ name: "AsterGit", href: ASTERGIT_URL },
+					{ name: "AsterACME", href: ACME_URL },
+					{ name: "AsterForge", href: FORGE_URL },
 				] as { name: string; href: string }[],
 				allCta: "全部项目",
 			},
 		},
-		entries: {
-			kicker: "入口",
+		projects: {
+			kicker: "我们的项目",
+			title: "一个持续生长的开源项目生态",
+			body: "七个自托管系统与四个共享底座",
+			cta: "浏览全部项目",
+			tabs: { systems: "系统", foundations: "底座" },
+			siteLabel: "在线站点",
+			repoLabel: "仓库",
+		},
+		foundation: {
+			kicker: "底座",
+			title: "AsterForge",
+			body: "一个包含 37 个 crate 的运行时内核，驱动着 AsterDrive、AsterYggdrasil 等项目",
+			cta: "了解更多",
+			layersLabel: "四层，一个方向",
+			layers: [
+				{ code: "L3", name: "组合与测试支持" },
+				{ code: "L2", name: "业务领域" },
+				{ code: "L1", name: "基础设施" },
+				{ code: "L0", name: "原语" },
+			] as { code: string; name: string }[],
+			how: {
+				kicker: "我们如何构建",
+				cta: "阅读理念",
+			},
+		},
+		banner: {
+			title: "公开构建",
+			license: "代码：Apache-2.0 · 内容：CC-BY 4.0",
+			cta: "在 GitHub 浏览组织",
+		},
+		relation: {
+			kicker: "我们的关系",
+			title: "AsterCosmos 与 ESAP，并肩而立，而非隶属",
+			body: "两个组织，一个社区",
+			cta: "了解更多",
+			cardCta: "前往",
 			cards: [
 				{
-					title: "项目",
-					body: "运行中的系统、工程底座，以及展示它们的站点",
-					cta: "浏览索引",
-					page: "projects",
+					name: "AsterCosmos",
+					body: "Aster 项目的工程之家",
+					href: "",
+					external: false,
 				},
 				{
-					title: "理念",
-					body: "产品是正在运行的系统，从代码到维护的路径始终可见",
-					cta: "我们如何构建",
-					page: "philosophy",
+					name: "The ESAP Project",
+					body: "社区的创作之家",
+					href: ESAP_URL,
+					external: true,
 				},
-				{
-					title: "档案",
-					body: "ESAP 在 AsterCosmos 旁边，不在它下面——共享成员，各自独立",
-					cta: "另一半",
-					page: "archive",
-				},
-			] as { title: string; body: string; cta: string; page: PageId }[],
+			] as { name: string; body: string; href: string; external: boolean }[],
+		},
+		cta: {
+			title: "从 AsterDrive 开始",
+			body: "五分钟快速试用，和一个持续生长的生态",
+			primary: "试用 AsterDrive",
+			secondary: "浏览项目",
 		},
 	},
 	projects: {
@@ -536,6 +600,7 @@ const zh: Messages = {
 						tagline:
 							"自托管 Minecraft 皮肤站与 Yggdrasil/authlib-injector 认证服务器",
 						href: "https://github.com/AsterCommunity/AsterYggdrasil",
+						site: YGGDRASIL_SITE_URL,
 						tech: "Rust",
 					},
 					{
@@ -569,18 +634,6 @@ const zh: Messages = {
 							"AsterCommunity 仓库的确定性 GitHub PR 与 CI 生命周期自动化",
 						href: "https://github.com/AsterCommunity/aster-automation",
 						tech: "JavaScript",
-					},
-					{
-						name: "AsterDriveClients",
-						tagline: "AsterDrive 的客户端应用",
-						href: "https://github.com/AsterCommunity/AsterDriveClients",
-						tech: "—",
-					},
-					{
-						name: "AsterDriveMigration",
-						tagline: "把现有文件服务迁移到 AsterDrive 的工具集",
-						href: "https://github.com/AsterCommunity/AsterDriveMigration",
-						tech: "Rust",
 					},
 				],
 			},

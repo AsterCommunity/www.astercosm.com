@@ -98,10 +98,220 @@ body {
 
 	/* 卡片级 stagger：同一区块内子卡依次入场 */
 	.js .reveal-stagger > [data-reveal]:nth-child(2) {
-		animation-delay: 90ms;
+		animation-delay: 60ms;
 	}
 
 	.js .reveal-stagger > [data-reveal]:nth-child(3) {
+		animation-delay: 120ms;
+	}
+
+	.js .reveal-stagger > [data-reveal]:nth-child(4) {
 		animation-delay: 180ms;
+	}
+
+	.js .reveal-stagger > [data-reveal]:nth-child(5) {
+		animation-delay: 240ms;
+	}
+
+	.js .reveal-stagger > [data-reveal]:nth-child(6) {
+		animation-delay: 300ms;
+	}
+
+	.js .reveal-stagger > [data-reveal]:nth-child(7) {
+		animation-delay: 360ms;
+	}
+
+	/* hero 图腾：轨道环缓慢自转，asterisk 本体保持静止 */
+	.totem-orbit {
+		transform-origin: 260px 260px;
+		animation: totem-spin 90s linear infinite;
+	}
+
+	/* 项目 tab 切换：面板显示时轻微淡入 */
+	.project-tabs [data-tab-panel] {
+		animation: reveal-in 0.35s ease-out both;
+	}
+}
+
+@keyframes totem-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* 首页项目 tab：纯 CSS 单选切换；不支持 :has() 的浏览器两个列表同时展示 */
+.project-tabs [data-tab-panel] {
+	display: grid;
+}
+
+@supports selector(:has(*)) {
+	.project-tabs [data-tab-panel] {
+		display: none;
+	}
+
+	.project-tabs:has(input[value="systems"]:checked) [data-tab-panel="systems"],
+	.project-tabs:has(input[value="foundations"]:checked)
+		[data-tab-panel="foundations"] {
+		display: grid;
+	}
+}
+
+/* ===== 首屏开场：图腾三笔弹出 + 轨道环展开 + 标题遮罩上滑 ===== */
+@keyframes hero-title-in {
+	from {
+		opacity: 0;
+		transform: translateY(40px);
+		filter: blur(8px);
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+		filter: blur(0);
+		clip-path: inset(0 0 -10% 0);
+	}
+}
+
+@keyframes hero-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+
+@keyframes totem-rings-in {
+	from {
+		opacity: 0;
+		transform: scale(0.6) rotate(-40deg);
+	}
+}
+
+/* 图腾展开：三笔先叠成一条竖线，粉/蓝向两侧转开 60°，黄轴拉伸到位
+   （取自 ESAP-05/SVG/motion/AsterCosmos.svg 的 unfold 曲线与时长） */
+@keyframes unfold-yellow {
+	from {
+		transform: scaleY(0.82);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes unfold-pink {
+	from {
+		transform: rotate(0deg) scaleY(0.82);
+	}
+	to {
+		transform: rotate(60deg) scaleY(1);
+	}
+}
+
+@keyframes unfold-blue {
+	from {
+		transform: rotate(0deg) scaleY(0.82);
+	}
+	to {
+		transform: rotate(-60deg) scaleY(1);
+	}
+}
+
+@keyframes totem-dot-in {
+	from {
+		opacity: 0;
+		transform: scale(0);
+	}
+}
+
+/* 公开构建横幅：四色斜带从右侧弹簧进入 */
+@keyframes stripe-in {
+	from {
+		translate: 160% 0;
+		opacity: 0;
+	}
+	to {
+		translate: 0 0;
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero-title {
+		animation: hero-title-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.hero-fade {
+		animation: hero-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.totem-rings {
+		transform-box: view-box;
+		transform-origin: 260px 260px;
+		animation: totem-rings-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+	}
+
+	.totem-line {
+		transform-box: view-box;
+		transform-origin: 260px 260px;
+		animation-duration: 0.8s;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		animation-delay: 0.1s;
+		animation-fill-mode: both;
+	}
+
+	.totem-line-1 {
+		animation-name: unfold-yellow;
+	}
+
+	.totem-line-2 {
+		animation-name: unfold-pink;
+	}
+
+	.totem-line-3 {
+		animation-name: unfold-blue;
+	}
+
+	.totem-dot {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: totem-dot-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+	}
+
+	.totem-dot-1 {
+		animation-delay: 820ms;
+	}
+
+	.totem-dot-2 {
+		animation-delay: 900ms;
+	}
+
+	.totem-dot-3 {
+		animation-delay: 980ms;
+	}
+
+	/* 横幅斜带：滚动进入前先藏在右侧，进入后依次弹入 */
+	.js [data-reveal]:not(.revealed) .banner-stripe {
+		translate: 160% 0;
+		opacity: 0;
+	}
+
+	.js [data-reveal].revealed .banner-stripe {
+		animation: stripe-in 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+	}
+
+	/* 依次进入：黄先出发，走出一点后粉接上，然后蓝、浅色 */
+	.js [data-reveal].revealed .banner-stripe:nth-child(1) {
+		animation-delay: 0ms;
+	}
+
+	.js [data-reveal].revealed .banner-stripe:nth-child(2) {
+		animation-delay: 110ms;
+	}
+
+	.js [data-reveal].revealed .banner-stripe:nth-child(3) {
+		animation-delay: 220ms;
+	}
+
+	.js [data-reveal].revealed .banner-stripe:nth-child(4) {
+		animation-delay: 330ms;
 	}
 }
