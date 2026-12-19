@@ -5,6 +5,7 @@ import {
 	GITHUB_ORG_URL,
 	type Lang,
 	navPath,
+	SECURITY_SITE_URL,
 	SOURCE_URL,
 	t,
 } from "@/i18n/ui";
@@ -47,6 +48,11 @@ const columns = [
 		links: [
 			{ label: m.footer.links.github, href: GITHUB_ORG_URL, external: true },
 			{ label: m.footer.links.source, href: SOURCE_URL, external: true },
+			{
+				label: m.footer.links.security,
+				href: SECURITY_SITE_URL,
+				external: true,
+			},
 		],
 	},
 	{
