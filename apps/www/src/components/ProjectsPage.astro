@@ -20,6 +20,11 @@ const fallbackIcon = "/favicon.svg";
 
 const siteHost = (item: { site?: string }) =>
 	item.site ? new URL(item.site).hostname : null;
+
+// 名称点击优先打开 landing page；没有站点的项目退回 GitHub 仓库
+const cardHref = (item: { href: string; site?: string }) =>
+	item.site ?? item.href;
+const hasSite = (item: { site?: string }) => Boolean(item.site);
 ---
 
 <section class="mx-auto max-w-6xl px-6 pt-20 pb-16 lg:pt-28">
@@ -60,7 +65,7 @@ const siteHost = (item: { site?: string }) =>
 								</span>
 								<div class="flex items-center gap-3">
 									<a
-										href={item.href}
+										href={cardHref(item)}
 										target="_blank"
 										rel="noopener noreferrer"
 										class="text-[15px] font-semibold tracking-tight transition-colors hover:text-esap-blue-strong"
@@ -83,28 +88,31 @@ const siteHost = (item: { site?: string }) =>
 											{siteHost(item)}
 										</a>
 									) : null}
-									<a
-										href={item.href}
-										target="_blank"
-										rel="noopener noreferrer"
-										aria-label={`${item.name} on GitHub`}
-										class="text-muted-foreground transition-all hover:-translate-y-0.5 hover:translate-x-0.5 hover:text-foreground"
-									>
-										<svg
-											width="15"
-											height="15"
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
-											stroke-width="2"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											aria-hidden="true"
+									{/* 有 landing page 的项目不再单独给 GitHub 跳转按钮 */}
+									{!hasSite(item) ? (
+										<a
+											href={item.href}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`${item.name} on GitHub`}
+											class="text-muted-foreground transition-all hover:-translate-y-0.5 hover:translate-x-0.5 hover:text-foreground"
 										>
-											<path d="M7 17 17 7" />
-											<path d="M7 7h10v10" />
-										</svg>
-									</a>
+											<svg
+												width="15"
+												height="15"
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												aria-hidden="true"
+											>
+												<path d="M7 17 17 7" />
+												<path d="M7 7h10v10" />
+											</svg>
+										</a>
+									) : null}
 								</span>
 							</div>
 						</li>

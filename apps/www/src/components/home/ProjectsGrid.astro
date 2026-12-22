@@ -41,6 +41,10 @@ const tabs = [
 
 const siteHost = (item: Item) =>
 	"site" in item && item.site ? new URL(item.site).hostname : null;
+
+// 卡片点击优先打开 landing page；没有站点的项目退回 GitHub 仓库
+const cardHref = (item: Item) =>
+	"site" in item && item.site ? item.site : item.href;
 ---
 
 {/* surface-2 整幅色带分区：无框化，靠明度台阶而不是边框切区 */}
@@ -103,7 +107,7 @@ const siteHost = (item: Item) =>
 							{tab.items.map((item) => (
 								<li data-reveal>
 									<a
-										href={item.href}
+										href={cardHref(item)}
 										target="_blank"
 										rel="noopener noreferrer"
 										class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 rounded-xl px-3 py-4 transition-colors hover:bg-surface-3 sm:gap-4 sm:px-4"
