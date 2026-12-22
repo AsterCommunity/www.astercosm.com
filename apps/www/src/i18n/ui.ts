@@ -94,7 +94,7 @@ const en = {
 			alsoRunning: {
 				label: "Also running",
 				items: [
-					{ name: "AsterYggdrasil", href: YGGDRASIL_URL },
+					{ name: "AsterYggdrasil", href: YGGDRASIL_SITE_URL },
 					{ name: "AsterACME", href: ACME_URL },
 					{ name: "AsterForge", href: FORGE_URL },
 				] as { name: string; href: string }[],
@@ -492,7 +492,7 @@ const zh: Messages = {
 			alsoRunning: {
 				label: "同样在运行",
 				items: [
-					{ name: "AsterYggdrasil", href: YGGDRASIL_URL },
+					{ name: "AsterYggdrasil", href: YGGDRASIL_SITE_URL },
 					{ name: "AsterACME", href: ACME_URL },
 					{ name: "AsterForge", href: FORGE_URL },
 				] as { name: string; href: string }[],
