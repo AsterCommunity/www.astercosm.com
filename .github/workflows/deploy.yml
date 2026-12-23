@@ -21,6 +21,35 @@ jobs:
         site: [www, drive, gate, forge, acme, yggdrasil, blog]
     steps:
       - uses: actions/checkout@v6
+        with:
+          # 需要上一版 main 才能算出本次推送触碰了哪些站点文件
+          fetch-depth: 0
+
+      - name: Check site changes
+        id: changes
+        env:
+          SITE: ${{ matrix.site }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # workflow_dispatch 或拿不到 before 提交时全量提交；否则只看本次推送触碰的文件
+          if [ "${{ github.event_name }}" != "push" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            echo "submit=true" >> "$GITHUB_OUTPUT"
+            echo "site $SITE: full submission"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BEFORE" HEAD)
+          submit=false
+          if printf '%s\n' "$files" | grep -q "^apps/${SITE}/"; then submit=true; fi
+          case "$SITE" in
+            www|blog)
+              if printf '%s\n' "$files" | grep -q "^packages/tokens-www/"; then submit=true; fi
+              ;;
+            drive|gate|acme)
+              if printf '%s\n' "$files" | grep -q "^packages/tokens/"; then submit=true; fi
+              ;;
+          esac
+          echo "submit=$submit" >> "$GITHUB_OUTPUT"
+          echo "site $SITE: submit=$submit"
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -43,3 +72,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/${{ matrix.site }}
           command: deploy
+
+      - name: Submit ${{ matrix.site }} URLs to IndexNow
+        if: steps.changes.outputs.submit == 'true'
+        run: node scripts/submit-indexnow.mjs "apps/${{ matrix.site }}/dist/sitemap-0.xml"
