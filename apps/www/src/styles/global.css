@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "./tokens.css";
+@import "@astercosm/tokens-www/css";
 @import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));

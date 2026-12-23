@@ -1,0 +1,35 @@
+---
+import { type AuthorSlug, authorOf } from "@/i18n/authors";
+import { type Lang, t } from "@/i18n/ui";
+
+interface Props {
+	authors: AuthorSlug[];
+	lang: Lang;
+}
+
+const { authors, lang } = Astro.props;
+const separator = t(lang).post.authorSeparator;
+---
+
+{
+	authors.map((slug, index) => {
+		const author = authorOf(slug);
+		return (
+			<span>
+				{index > 0 && <span class="mr-1">{separator}</span>}
+				{author.url ? (
+					<a
+						href={author.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="transition-colors hover:text-foreground"
+					>
+						{author.name}
+					</a>
+				) : (
+					<span>{author.name}</span>
+				)}
+			</span>
+		);
+	})
+}

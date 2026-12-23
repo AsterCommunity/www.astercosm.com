@@ -1,0 +1,79 @@
+---
+import PageShell from "@/components/PageShell.astro";
+import { tagLabel } from "@/i18n/tags";
+import { type Lang, SITE_URL, t, tagPath, tagsIndexPath } from "@/i18n/ui";
+import { getTagCounts } from "@/lib/posts";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+const tags = await getTagCounts(lang);
+const otherLang: Lang = lang === "en" ? "zh" : "en";
+const otherHref = tagsIndexPath(otherLang);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "CollectionPage",
+	name: m.tags.meta.title,
+	description: m.tags.meta.description,
+	url: new URL(tagsIndexPath(lang), SITE_URL).href,
+	inLanguage: lang === "zh" ? "zh-CN" : "en",
+};
+---
+
+<PageShell
+	lang={lang}
+	section="tags"
+	title={m.tags.meta.title}
+	description={m.tags.meta.description}
+	altLangHref={otherHref}
+	counterpartHref={otherHref}
+	jsonLd={jsonLd}
+>
+	<section class="mx-auto max-w-6xl px-6 pt-20 pb-10 lg:pt-28">
+		<header class="max-w-3xl">
+			<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+				{m.tags.kicker}
+			</p>
+			<h1
+				class="mt-4 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance"
+			>
+				{m.tags.title}
+			</h1>
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+				{m.tags.description}
+			</p>
+		</header>
+	</section>
+
+	<section class="mx-auto max-w-6xl px-6 pb-24 lg:pb-32">
+		{
+			tags.length === 0 ? (
+				<p class="max-w-3xl border-t border-border py-8 text-muted-foreground">
+					{m.tags.empty}
+				</p>
+			) : (
+				<ul class="grid max-w-3xl gap-3 sm:grid-cols-2">
+					{tags.map(({ slug, count }) => (
+						<li>
+							<a
+								href={tagPath(lang, slug)}
+								class="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface-2 px-5 py-4 transition-colors hover:border-primary/40 hover:bg-surface-3"
+							>
+								<span class="font-medium tracking-tight">
+									{tagLabel(slug, lang)}
+								</span>
+								<span class="font-mono text-xs text-muted-foreground">
+									{count} {m.tags.countUnit}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</section>
+</PageShell>

@@ -17,15 +17,17 @@ apps/gate/          @astercosm/gate — gate.astercosm.com AsterGate 预告页�
 apps/forge/         @astercosm/forge — forge.astercosm.com AsterForge 落地页（无 JS 框架运行时）
 apps/acme/          @astercosm/acme — acme.astercosm.com AsterACME 落地页（无 JS 框架运行时）
 apps/yggdrasil/     @astercosm/yggdrasil — yggdrasil.astercosm.com AsterYggdrasil 落地页（无 JS 框架运行时）
+apps/blog/          @astercosm/blog — blog.astercosm.com AsterCosmos 博客（无 JS 框架运行时）
 packages/tokens/    @astercosm/tokens — AsterDrive D9 设计 token 事实源在 AsterDrive（drive、gate、acme 依赖）
+packages/tokens-www/ @astercosm/tokens-www — AsterCosmos 组织站点设计 token（www、blog 共用，色值不发明）
 ```
 
 `apps/drive` 迁移自 AsterDriveLanding@`250df1d`（原仓库归档，其 AGENTS.md 约束已并入本文）。
 
 ```bash
 bun install
-bun run dev                   # 六站并行：www 4321 / drive 4322 / gate 4323 / forge 4324 / acme 4325 / yggdrasil 4326
-bun run dev:www / dev:drive / dev:gate / dev:forge / dev:acme / dev:yggdrasil   # 单独拉起某一站
+bun run dev                   # 七站并行：www 4321 / drive 4322 / gate 4323 / forge 4324 / acme 4325 / yggdrasil 4326 / blog 4327
+bun run dev:www / dev:drive / dev:gate / dev:forge / dev:acme / dev:yggdrasil / dev:blog   # 单独拉起某一站
 bun run build                 # 构建全部站点
 bun run check                 # biome + 全部 app 的 astro check（必须全绿才算完）
 bun run capture:esap          # www 的 ESAP 实拍管线（见 README）
@@ -65,9 +67,43 @@ bun run capture:scenes -- --binary /path/to/aster_drive   # drive 的截图管�
 
 app 差异：
 - **apps/www**：站点无 JS 框架运行时（无 React/Vue 岛屿），确需交互组件时先论证
-  vanilla 为何不够；视觉 token 唯一事实源 `src/styles/tokens.css`（D9 骨架 + ESAP
-  三色 accent，色值不发明，见文件头注释）；`/projects/` 是策展视图（完整列表在 GitHub
-  org），收录标准是有公开故事可讲。
+  vanilla 为何不够；视觉 token 唯一事实源 `packages/tokens-www/tokens.css`（D9 骨架 +
+  ESAP 三色 accent，色值不发明，见文件头注释；与 blog 共用）；`/projects/` 是策展视图
+  （完整列表在 GitHub org），收录标准是有公开故事可讲。
+- **apps/blog**：站点无 JS 框架运行时，视觉 token 同样来自 `packages/tokens-www`，
+  不设站内 tokens.css。文章内容模型是 Astro Content Collections：
+  `src/content/posts/<en|zh>/<slug>.md`，语言与 slug 由路径生成（frontmatter 不写 lang/slug），
+  schema 在 `src/content.config.ts`。**允许单语文章**（47，2026-12-24）：`translationKey`
+  可选，省略时按同 slug 配对；单语文章不隐藏——列表与 RSS 取本语言版本，没有本语言译文
+  的文章以写作语言展示并标注语言（同一组译文不重复列出，见 `getPostsForList`）。缺译文时
+  语言切换回到另一语言列表，
+  不产生 404，也不对该页做中文浏览器自动跳转（列表页和有译文的默认语言页仍自动跳，口径见
+  `BaseLayout.astro`）。`draft: true` 仅 dev 可见，生产构建不产出。作者：frontmatter
+  `authors` 必填（至少一个，可多个），引用 `src/i18n/authors.ts` 注册表的 slug（显示名与
+  可选主页链接取自注册表，未登记或重复构建报错）；文章页 meta、列表、搜索结果与
+  `BlogPosting` JSON-LD 输出作者。标签：frontmatter `tags`
+  引用 `src/i18n/tags.ts` 注册表的 slug（显示名按语言取自注册表，未登记 slug 构建报错），
+  `/tags/` 与 `/tags/<slug>/`（zh 带 `/zh` 前缀）按 `getPostsForList` 口径生成。分页每页
+  20 篇：`/` 与 `/<N>/`（zh `/zh/<N>/`）；列表底部「加载更多」是渐进增强（JS 拉下一页静态
+  HTML 追加，失败或无 JS 退化为普通分页跳转），只有存在下一页时才输出那段内联脚本。搜索：
+  构建期生成 `/search-index.json` 与 `/zh/search-index.json`（范围同列表口径，含单语回退），
+  `/search/` 与 `/zh/search/` 页面内联 vanilla JS 按需拉取索引做子串多词匹配（标题 > 摘要 >
+  正文加权）；输入 350ms 防抖（对齐 AsterDrive `useDebouncedValue` 默认值）、IME 组合输入
+  期间不触发、新查询/清空时用 `AbortController` 取消在途索引请求并由序号丢弃过期结果；
+  无 JS 时给出提示和列表/标签入口。配图：按文章 slug 共享的图片放 `src/assets/posts/<slug>/`，
+  多语言译文共用一份，不按语言复制（47，2026-12-24）；文章用
+  `src/content/posts/<lang>/<slug>/index.md`，正文相对路径
+  `![alt](../../../../assets/posts/<slug>/pic.png)`，frontmatter
+  `cover: ../../../../assets/posts/<slug>/cover.png` 为头图（schema `image()` 校验）。构建期
+  统一拷进 `/_astro/`；文章页头部展示头图、列表与搜索结果作缩略图，头图同时作为 `og:image`
+  与 JSON-LD `image`。图片走静态资产（passthrough，无图像处理运行时）。404：根
+  `src/pages/404.astro` 构建为英文 `/404.html`（dev 下按请求路径 `/zh/...` 选中文），
+  `src/pages/zh/404.astro` 构建中文；`astro.config.mts` 的构建集成把 `/zh/404/index.html`
+  复制为 `/zh/404.html`（Cloudflare assets 的 404-page 按路径就近命中，`/zh/...` 下用中文
+  404），sitemap 过滤 404 路径。页面壳 `body` 为纵向
+  flex、`main` 带 `flex-1`，短页面页脚贴浏览器底部。文章正文 `prose` 样式与 Shiki 双主题在
+  `src/styles/global.css`；RSS 为 `/rss.xml` 与 `/zh/rss.xml`；UI 文案唯一事实源
+  `src/i18n/ui.ts`。
 - **apps/drive**：React 只允许在 `client:visible` 的折叠线以下岛屿；视觉 token 的事实
   源是 AsterDrive `frontend-panel/src/index.css`（D9 体系），`packages/tokens` 只做
   语义映射与裁剪，色值不发明；connector 展示数据 `src/i18n/connectors.ts`（快照来源
@@ -163,18 +199,34 @@ AsterDrive 前端更新后 `bun run capture:scenes -- --binary /path/to/aster_dr
 | `apps/yggdrasil/src/i18n/data.ts`      | 主仓库 `src/api/routes/yggdrasil.rs` 的真实协议端点（0.1.0-beta.1 快照）；产品能力变化时同步                          |
 | `apps/yggdrasil/src/i18n/code.ts`      | 仓库 README Quick start 的真实命令；端口 3000 取自 `config.example.toml`                                              |
 
+### apps/blog
+
+| 本站路径                       | 来源                                                            |
+| ------------------------------ | --------------------------------------------------------------- |
+| `apps/blog/public/favicon.svg` | 复制自 `apps/www/public/favicon.svg`（AsterCosmos 组织标识）    |
+| `apps/blog/public/og.png`      | 复制自 `apps/www/public/og.png`（组织静态品牌素材；改版时同步） |
+
 ## 部署
 
 `main` 推送 → GitHub Actions 构建全部站点 → `wrangler deploy` 到 Cloudflare Workers
 （`astercosm-www` → www.astercosm.com，`asterdrive-landing` → drive.astercosm.com，
 `astergate-landing` → gate.astercosm.com，`asterforge-landing` → forge.astercosm.com，
-`asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com）。
+`asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com，
+`astercosm-blog` → blog.astercosm.com）。
 Worker 与自定义域名配置在各自 `wrangler.jsonc`，不手动编辑生成产物；DNS、zone 与
 Cloudflare 账号侧设置由仓库所有者管理。CI 只负责部署 Worker：GitHub secrets
 `CLOUDFLARE_API_TOKEN` 只需 Workers Scripts 权限（不含 DNS / Zone 写权限），DNS 记录与
 自定义域名变更由人工在 Cloudflare 控制台完成，workflow 不做 DNS 操作；另需
 `CLOUDFLARE_ACCOUNT_ID`。接入新站点：新建 `apps/<name>/`（Astro 站点 + `wrangler.jsonc`），
-在 `deploy.yml` 加一个部署步骤即可。
+在 `deploy.yml` 加一个部署步骤即可；IndexNow 还需要把
+`public/10e27959f1a833e181d798f58d4c9868.txt` 放进新 app，并在 `deploy.yml` 的变更判断
+`case` 里登记它依赖的共享包（如 `tokens-www`）。
+
+**IndexNow**：`deploy.yml` 部署完每个站点后，仅当本次推送触碰了该站点（或它依赖的
+`packages/tokens*` 共享 token 包；manual dispatch 视为全部变更）时，由
+`scripts/submit-indexnow.mjs` 读取该站 `dist/sitemap-0.xml` 把 URL 提交到
+`api.indexnow.org/indexnow`。key 是公开验证串，同值 key 文件放在各站 `public/` 根目录，
+供 IndexNow 抓 `https://<host>/<key>.txt` 校验；提交必须在部署之后，不能放到构建阶段。
 
 **yggdrasil 域名口径**：AsterYggdrasil 文档站已在 `yggdrasil.docs.astercosm.com`
 （VitePress，同 `forge.docs.astercosm.com` 先例），主域 `yggdrasil.astercosm.com`

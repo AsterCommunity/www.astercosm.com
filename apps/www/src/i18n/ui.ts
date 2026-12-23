@@ -24,6 +24,7 @@ export const ASTERACME_URL = "https://github.com/AsterCommunity/AsterACME";
 export const ACME_URL = "https://acme.astercosm.com";
 export const FORGE_URL = "https://forge.astercosm.com";
 export const SECURITY_SITE_URL = "https://security.astercosm.com";
+export const BLOG_SITE_URL = "https://blog.astercosm.com";
 export const SECURITY_PROJECTION_URL =
 	"https://github.com/AsterCommunity/security-advisories";
 export const FORGE_DOCS_URL = "https://forge.docs.astercosm.com";
@@ -257,6 +258,14 @@ const en = {
 						name: "www.astercosm.com",
 						tagline: "This site — the AsterCosmos front door.",
 						href: SOURCE_URL,
+						tech: "Astro",
+					},
+					{
+						name: "blog.astercosm.com",
+						tagline:
+							"Notes on building and operating Aster projects: engineering decisions, release updates, and the systems we keep running.",
+						href: SOURCE_URL,
+						site: BLOG_SITE_URL,
 						tech: "Astro",
 					},
 					{
@@ -653,6 +662,14 @@ const zh: Messages = {
 						name: "www.astercosm.com",
 						tagline: "本站 —— AsterCosmos 的门面",
 						href: SOURCE_URL,
+						tech: "Astro",
+					},
+					{
+						name: "blog.astercosm.com",
+						tagline:
+							"记录 Aster 项目的构建与运维：工程取舍、发布说明，以及我们持续维护的系统",
+						href: SOURCE_URL,
+						site: BLOG_SITE_URL,
 						tech: "Astro",
 					},
 					{

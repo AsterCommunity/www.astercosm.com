@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+import PostListPage from "@/components/PostListPage.astro";
+import {
+	getPostsForList,
+	POSTS_PER_PAGE,
+	type ResolvedPost,
+} from "@/lib/posts";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const posts = await getPostsForList("zh");
+	return paginate(posts, { pageSize: POSTS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<ResolvedPost> };
+---
+
+<PostListPage lang="zh" page={page} />

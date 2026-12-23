@@ -1,0 +1,46 @@
+---
+import Footer from "@/components/Footer.astro";
+import Nav from "@/components/Nav.astro";
+import type { BlogSection, Lang } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+	lang: Lang;
+	title: string;
+	description: string;
+	altLangHref: string;
+	section?: BlogSection | undefined;
+	counterpartHref?: string | undefined;
+	ogType?: "website" | "article" | undefined;
+	ogImage?: string | undefined;
+	jsonLd?: Record<string, unknown> | undefined;
+}
+
+const {
+	lang,
+	title,
+	description,
+	altLangHref,
+	section = "posts",
+	counterpartHref,
+	ogType,
+	ogImage,
+	jsonLd,
+} = Astro.props;
+---
+
+<BaseLayout
+	lang={lang}
+	title={title}
+	description={description}
+	counterpartHref={counterpartHref}
+	ogType={ogType}
+	ogImage={ogImage}
+	jsonLd={jsonLd}
+>
+	<Nav lang={lang} altLangHref={altLangHref} section={section} />
+	<main id="main" class="flex-1">
+		<slot />
+	</main>
+	<Footer lang={lang} />
+</BaseLayout>
