@@ -215,7 +215,15 @@ Cloudflare 账号侧设置由仓库所有者管理。CI 只负责部署 Worker�
 `CLOUDFLARE_API_TOKEN` 只需 Workers Scripts 权限（不含 DNS / Zone 写权限），DNS 记录与
 自定义域名变更由人工在 Cloudflare 控制台完成，workflow 不做 DNS 操作；另需
 `CLOUDFLARE_ACCOUNT_ID`。接入新站点：新建 `apps/<name>/`（Astro 站点 + `wrangler.jsonc`），
-在 `deploy.yml` 加一个部署步骤即可。
+在 `deploy.yml` 加一个部署步骤即可；IndexNow 还需要把
+`public/10e27959f1a833e181d798f58d4c9868.txt` 放进新 app，并在 `deploy.yml` 的变更判断
+`case` 里登记它依赖的共享包（如 `tokens-www`）。
+
+**IndexNow**：`deploy.yml` 部署完每个站点后，仅当本次推送触碰了该站点（或它依赖的
+`packages/tokens*` 共享 token 包；manual dispatch 视为全部变更）时，由
+`scripts/submit-indexnow.mjs` 读取该站 `dist/sitemap-0.xml` 把 URL 提交到
+`api.indexnow.org/indexnow`。key 是公开验证串，同值 key 文件放在各站 `public/` 根目录，
+供 IndexNow 抓 `https://<host>/<key>.txt` 校验；提交必须在部署之后，不能放到构建阶段。
 
 **yggdrasil 域名口径**：AsterYggdrasil 文档站已在 `yggdrasil.docs.astercosm.com`
 （VitePress，同 `forge.docs.astercosm.com` 先例），主域 `yggdrasil.astercosm.com`
