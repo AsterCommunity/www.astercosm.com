@@ -1,23 +1,21 @@
 ---
+import PageShell from "@/components/PageShell.astro";
 import { listPath, t } from "@/i18n/ui";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 
 const en = t("en");
-const zh = t("zh");
 ---
 
-{/* 双语并列，不做语言跳转 */}
-<BaseLayout
+<PageShell
 	lang="en"
 	title={`404 — ${en.meta.title}`}
 	description={en.meta.description}
+	altLangHref={listPath("zh")}
 >
-	<main class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-6 text-center">
+	<section class="mx-auto flex max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
 		<p class="font-mono text-sm text-esap-blue-strong">404</p>
 		<h1 class="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
 			{en.notFound.title}
 		</h1>
-		<p class="mt-3 text-lg text-muted-foreground">{zh.notFound.title}</p>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
 			<a
 				href={listPath("en")}
@@ -25,12 +23,6 @@ const zh = t("zh");
 			>
 				{en.notFound.home}
 			</a>
-			<a
-				href={listPath("zh")}
-				class="inline-flex h-11 items-center rounded-lg bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-			>
-				{zh.notFound.home}
-			</a>
 		</div>
-	</main>
-</BaseLayout>
+	</section>
+</PageShell>
