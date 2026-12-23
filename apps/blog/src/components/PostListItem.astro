@@ -1,4 +1,5 @@
 ---
+import AuthorList from "@/components/AuthorList.astro";
 import { type Lang, languages, postPath } from "@/i18n/ui";
 import { formatDate, type ResolvedPost } from "@/lib/posts";
 
@@ -20,6 +21,10 @@ const cover = entry.data.cover;
 	>
 		<div class="min-w-0">
 			<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+				<span>
+					<AuthorList authors={post.authors} lang={postLang} />
+				</span>
+				<span aria-hidden="true">·</span>
 				<time datetime={entry.data.publishedAt.toISOString()}>
 					{formatDate(postLang, entry.data.publishedAt)}
 				</time>

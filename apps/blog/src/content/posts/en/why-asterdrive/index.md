@@ -3,6 +3,7 @@
 title: "Why AsterDrive"
 description: "AsterDrive started as a small file browser and grew into a self-hosted file platform. What it does, what it leaves out, and why it is written in Rust."
 publishedAt: 2026-12-24
+authors: ["apts-1547"]
 tags: ["asterdrive"]
 cover: ../../../../assets/posts/why-asterdrive/cover.png
 ---

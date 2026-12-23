@@ -129,6 +129,8 @@ const otherHref = searchPath(otherLang);
 			<article class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
 				<div class="min-w-0">
 					<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+						<span data-field="authors"></span>
+						<span aria-hidden="true">·</span>
 						<time data-field="date"></time>
 						<span
 							data-field="badge"
@@ -235,6 +237,8 @@ const otherHref = searchPath(otherLang);
 				for (const record of matches) {
 					const node = template.content.firstElementChild.cloneNode(true);
 					const langAttr = langAttrOf(record.lang);
+					const authors = node.querySelector('[data-field="authors"]');
+					authors.textContent = (record.authors ?? []).join(", ");
 					const time = node.querySelector('[data-field="date"]');
 					time.setAttribute("datetime", record.publishedAt);
 					time.textContent = record.dateLabel;

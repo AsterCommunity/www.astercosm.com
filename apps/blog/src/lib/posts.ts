@@ -1,4 +1,5 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { type AuthorSlug, isAuthorSlug } from "@/i18n/authors";
 import { isTagSlug, type TagSlug, tagLabel } from "@/i18n/tags";
 import type { Lang } from "@/i18n/ui";
 
@@ -8,6 +9,7 @@ export interface ResolvedPost {
 	post: Post;
 	lang: Lang;
 	slug: string;
+	authors: AuthorSlug[];
 	tags: TagSlug[];
 }
 
@@ -26,6 +28,16 @@ function resolve(post: Post): ResolvedPost {
 	if (!lang || !LANGS.includes(lang as Lang) || segments.length === 0) {
 		throw new Error(`Post id must be "<en|zh>/<slug>": ${post.id}`);
 	}
+	for (const author of post.data.authors) {
+		if (!isAuthorSlug(author)) {
+			throw new Error(
+				`Unknown author "${author}" in post ${post.id}; register it in src/i18n/authors.ts`,
+			);
+		}
+	}
+	if (new Set(post.data.authors).size !== post.data.authors.length) {
+		throw new Error(`Duplicate authors in post ${post.id}`);
+	}
 	for (const tag of post.data.tags) {
 		if (!isTagSlug(tag)) {
 			throw new Error(
@@ -40,6 +52,7 @@ function resolve(post: Post): ResolvedPost {
 		post,
 		lang: lang as Lang,
 		slug: segments.join("/"),
+		authors: post.data.authors as AuthorSlug[],
 		tags: post.data.tags as TagSlug[],
 	};
 }

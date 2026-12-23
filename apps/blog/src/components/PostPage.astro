@@ -1,6 +1,8 @@
 ---
 import { render } from "astro:content";
+import AuthorList from "@/components/AuthorList.astro";
 import PageShell from "@/components/PageShell.astro";
+import { authorOf } from "@/i18n/authors";
 import { tagLabel } from "@/i18n/tags";
 import { listPath, postPath, SITE_URL, t, tagPath } from "@/i18n/ui";
 import { formatDate, type ResolvedPost } from "@/lib/posts";
@@ -36,6 +38,14 @@ const jsonLd = {
 	...(coverUrl ? { image: coverUrl } : {}),
 	inLanguage: lang === "zh" ? "zh-CN" : "en",
 	url: new URL(canonical, SITE_URL).href,
+	author: post.authors.map((slug) => {
+		const author = authorOf(slug);
+		return {
+			"@type": "Person",
+			name: author.name,
+			...(author.url ? { url: author.url } : {}),
+		};
+	}),
 	publisher: {
 		"@type": "Organization",
 		name: "AsterCosmos",
@@ -61,6 +71,10 @@ const showUpdated =
 	<article class="mx-auto max-w-3xl px-6 pt-20 pb-24 lg:pt-28">
 		<header>
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
+				<span>
+					{m.post.by}{" "}
+					<AuthorList authors={post.authors} lang={lang} />
+				</span>
 				<time datetime={data.publishedAt.toISOString()}>
 					{m.post.published} {formatDate(lang, data.publishedAt)}
 				</time>

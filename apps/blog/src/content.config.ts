@@ -14,6 +14,8 @@ const posts = defineCollection({
 		z.object({
 			title: z.string().trim().min(1),
 			description: z.string().trim().min(1),
+			/** 作者：src/i18n/authors.ts 的 slug，可多个，至少一个 */
+			authors: z.array(z.string().trim().min(1)).min(1),
 			publishedAt: z.coerce.date(),
 			updatedAt: z.coerce.date().optional(),
 			tags: z.array(z.string().trim().min(1)).default([]),

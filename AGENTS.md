@@ -78,7 +78,10 @@ app 差异：
   的文章以写作语言展示并标注语言（同一组译文不重复列出，见 `getPostsForList`）。缺译文时
   语言切换回到另一语言列表，
   不产生 404，也不对该页做中文浏览器自动跳转（列表页和有译文的默认语言页仍自动跳，口径见
-  `BaseLayout.astro`）。`draft: true` 仅 dev 可见，生产构建不产出。标签：frontmatter `tags`
+  `BaseLayout.astro`）。`draft: true` 仅 dev 可见，生产构建不产出。作者：frontmatter
+  `authors` 必填（至少一个，可多个），引用 `src/i18n/authors.ts` 注册表的 slug（显示名与
+  可选主页链接取自注册表，未登记或重复构建报错）；文章页 meta、列表、搜索结果与
+  `BlogPosting` JSON-LD 输出作者。标签：frontmatter `tags`
   引用 `src/i18n/tags.ts` 注册表的 slug（显示名按语言取自注册表，未登记 slug 构建报错），
   `/tags/` 与 `/tags/<slug>/`（zh 带 `/zh` 前缀）按 `getPostsForList` 口径生成。分页每页
   20 篇：`/` 与 `/<N>/`（zh `/zh/<N>/`）；列表底部「加载更多」是渐进增强（JS 拉下一页静态

@@ -90,6 +90,8 @@ const en = {
 	},
 	post: {
 		back: "All posts",
+		by: "By",
+		authorSeparator: ",",
 		published: "Published",
 		updated: "Updated",
 	},
@@ -188,6 +190,8 @@ const zh: Messages = {
 	},
 	post: {
 		back: "全部文章",
+		by: "作者",
+		authorSeparator: "、",
 		published: "发布于",
 		updated: "更新于",
 	},
