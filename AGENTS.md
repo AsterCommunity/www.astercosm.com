@@ -17,15 +17,17 @@ apps/gate/          @astercosm/gate — gate.astercosm.com AsterGate 预告页�
 apps/forge/         @astercosm/forge — forge.astercosm.com AsterForge 落地页（无 JS 框架运行时）
 apps/acme/          @astercosm/acme — acme.astercosm.com AsterACME 落地页（无 JS 框架运行时）
 apps/yggdrasil/     @astercosm/yggdrasil — yggdrasil.astercosm.com AsterYggdrasil 落地页（无 JS 框架运行时）
+apps/blog/          @astercosm/blog — blog.astercosm.com AsterCosmos 博客（无 JS 框架运行时）
 packages/tokens/    @astercosm/tokens — AsterDrive D9 设计 token 事实源在 AsterDrive（drive、gate、acme 依赖）
+packages/tokens-www/ @astercosm/tokens-www — AsterCosmos 组织站点设计 token（www、blog 共用，色值不发明）
 ```
 
 `apps/drive` 迁移自 AsterDriveLanding@`250df1d`（原仓库归档，其 AGENTS.md 约束已并入本文）。
 
 ```bash
 bun install
-bun run dev                   # 六站并行：www 4321 / drive 4322 / gate 4323 / forge 4324 / acme 4325 / yggdrasil 4326
-bun run dev:www / dev:drive / dev:gate / dev:forge / dev:acme / dev:yggdrasil   # 单独拉起某一站
+bun run dev                   # 七站并行：www 4321 / drive 4322 / gate 4323 / forge 4324 / acme 4325 / yggdrasil 4326 / blog 4327
+bun run dev:www / dev:drive / dev:gate / dev:forge / dev:acme / dev:yggdrasil / dev:blog   # 单独拉起某一站
 bun run build                 # 构建全部站点
 bun run check                 # biome + 全部 app 的 astro check（必须全绿才算完）
 bun run capture:esap          # www 的 ESAP 实拍管线（见 README）
@@ -65,9 +67,20 @@ bun run capture:scenes -- --binary /path/to/aster_drive   # drive 的截图管�
 
 app 差异：
 - **apps/www**：站点无 JS 框架运行时（无 React/Vue 岛屿），确需交互组件时先论证
-  vanilla 为何不够；视觉 token 唯一事实源 `src/styles/tokens.css`（D9 骨架 + ESAP
-  三色 accent，色值不发明，见文件头注释）；`/projects/` 是策展视图（完整列表在 GitHub
-  org），收录标准是有公开故事可讲。
+  vanilla 为何不够；视觉 token 唯一事实源 `packages/tokens-www/tokens.css`（D9 骨架 +
+  ESAP 三色 accent，色值不发明，见文件头注释；与 blog 共用）；`/projects/` 是策展视图
+  （完整列表在 GitHub org），收录标准是有公开故事可讲。
+- **apps/blog**：站点无 JS 框架运行时，视觉 token 同样来自 `packages/tokens-www`，
+  不设站内 tokens.css。文章内容模型是 Astro Content Collections：
+  `src/content/posts/<en|zh>/<slug>.md`，语言与 slug 由路径生成（frontmatter 不写 lang/slug），
+  schema 在 `src/content.config.ts`。**允许单语文章**（47，2026-12-24）：`translationKey`
+  可选，省略时按同 slug 配对；单语文章不隐藏——列表与 RSS 取本语言版本，没有本语言译文
+  的文章以写作语言展示并标注语言（同一组译文不重复列出，见 `getPostsForList`）。缺译文时
+  语言切换回到另一语言列表，
+  不产生 404，也不对该页做中文浏览器自动跳转（列表页和有译文的默认语言页仍自动跳，口径见
+  `BaseLayout.astro`）。`draft: true` 仅 dev 可见，生产构建不产出。文章正文 `prose` 样式与
+  Shiki 双主题在 `src/styles/global.css`；RSS 为 `/rss.xml` 与 `/zh/rss.xml`；UI 文案唯一
+  事实源 `src/i18n/ui.ts`。
 - **apps/drive**：React 只允许在 `client:visible` 的折叠线以下岛屿；视觉 token 的事实
   源是 AsterDrive `frontend-panel/src/index.css`（D9 体系），`packages/tokens` 只做
   语义映射与裁剪，色值不发明；connector 展示数据 `src/i18n/connectors.ts`（快照来源
@@ -163,12 +176,20 @@ AsterDrive 前端更新后 `bun run capture:scenes -- --binary /path/to/aster_dr
 | `apps/yggdrasil/src/i18n/data.ts`      | 主仓库 `src/api/routes/yggdrasil.rs` 的真实协议端点（0.1.0-beta.1 快照）；产品能力变化时同步                          |
 | `apps/yggdrasil/src/i18n/code.ts`      | 仓库 README Quick start 的真实命令；端口 3000 取自 `config.example.toml`                                              |
 
+### apps/blog
+
+| 本站路径                       | 来源                                                            |
+| ------------------------------ | --------------------------------------------------------------- |
+| `apps/blog/public/favicon.svg` | 复制自 `apps/www/public/favicon.svg`（AsterCosmos 组织标识）    |
+| `apps/blog/public/og.png`      | 复制自 `apps/www/public/og.png`（组织静态品牌素材；改版时同步） |
+
 ## 部署
 
 `main` 推送 → GitHub Actions 构建全部站点 → `wrangler deploy` 到 Cloudflare Workers
 （`astercosm-www` → www.astercosm.com，`asterdrive-landing` → drive.astercosm.com，
 `astergate-landing` → gate.astercosm.com，`asterforge-landing` → forge.astercosm.com，
-`asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com）。
+`asteracme-landing` → acme.astercosm.com，`asteryggdrasil-landing` → yggdrasil.astercosm.com，
+`astercosm-blog` → blog.astercosm.com）。
 Worker 与自定义域名配置在各自 `wrangler.jsonc`，不手动编辑生成产物；DNS、zone 与
 Cloudflare 账号侧设置由仓库所有者管理。CI 只负责部署 Worker：GitHub secrets
 `CLOUDFLARE_API_TOKEN` 只需 Workers Scripts 权限（不含 DNS / Zone 写权限），DNS 记录与

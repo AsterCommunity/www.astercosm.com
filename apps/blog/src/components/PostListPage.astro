@@ -1,0 +1,107 @@
+---
+import PageShell from "@/components/PageShell.astro";
+import {
+	type Lang,
+	languages,
+	listPath,
+	postPath,
+	SITE_URL,
+	t,
+} from "@/i18n/ui";
+import { formatDate, getPostsForList } from "@/lib/posts";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+// 本语言文章 + 缺本语言译文的单语文章（按写作语言展示并标出语言）
+const posts = await getPostsForList(lang);
+const otherLang: Lang = lang === "en" ? "zh" : "en";
+const otherListHref = listPath(otherLang);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Blog",
+	name: m.meta.title,
+	description: m.meta.description,
+	url: new URL(listPath(lang), SITE_URL).href,
+	inLanguage: lang === "zh" ? "zh-CN" : "en",
+};
+---
+
+<PageShell
+	lang={lang}
+	title={m.meta.title}
+	description={m.meta.description}
+	altLangHref={otherListHref}
+	counterpartHref={otherListHref}
+	jsonLd={jsonLd}
+>
+	<section class="mx-auto max-w-6xl px-6 pt-20 pb-10 lg:pt-28">
+		<header class="max-w-3xl">
+			<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+				{m.list.kicker}
+			</p>
+			<h1
+				class="mt-4 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance"
+			>
+				{m.list.title}
+			</h1>
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+				{m.list.description}
+			</p>
+		</header>
+	</section>
+
+	<section class="mx-auto max-w-6xl px-6 pb-24 lg:pb-32">
+		{
+			posts.length === 0 ? (
+				<p class="max-w-3xl border-t border-border py-8 text-muted-foreground">
+					{m.list.empty}
+				</p>
+			) : (
+				<ol class="max-w-3xl divide-y divide-border border-t border-border">
+					{posts.map(({ post, slug, lang: postLang }) => {
+						const postLangAttr = postLang === "zh" ? "zh-CN" : "en";
+						return (
+							<li class="group py-8">
+								<article>
+									<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+										<time datetime={post.data.publishedAt.toISOString()}>
+											{formatDate(postLang, post.data.publishedAt)}
+										</time>
+										{postLang !== lang && (
+											<span
+												lang={postLangAttr}
+												class="rounded-full border border-border px-2 py-0.5 text-[11px]"
+											>
+												{languages[postLang]}
+											</span>
+										)}
+									</div>
+									<h2 class="mt-2 text-2xl font-semibold tracking-tight text-balance">
+										<a
+											href={postPath(postLang, slug)}
+											lang={postLangAttr}
+											class="transition-colors group-hover:text-primary"
+										>
+											{post.data.title}
+										</a>
+									</h2>
+									<p
+										lang={postLangAttr}
+										class="mt-2 max-w-2xl leading-relaxed text-muted-foreground"
+									>
+										{post.data.description}
+									</p>
+								</article>
+							</li>
+						);
+					})}
+				</ol>
+			)
+		}
+	</section>
+</PageShell>

@@ -1,0 +1,13 @@
+{
+	"name": "@astercosm/tokens-www",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"license": "Apache-2.0",
+	"exports": {
+		"./css": "./tokens.css"
+	},
+	"files": [
+		"tokens.css"
+	]
+}

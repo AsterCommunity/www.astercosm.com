@@ -1,0 +1,96 @@
+---
+import {
+	GITHUB_ORG_URL,
+	type Lang,
+	listPath,
+	ORG_REPO_URL,
+	ORG_SITE_URL,
+	rssPath,
+	t,
+} from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+
+const columns = [
+	{
+		heading: m.footer.columns.site,
+		links: [
+			{ label: m.footer.links.posts, href: listPath(lang), external: false },
+			{ label: m.footer.links.rss, href: rssPath(lang), external: false },
+		],
+	},
+	{
+		heading: m.footer.columns.community,
+		links: [
+			{
+				label: m.footer.links.astercosmos,
+				href: ORG_SITE_URL,
+				external: true,
+			},
+			{ label: m.footer.links.github, href: GITHUB_ORG_URL, external: true },
+			{ label: m.footer.links.source, href: ORG_REPO_URL, external: true },
+		],
+	},
+];
+---
+
+<footer>
+	{/* 三色 hairline：品牌 accent，与 www 及首屏呼应 */}
+	<div
+		aria-hidden="true"
+		class="h-px bg-gradient-to-r from-esap-yellow via-esap-pink to-esap-blue"
+	>
+	</div>
+
+	<div class="bg-surface-2">
+		<div class="mx-auto max-w-6xl px-6 py-14">
+			<div class="grid gap-10 sm:grid-cols-3">
+				<div>
+					<a href={listPath(lang)} class="flex items-center gap-2.5">
+						<img src="/favicon.svg" alt="" class="h-7 w-7" draggable="false" />
+						<span class="text-base font-semibold tracking-tight">AsterCosmos</span>
+						<span class="text-base font-normal text-muted-foreground">Blog</span>
+					</a>
+					<p class="mt-4 max-w-56 text-sm leading-relaxed text-muted-foreground">
+						{m.footer.tagline}
+					</p>
+					<p class="mt-4 font-mono text-xs text-muted-foreground uppercase">
+						{m.footer.badge}
+					</p>
+				</div>
+
+				{
+					columns.map((col) => (
+						<nav aria-label={col.heading}>
+							<h3 class="text-sm font-medium">{col.heading}</h3>
+							<ul class="mt-4 space-y-2.5">
+								{col.links.map((link) => (
+									<li>
+										<a
+											href={link.href}
+											target={link.external ? "_blank" : undefined}
+											rel={link.external ? "noopener noreferrer" : undefined}
+											class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+										>
+											{link.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</nav>
+					))
+				}
+			</div>
+
+			<div class="mt-12 space-y-1 text-xs text-muted-foreground">
+				<p>{m.footer.copyright}</p>
+				<p>{m.footer.license}</p>
+			</div>
+		</div>
+	</div>
+</footer>

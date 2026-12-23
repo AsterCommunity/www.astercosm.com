@@ -12,6 +12,7 @@
 		"capture:esap": "bun run scripts/capture-esap.mts"
 	},
 	"dependencies": {
+		"@astercosm/tokens-www": "workspace:*",
 		"@astrojs/sitemap": "^3.7.4",
 		"astro": "^7.4.2"
 	},
