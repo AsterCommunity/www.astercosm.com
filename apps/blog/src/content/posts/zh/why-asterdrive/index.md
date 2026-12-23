@@ -4,6 +4,7 @@ title: "为什么是 AsterDrive"
 description: "AsterDrive 从一个小 file browser 一路长成自托管文件平台：它想做什么、不做什么，以及为什么用 Rust 写"
 publishedAt: 2026-12-24
 tags: ["asterdrive"]
+cover: ./cover.png
 ---
 
 AsterDrive 的第一个 alpha 版本，其实只是一个 file browser。
