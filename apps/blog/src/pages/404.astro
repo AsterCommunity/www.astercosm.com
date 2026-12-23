@@ -1,27 +1,33 @@
 ---
 import PageShell from "@/components/PageShell.astro";
-import { listPath, t } from "@/i18n/ui";
+import { type Lang, listPath, t } from "@/i18n/ui";
 
-const en = t("en");
+// 构建产物是英文 /404.html；/zh/404.astro 另构建中文 /zh/404.html 供 Cloudflare 就近命中。
+// dev 服务器对未知路径只渲染本页，因此按请求路径在此选择语言（构建时 pathname 为 /404，恒为 en）。
+const isZh =
+	Astro.url.pathname === "/zh" || Astro.url.pathname.startsWith("/zh/");
+const lang: Lang = isZh ? "zh" : "en";
+const otherLang: Lang = isZh ? "en" : "zh";
+const m = t(lang);
 ---
 
 <PageShell
-	lang="en"
-	title={`404 — ${en.meta.title}`}
-	description={en.meta.description}
-	altLangHref={listPath("zh")}
+	lang={lang}
+	title={`404 — ${m.meta.title}`}
+	description={m.meta.description}
+	altLangHref={listPath(otherLang)}
 >
 	<section class="mx-auto flex max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
 		<p class="font-mono text-sm text-esap-blue-strong">404</p>
 		<h1 class="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-			{en.notFound.title}
+			{m.notFound.title}
 		</h1>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
 			<a
-				href={listPath("en")}
+				href={listPath(lang)}
 				class="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
 			>
-				{en.notFound.home}
+				{m.notFound.home}
 			</a>
 		</div>
 	</section>

@@ -94,9 +94,10 @@ app 差异：
   `cover: ../../../../assets/posts/<slug>/cover.png` 为头图（schema `image()` 校验）。构建期
   统一拷进 `/_astro/`；文章页头部展示头图、列表与搜索结果作缩略图，头图同时作为 `og:image`
   与 JSON-LD `image`。图片走静态资产（passthrough，无图像处理运行时）。404：根
-  `src/pages/404.astro` 英文、`src/pages/zh/404.astro` 中文，`astro.config.mts` 的构建
-  集成把 `/zh/404/index.html` 复制为 `/zh/404.html`（Cloudflare assets 的 404-page 按
-  路径就近命中，`/zh/...` 下用中文 404），sitemap 过滤 404 路径。页面壳 `body` 为纵向
+  `src/pages/404.astro` 构建为英文 `/404.html`（dev 下按请求路径 `/zh/...` 选中文），
+  `src/pages/zh/404.astro` 构建中文；`astro.config.mts` 的构建集成把 `/zh/404/index.html`
+  复制为 `/zh/404.html`（Cloudflare assets 的 404-page 按路径就近命中，`/zh/...` 下用中文
+  404），sitemap 过滤 404 路径。页面壳 `body` 为纵向
   flex、`main` 带 `flex-1`，短页面页脚贴浏览器底部。文章正文 `prose` 样式与 Shiki 双主题在
   `src/styles/global.css`；RSS 为 `/rss.xml` 与 `/zh/rss.xml`；UI 文案唯一事实源
   `src/i18n/ui.ts`。
