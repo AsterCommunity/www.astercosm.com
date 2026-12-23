@@ -9,13 +9,20 @@ const ENDPOINT =
 	process.env.INDEXNOW_ENDPOINT ?? "https://api.indexnow.org/indexnow";
 const MAX_URLS = 10000;
 
+const XML_ENTITIES = {
+	amp: "&",
+	lt: "<",
+	gt: ">",
+	quot: '"',
+	apos: "'",
+};
+
+// 单次扫描解码，避免 `&amp;lt;` 这类先解 `&amp;` 再解 `&lt;` 的二次反转义
 const decodeXml = (value) =>
-	value
-		.replaceAll("&amp;", "&")
-		.replaceAll("&lt;", "<")
-		.replaceAll("&gt;", ">")
-		.replaceAll("&quot;", '"')
-		.replaceAll("&apos;", "'");
+	value.replace(
+		/&(amp|lt|gt|quot|apos);/g,
+		(_, entity) => XML_ENTITIES[entity],
+	);
 
 async function main() {
 	const sitemapPath = process.argv[2];
