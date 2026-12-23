@@ -1,0 +1,49 @@
+---
+import { type Lang, languages, postPath } from "@/i18n/ui";
+import { formatDate, type ResolvedPost } from "@/lib/posts";
+
+interface Props {
+	post: ResolvedPost;
+	/** 列表页当前语言：与文章语言不同时显示语言标签 */
+	displayLang: Lang;
+}
+
+const { post, displayLang } = Astro.props;
+const { post: entry, slug, lang: postLang } = post;
+const langAttr = postLang === "zh" ? "zh-CN" : "en";
+---
+
+<li class="group py-8">
+	<article>
+		<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+			<time datetime={entry.data.publishedAt.toISOString()}>
+				{formatDate(postLang, entry.data.publishedAt)}
+			</time>
+			{
+				postLang !== displayLang && (
+					<span
+						lang={langAttr}
+						class="rounded-full border border-border px-2 py-0.5 text-[11px]"
+					>
+						{languages[postLang]}
+					</span>
+				)
+			}
+		</div>
+		<h2 class="mt-2 text-2xl font-semibold tracking-tight text-balance">
+			<a
+				href={postPath(postLang, slug)}
+				lang={langAttr}
+				class="transition-colors group-hover:text-primary"
+			>
+				{entry.data.title}
+			</a>
+		</h2>
+		<p
+			lang={langAttr}
+			class="mt-2 max-w-2xl leading-relaxed text-muted-foreground"
+		>
+			{entry.data.description}
+		</p>
+	</article>
+</li>

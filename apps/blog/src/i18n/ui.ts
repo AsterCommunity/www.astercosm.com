@@ -12,15 +12,47 @@ export const ORG_REPO_URL =
 	"https://github.com/AsterCommunity/www.astercosm.com";
 export const GITHUB_ORG_URL = "https://github.com/AsterCommunity";
 
+/** 导航高亮分节 */
+export type BlogSection = "posts" | "tags" | "search";
+
 /** 某语言的博客列表路径：en 在根 `/`，zh 在 `/zh/` */
 export function listPath(lang: Lang): string {
 	return lang === defaultLang ? "/" : `/${lang}/`;
+}
+
+/** 分页路径：第 1 页就是列表根路径，第 N 页为 `/<N>/`（zh 在 `/zh/<N>/`） */
+export function listPagePath(lang: Lang, page: number): string {
+	if (page <= 1) return listPath(lang);
+	const prefix = lang === defaultLang ? "" : `/${lang}`;
+	return `${prefix}/${page}/`;
 }
 
 /** 文章路径：`/posts/<slug>/`（en）或 `/zh/posts/<slug>/`（zh） */
 export function postPath(lang: Lang, slug: string): string {
 	const prefix = lang === defaultLang ? "" : `/${lang}`;
 	return `${prefix}/posts/${slug}/`;
+}
+
+/** 标签总览路径 */
+export function tagsIndexPath(lang: Lang): string {
+	return lang === defaultLang ? "/tags/" : `/${lang}/tags/`;
+}
+
+/** 单个标签路径 */
+export function tagPath(lang: Lang, tag: string): string {
+	return `${tagsIndexPath(lang)}${tag}/`;
+}
+
+/** 搜索页路径 */
+export function searchPath(lang: Lang): string {
+	return lang === defaultLang ? "/search/" : `/${lang}/search/`;
+}
+
+/** 构建期生成的搜索索引路径 */
+export function searchIndexPath(lang: Lang): string {
+	return lang === defaultLang
+		? "/search-index.json"
+		: `/${lang}/search-index.json`;
 }
 
 /** 某语言的 RSS 路径 */
@@ -36,6 +68,8 @@ const en = {
 	},
 	nav: {
 		posts: "Posts",
+		tags: "Tags",
+		search: "Search",
 		astercosmos: "AsterCosmos",
 		github: "GitHub",
 	},
@@ -59,6 +93,43 @@ const en = {
 		published: "Published",
 		updated: "Updated",
 	},
+	pagination: {
+		label: "Pagination",
+		prev: "Previous",
+		loadMore: "Load more",
+	},
+	tags: {
+		meta: {
+			title: "Tags — AsterCosmos Blog",
+			description: "Browse AsterCosmos blog posts by topic.",
+		},
+		kicker: "Tags",
+		title: "Browse by topic.",
+		description: "Every tag used on the AsterCosmos blog.",
+		empty: "No tags yet.",
+		countUnit: "posts",
+		tag: {
+			back: "All tags",
+			description: 'Posts tagged "{tag}" on the AsterCosmos blog.',
+		},
+	},
+	search: {
+		meta: {
+			title: "Search — AsterCosmos Blog",
+			description:
+				"Search AsterCosmos blog posts by title, summary, and body text.",
+		},
+		kicker: "Search",
+		title: "Search the blog.",
+		description: "Search post titles, summaries, and body text.",
+		label: "Search posts",
+		placeholder: "Search posts...",
+		hint: "Type a keyword to search across posts.",
+		noResults: 'No posts match "{query}".',
+		results: "Results: {count}",
+		error: "Search is unavailable right now.",
+		noScript: "Search needs JavaScript. You can still browse",
+	},
 	footer: {
 		tagline:
 			"The AsterCosmos blog — notes on building and operating self-hosted systems.",
@@ -68,6 +139,8 @@ const en = {
 		},
 		links: {
 			posts: "Posts",
+			tags: "Tags",
+			search: "Search",
 			rss: "RSS",
 			astercosmos: "AsterCosmos",
 			github: "GitHub",
@@ -94,6 +167,8 @@ const zh: Messages = {
 	},
 	nav: {
 		posts: "文章",
+		tags: "标签",
+		search: "搜索",
 		astercosmos: "AsterCosmos",
 		github: "GitHub",
 	},
@@ -116,6 +191,42 @@ const zh: Messages = {
 		published: "发布于",
 		updated: "更新于",
 	},
+	pagination: {
+		label: "分页",
+		prev: "上一页",
+		loadMore: "加载更多",
+	},
+	tags: {
+		meta: {
+			title: "标签 — AsterCosmos 博客",
+			description: "按主题浏览 AsterCosmos 博客文章",
+		},
+		kicker: "标签",
+		title: "按主题浏览",
+		description: "AsterCosmos 博客文章用到的全部标签",
+		empty: "还没有标签",
+		countUnit: "篇",
+		tag: {
+			back: "全部标签",
+			description: "AsterCosmos 博客中标签为「{tag}」的文章",
+		},
+	},
+	search: {
+		meta: {
+			title: "搜索 — AsterCosmos 博客",
+			description: "按标题、摘要和正文搜索 AsterCosmos 博客文章",
+		},
+		kicker: "搜索",
+		title: "搜索博客文章",
+		description: "搜索文章标题、摘要和正文",
+		label: "搜索文章",
+		placeholder: "搜索文章…",
+		hint: "输入关键词搜索全部文章",
+		noResults: "没有匹配「{query}」的文章",
+		results: "结果：{count}",
+		error: "搜索暂时不可用",
+		noScript: "搜索需要启用 JavaScript，可以继续浏览",
+	},
 	footer: {
 		tagline: "AsterCosmos 博客——记录自托管系统的构建与运维",
 		columns: {
@@ -124,6 +235,8 @@ const zh: Messages = {
 		},
 		links: {
 			posts: "文章",
+			tags: "标签",
+			search: "搜索",
 			rss: "RSS",
 			astercosmos: "AsterCosmos",
 			github: "GitHub",

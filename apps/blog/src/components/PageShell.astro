@@ -1,7 +1,7 @@
 ---
 import Footer from "@/components/Footer.astro";
 import Nav from "@/components/Nav.astro";
-import type { Lang } from "@/i18n/ui";
+import type { BlogSection, Lang } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 	title: string;
 	description: string;
 	altLangHref: string;
+	section?: BlogSection | undefined;
 	counterpartHref?: string | undefined;
 	ogType?: "website" | "article" | undefined;
 	jsonLd?: Record<string, unknown> | undefined;
@@ -19,6 +20,7 @@ const {
 	title,
 	description,
 	altLangHref,
+	section = "posts",
 	counterpartHref,
 	ogType,
 	jsonLd,
@@ -33,7 +35,7 @@ const {
 	ogType={ogType}
 	jsonLd={jsonLd}
 >
-	<Nav lang={lang} altLangHref={altLangHref} />
+	<Nav lang={lang} altLangHref={altLangHref} section={section} />
 	<main id="main">
 		<slot />
 	</main>

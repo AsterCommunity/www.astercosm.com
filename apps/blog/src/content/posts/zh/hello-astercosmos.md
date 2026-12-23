@@ -3,6 +3,7 @@
 title: "你好，AsterCosmos"
 description: "记录 Aster 项目构建与运维的博客"
 publishedAt: 2026-12-24
+tags: ["announcement"]
 translationKey: "hello-astercosmos"
 ---
 

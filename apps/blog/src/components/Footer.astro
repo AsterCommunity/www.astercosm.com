@@ -6,7 +6,9 @@ import {
 	ORG_REPO_URL,
 	ORG_SITE_URL,
 	rssPath,
+	searchPath,
 	t,
+	tagsIndexPath,
 } from "@/i18n/ui";
 
 interface Props {
@@ -21,6 +23,16 @@ const columns = [
 		heading: m.footer.columns.site,
 		links: [
 			{ label: m.footer.links.posts, href: listPath(lang), external: false },
+			{
+				label: m.footer.links.tags,
+				href: tagsIndexPath(lang),
+				external: false,
+			},
+			{
+				label: m.footer.links.search,
+				href: searchPath(lang),
+				external: false,
+			},
 			{ label: m.footer.links.rss, href: rssPath(lang), external: false },
 		],
 	},

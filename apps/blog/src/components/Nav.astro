@@ -1,29 +1,55 @@
 ---
 import {
+	type BlogSection,
 	GITHUB_ORG_URL,
 	type Lang,
 	listPath,
 	ORG_SITE_URL,
+	searchPath,
 	t,
+	tagsIndexPath,
 } from "@/i18n/ui";
 
 interface Props {
 	lang: Lang;
 	/** 语言切换目标：有译文指向对应文章，无译文指向另一语言列表 */
 	altLangHref: string;
+	section: BlogSection;
 }
 
-const { lang, altLangHref } = Astro.props;
+const { lang, altLangHref, section } = Astro.props;
 const m = t(lang);
 const otherLang: Lang = lang === "en" ? "zh" : "en";
 const otherLangLabel = otherLang === "zh" ? "中文" : "EN";
 const iconClass = "hidden data-[active]:block";
 
 const links = [
-	{ href: listPath(lang), label: m.nav.posts, current: true },
-	{ href: ORG_SITE_URL, label: m.nav.astercosmos, current: false },
-	{ href: GITHUB_ORG_URL, label: m.nav.github, current: false },
-];
+	{ id: "posts", href: listPath(lang), label: m.nav.posts, external: false },
+	{
+		id: "tags",
+		href: tagsIndexPath(lang),
+		label: m.nav.tags,
+		external: false,
+	},
+	{
+		id: "search",
+		href: searchPath(lang),
+		label: m.nav.search,
+		external: false,
+	},
+	{
+		id: "astercosmos",
+		href: ORG_SITE_URL,
+		label: m.nav.astercosmos,
+		external: true,
+	},
+	{
+		id: "github",
+		href: GITHUB_ORG_URL,
+		label: m.nav.github,
+		external: true,
+	},
+] as const;
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-surface-1/85 backdrop-blur-md">
@@ -37,15 +63,22 @@ const links = [
 		<div class="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
 			{
 				links.map((link) =>
-					link.current ? (
+					link.external ? (
+						<a
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="transition-colors hover:text-foreground"
+						>
+							{link.label}
+						</a>
+					) : link.id === section ? (
 						<span class="font-medium text-foreground" aria-current="page">
 							{link.label}
 						</span>
 					) : (
 						<a
 							href={link.href}
-							target="_blank"
-							rel="noopener noreferrer"
 							class="transition-colors hover:text-foreground"
 						>
 							{link.label}
@@ -107,10 +140,12 @@ const links = [
 								<li>
 									<a
 										href={link.href}
-										target={link.current ? undefined : "_blank"}
-										rel={link.current ? undefined : "noopener noreferrer"}
-										aria-current={link.current ? "page" : undefined}
-										class={`block rounded-lg px-3 py-2 transition-colors hover:bg-muted ${link.current ? "font-medium text-foreground" : "text-muted-foreground"}`}
+										target={link.external ? "_blank" : undefined}
+										rel={link.external ? "noopener noreferrer" : undefined}
+										aria-current={
+											!link.external && link.id === section ? "page" : undefined
+										}
+										class={`block rounded-lg px-3 py-2 transition-colors hover:bg-muted ${!link.external && link.id === section ? "font-medium text-foreground" : "text-muted-foreground"}`}
 									>
 										{link.label}
 									</a>

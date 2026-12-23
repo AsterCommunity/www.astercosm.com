@@ -1,0 +1,19 @@
+---
+import TagPage from "@/components/TagPage.astro";
+import type { TagSlug } from "@/i18n/tags";
+import { getPostsForTag, getTagCounts, type ResolvedPost } from "@/lib/posts";
+
+export async function getStaticPaths() {
+	const counts = await getTagCounts("en");
+	return Promise.all(
+		counts.map(async ({ slug }) => ({
+			params: { tag: slug },
+			props: { tag: slug, posts: await getPostsForTag("en", slug) },
+		})),
+	);
+}
+
+const { tag, posts } = Astro.props as { tag: TagSlug; posts: ResolvedPost[] };
+---
+
+<TagPage lang="en" tag={tag} posts={posts} />

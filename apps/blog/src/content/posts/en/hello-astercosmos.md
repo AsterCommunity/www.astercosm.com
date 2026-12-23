@@ -3,6 +3,7 @@
 title: "Hello, AsterCosmos"
 description: "A blog for notes on building and operating Aster projects."
 publishedAt: 2026-12-24
+tags: ["announcement"]
 translationKey: "hello-astercosmos"
 ---
 

@@ -3,6 +3,7 @@
 title: "为什么博客也是静态站"
 description: "把 blog.astercosm.com 放进站点 monorepo 的理由：无运行时、内容走 PR、和门面共用一套设计 token"
 publishedAt: 2026-12-24
+tags: ["engineering"]
 ---
 
 博客加入 `www.astercosm.com` monorepo，作为 `apps/blog` 单独构建，和另外几个站点一样是一个只托管静态资产的 Cloudflare Worker。没有服务器进程，没有数据库，也没有需要单独打补丁的运行时。

@@ -1,0 +1,309 @@
+---
+import PageShell from "@/components/PageShell.astro";
+import {
+	type Lang,
+	listPath,
+	searchIndexPath,
+	searchPath,
+	t,
+	tagsIndexPath,
+} from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+const otherLang: Lang = lang === "en" ? "zh" : "en";
+const otherHref = searchPath(otherLang);
+---
+
+<PageShell
+	lang={lang}
+	section="search"
+	title={m.search.meta.title}
+	description={m.search.meta.description}
+	altLangHref={otherHref}
+	counterpartHref={otherHref}
+>
+	<section class="mx-auto max-w-6xl px-6 pt-20 pb-10 lg:pt-28">
+		<header class="max-w-3xl">
+			<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+				{m.search.kicker}
+			</p>
+			<h1
+				class="mt-4 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance"
+			>
+				{m.search.title}
+			</h1>
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+				{m.search.description}
+			</p>
+		</header>
+	</section>
+
+	<section
+		class="mx-auto max-w-6xl px-6 pb-24 lg:pb-32"
+		data-search-root
+		data-lang={lang}
+	>
+		<form
+			id="search-form"
+			role="search"
+			action={searchPath(lang)}
+			method="get"
+			class="max-w-3xl"
+		>
+			<label for="search-input" class="sr-only">{m.search.label}</label>
+			<div class="relative">
+				<svg
+					class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground"
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<circle cx="11" cy="11" r="7"></circle>
+					<path d="m20 20-3.5-3.5"></path>
+				</svg>
+				<input
+					id="search-input"
+					name="q"
+					type="search"
+					autocomplete="off"
+					spellcheck="false"
+					placeholder={m.search.placeholder}
+					class="h-12 w-full rounded-xl border border-border bg-surface-3 pr-4 pl-11 text-base text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+				/>
+			</div>
+		</form>
+
+		<p
+			id="search-status"
+			class="mt-4 h-5 font-mono text-xs text-muted-foreground"
+			aria-live="polite"
+		>
+		</p>
+
+		<p
+			id="search-hint"
+			class="mt-4 max-w-3xl leading-relaxed text-muted-foreground"
+		>
+			{m.search.hint}
+		</p>
+
+		<ol
+			id="search-results"
+			class="mt-2 max-w-3xl divide-y divide-border border-t border-border"
+			hidden
+		>
+		</ol>
+
+		<noscript>
+			<p class="mt-6 max-w-3xl border-t border-border pt-6 text-muted-foreground">
+				{m.search.noScript}
+				<a
+					href={listPath(lang)}
+					class="text-primary underline underline-offset-4"
+				>
+					{m.footer.links.posts}
+				</a>
+				/
+				<a
+					href={tagsIndexPath(lang)}
+					class="text-primary underline underline-offset-4"
+				>
+					{m.nav.tags}
+				</a>
+			</p>
+		</noscript>
+	</section>
+
+	<template id="search-result-template">
+		<li class="group py-8">
+			<article>
+				<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+					<time data-field="date"></time>
+					<span
+						data-field="badge"
+						hidden
+						class="rounded-full border border-border px-2 py-0.5 text-[11px]"
+					>
+					</span>
+				</div>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-balance">
+					<a
+						data-field="link"
+						class="transition-colors group-hover:text-primary"
+					>
+					</a>
+				</h2>
+				<p
+					data-field="description"
+					class="mt-2 max-w-2xl leading-relaxed text-muted-foreground"
+				>
+				</p>
+			</article>
+		</li>
+	</template>
+
+	<script
+		is:inline
+		define:vars={{
+			indexUrl: searchIndexPath(lang),
+			lang,
+			errorText: m.search.error,
+			noResultsText: m.search.noResults,
+			resultsText: m.search.results,
+		}}
+	>
+		(() => {
+			const root = document.querySelector("[data-search-root]");
+			const form = document.getElementById("search-form");
+			const input = document.getElementById("search-input");
+			const status = document.getElementById("search-status");
+			const hint = document.getElementById("search-hint");
+			const list = document.getElementById("search-results");
+			const template = document.getElementById("search-result-template");
+			if (!root || !form || !input || !status || !hint || !list || !template) {
+				return;
+			}
+
+			const langAttrOf = (value) => (value === "zh" ? "zh-CN" : "en");
+			let records = null;
+			let loadPromise = null;
+			let seq = 0;
+			let timer = 0;
+
+			const loadIndex = () => {
+				if (records) return Promise.resolve(records);
+				if (!loadPromise) {
+					loadPromise = fetch(indexUrl)
+						.then((response) => {
+							if (!response.ok) throw new Error(String(response.status));
+							return response.json();
+						})
+						.then((data) => {
+							records = Array.isArray(data) ? data : [];
+							return records;
+						})
+						.catch(() => {
+							loadPromise = null;
+							throw new Error("search-index-unavailable");
+						});
+				}
+				return loadPromise;
+			};
+
+			const clearResults = () => {
+				list.replaceChildren();
+				list.hidden = true;
+			};
+
+			const renderResults = (query, matches) => {
+				const fragment = document.createDocumentFragment();
+				for (const record of matches) {
+					const node = template.content.firstElementChild.cloneNode(true);
+					const langAttr = langAttrOf(record.lang);
+					const time = node.querySelector('[data-field="date"]');
+					time.setAttribute("datetime", record.publishedAt);
+					time.textContent = record.dateLabel;
+					if (record.lang !== lang) {
+						const badge = node.querySelector('[data-field="badge"]');
+						badge.hidden = false;
+						badge.lang = langAttr;
+						badge.textContent = record.langLabel;
+					}
+					const link = node.querySelector('[data-field="link"]');
+					link.setAttribute("href", record.href);
+					link.lang = langAttr;
+					link.textContent = record.title;
+					const description = node.querySelector('[data-field="description"]');
+					description.lang = langAttr;
+					description.textContent = record.description;
+					fragment.append(node);
+				}
+				list.append(fragment);
+				list.hidden = matches.length === 0;
+				status.textContent =
+					matches.length === 0
+						? noResultsText.replace("{query}", query)
+						: resultsText.replace("{count}", String(matches.length));
+			};
+
+			const run = async () => {
+				const currentSeq = ++seq;
+				const query = input.value.trim();
+				if (!query) {
+					clearResults();
+					hint.hidden = false;
+					status.textContent = "";
+					return;
+				}
+				hint.hidden = true;
+				let index;
+				try {
+					index = await loadIndex();
+				} catch {
+					if (currentSeq !== seq) return;
+					clearResults();
+					status.textContent = errorText;
+					return;
+				}
+				if (currentSeq !== seq) return;
+
+				const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+				const scored = [];
+				for (const record of index) {
+					const title = String(record.title).toLocaleLowerCase();
+					const description = String(record.description).toLocaleLowerCase();
+					const body = String(record.body).toLocaleLowerCase();
+					let score = 0;
+					let matchedAll = true;
+					for (const term of terms) {
+						const hitTitle = title.includes(term) ? 4 : 0;
+						const hitDescription = description.includes(term) ? 2 : 0;
+						const hitBody = body.includes(term) ? 1 : 0;
+						if (hitTitle + hitDescription + hitBody === 0) {
+							matchedAll = false;
+							break;
+						}
+						score += hitTitle + hitDescription + hitBody;
+					}
+					if (matchedAll) scored.push({ record, score });
+				}
+				scored.sort((a, b) => {
+					if (b.score !== a.score) return b.score - a.score;
+					return a.record.publishedAt < b.record.publishedAt ? 1 : -1;
+				});
+				renderResults(query, scored.map((entry) => entry.record));
+			};
+
+			form.addEventListener("submit", (event) => event.preventDefault());
+			input.addEventListener(
+				"focus",
+				() => {
+					loadIndex().catch(() => {});
+				},
+				{ once: true },
+			);
+			input.addEventListener("input", () => {
+				clearTimeout(timer);
+				timer = window.setTimeout(() => {
+					void run();
+				}, 80);
+			});
+
+			const initial = new URLSearchParams(window.location.search).get("q");
+			if (initial) {
+				input.value = initial;
+				void run();
+			}
+		})();
+	</script>
+</PageShell>

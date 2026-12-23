@@ -78,9 +78,16 @@ app 差异：
   的文章以写作语言展示并标注语言（同一组译文不重复列出，见 `getPostsForList`）。缺译文时
   语言切换回到另一语言列表，
   不产生 404，也不对该页做中文浏览器自动跳转（列表页和有译文的默认语言页仍自动跳，口径见
-  `BaseLayout.astro`）。`draft: true` 仅 dev 可见，生产构建不产出。文章正文 `prose` 样式与
-  Shiki 双主题在 `src/styles/global.css`；RSS 为 `/rss.xml` 与 `/zh/rss.xml`；UI 文案唯一
-  事实源 `src/i18n/ui.ts`。
+  `BaseLayout.astro`）。`draft: true` 仅 dev 可见，生产构建不产出。标签：frontmatter `tags`
+  引用 `src/i18n/tags.ts` 注册表的 slug（显示名按语言取自注册表，未登记 slug 构建报错），
+  `/tags/` 与 `/tags/<slug>/`（zh 带 `/zh` 前缀）按 `getPostsForList` 口径生成。分页每页
+  20 篇：`/` 与 `/<N>/`（zh `/zh/<N>/`）；列表底部「加载更多」是渐进增强（JS 拉下一页静态
+  HTML 追加，失败或无 JS 退化为普通分页跳转），只有存在下一页时才输出那段内联脚本。搜索：
+  构建期生成 `/search-index.json` 与 `/zh/search-index.json`（范围同列表口径，含单语回退），
+  `/search/` 与 `/zh/search/` 页面内联 vanilla JS 按需拉取索引做子串多词匹配（标题 > 摘要 >
+  正文加权），无 JS 时给出提示和列表/标签入口。文章正文 `prose` 样式与 Shiki 双主题在
+  `src/styles/global.css`；RSS 为 `/rss.xml` 与 `/zh/rss.xml`；UI 文案唯一事实源
+  `src/i18n/ui.ts`。
 - **apps/drive**：React 只允许在 `client:visible` 的折叠线以下岛屿；视觉 token 的事实
   源是 AsterDrive `frontend-panel/src/index.css`（D9 体系），`packages/tokens` 只做
   语义映射与裁剪，色值不发明；connector 展示数据 `src/i18n/connectors.ts`（快照来源

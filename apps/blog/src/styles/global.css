@@ -64,6 +64,11 @@ body {
 	outline-offset: 2px;
 }
 
+.load-more[data-loading="true"] {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
 /* ===== 文章正文：Markdown 渲染结果（无 typography 插件，样式直接取 token） ===== */
 
 .prose {
