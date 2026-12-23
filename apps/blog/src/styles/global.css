@@ -169,6 +169,23 @@ body {
 	height: auto;
 }
 
+.prose figure {
+	margin-top: 1.75em;
+	margin-bottom: 1.75em;
+}
+
+.prose figure p {
+	margin: 0;
+}
+
+.prose figcaption {
+	margin-top: 0.65em;
+	text-align: center;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
 .prose code {
 	font-family:
 		ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;

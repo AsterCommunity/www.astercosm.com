@@ -5,8 +5,7 @@ import type { Lang } from "@/i18n/ui";
  * 文章引用未登记的 slug 时构建直接报错；新增标签先在这里登记。
  */
 export const TAGS = {
-	announcement: { en: "Announcement", zh: "公告" },
-	engineering: { en: "Engineering", zh: "工程" },
+	asterdrive: { en: "AsterDrive", zh: "AsterDrive" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type TagSlug = keyof typeof TAGS;
