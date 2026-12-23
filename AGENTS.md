@@ -87,12 +87,15 @@ app 差异：
   `/search/` 与 `/zh/search/` 页面内联 vanilla JS 按需拉取索引做子串多词匹配（标题 > 摘要 >
   正文加权）；输入 350ms 防抖（对齐 AsterDrive `useDebouncedValue` 默认值）、IME 组合输入
   期间不触发、新查询/清空时用 `AbortController` 取消在途索引请求并由序号丢弃过期结果；
-  无 JS 时给出提示和列表/标签入口。配图：带图文章推荐 `src/content/posts/<lang>/<slug>/index.md`
-  布局并把图片放同目录，正文用相对路径 `![alt](./pic.png)`（Astro 自动拷进 `/_astro/`）；
-  frontmatter `cover: ./cover.png` 为头图（schema `image()` 校验），文章页头部展示、列表与
-  搜索结果作缩略图，并作为 `og:image` 与 JSON-LD `image`。图片走静态资产（passthrough，
-  无图像处理运行时）。文章正文 `prose` 样式与 Shiki 双主题在 `src/styles/global.css`；
-  RSS 为 `/rss.xml` 与 `/zh/rss.xml`；UI 文案唯一事实源 `src/i18n/ui.ts`。
+  无 JS 时给出提示和列表/标签入口。配图：按文章 slug 共享的图片放 `src/assets/posts/<slug>/`，
+  多语言译文共用一份，不按语言复制（47，2026-12-24）；文章用
+  `src/content/posts/<lang>/<slug>/index.md`，正文相对路径
+  `![alt](../../../../assets/posts/<slug>/pic.png)`，frontmatter
+  `cover: ../../../../assets/posts/<slug>/cover.png` 为头图（schema `image()` 校验）。构建期
+  统一拷进 `/_astro/`；文章页头部展示头图、列表与搜索结果作缩略图，头图同时作为 `og:image`
+  与 JSON-LD `image`。图片走静态资产（passthrough，无图像处理运行时）。文章正文 `prose`
+  样式与 Shiki 双主题在 `src/styles/global.css`；RSS 为 `/rss.xml` 与 `/zh/rss.xml`；
+  UI 文案唯一事实源 `src/i18n/ui.ts`。
 - **apps/drive**：React 只允许在 `client:visible` 的折叠线以下岛屿；视觉 token 的事实
   源是 AsterDrive `frontend-panel/src/index.css`（D9 体系），`packages/tokens` 只做
   语义映射与裁剪，色值不发明；connector 展示数据 `src/i18n/connectors.ts`（快照来源

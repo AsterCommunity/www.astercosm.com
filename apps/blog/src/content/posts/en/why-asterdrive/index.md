@@ -4,7 +4,7 @@ title: "Why AsterDrive"
 description: "AsterDrive started as a small file browser and grew into a self-hosted file platform. What it does, what it leaves out, and why it is written in Rust."
 publishedAt: 2026-12-24
 tags: ["asterdrive"]
-cover: ./cover.png
+cover: ../../../../assets/posts/why-asterdrive/cover.png
 ---
 
 AsterDrive's first alpha was really just a file browser.
@@ -33,7 +33,7 @@ None of this shows up directly on the interface, but it decides whether I dare a
 
 <figure>
 
-![AsterDrive v0.5.1 user workspace](./workspace.webp)
+![AsterDrive v0.5.1 user workspace](../../../../assets/posts/why-asterdrive/workspace.webp)
 
 <figcaption>AsterDrive v0.5.1 user workspace</figcaption>
 </figure>
@@ -56,7 +56,7 @@ For the person using it, though, the action is still dragging a file into a work
 
 <figure>
 
-![Files can go all kinds of places. AsterDrive v0.5.1 admin storage policies page](./storage-policies.webp)
+![Files can go all kinds of places. AsterDrive v0.5.1 admin storage policies page](../../../../assets/posts/why-asterdrive/storage-policies.webp)
 
 <figcaption>Files can go all kinds of places. AsterDrive v0.5.1 admin storage policies page</figcaption>
 </figure>
@@ -69,7 +69,7 @@ Right now it has personal and team workspaces, sharing, a recycle bin, version h
 
 <figure>
 
-![Opening a document in AsterDrive through WOPI with OnlyOffice](./wopi-onlyoffice.webp)
+![Opening a document in AsterDrive through WOPI with OnlyOffice](../../../../assets/posts/why-asterdrive/wopi-onlyoffice.webp)
 
 <figcaption>Opening a document in AsterDrive through WOPI with OnlyOffice</figcaption>
 </figure>
@@ -88,7 +88,7 @@ That release line filled in the download center, moving files between personal a
 
 <figure>
 
-![AsterDrive v0.4.0 download center, rebuilt](./download-center.webp)
+![AsterDrive v0.4.0 download center, rebuilt](../../../../assets/posts/why-asterdrive/download-center.webp)
 
 <figcaption>AsterDrive v0.4.0 download center, rebuilt</figcaption>
 </figure>

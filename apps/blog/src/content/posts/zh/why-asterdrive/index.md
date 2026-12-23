@@ -4,7 +4,7 @@ title: "为什么是 AsterDrive"
 description: "AsterDrive 从一个小 file browser 一路长成自托管文件平台：它想做什么、不做什么，以及为什么用 Rust 写"
 publishedAt: 2026-12-24
 tags: ["asterdrive"]
-cover: ./cover.png
+cover: ../../../../assets/posts/why-asterdrive/cover.png
 ---
 
 AsterDrive 的第一个 alpha 版本，其实只是一个 file browser。
@@ -33,7 +33,7 @@ AsterDrive 的第一个 alpha 版本，其实只是一个 file browser。
 
 <figure>
 
-![AsterDrive v0.5.1 用户工作区界面](./workspace.webp)
+![AsterDrive v0.5.1 用户工作区界面](../../../../assets/posts/why-asterdrive/workspace.webp)
 
 <figcaption>AsterDrive v0.5.1 用户工作区界面</figcaption>
 </figure>
@@ -56,7 +56,7 @@ AsterDrive 的第一个 alpha 版本，其实只是一个 file browser。
 
 <figure>
 
-![文件可以前往各种各样的地方 AsterDrive v0.5.1 后台存储策略页面](./storage-policies.webp)
+![文件可以前往各种各样的地方 AsterDrive v0.5.1 后台存储策略页面](../../../../assets/posts/why-asterdrive/storage-policies.webp)
 
 <figcaption>文件可以前往各种各样的地方 AsterDrive v0.5.1 后台存储策略页面</figcaption>
 </figure>
@@ -69,7 +69,7 @@ AsterDrive 的第一个 alpha 版本，其实只是一个 file browser。
 
 <figure>
 
-![AsterDrive 通过 WOPI 配合 OnlyOffice 打开文档](./wopi-onlyoffice.webp)
+![AsterDrive 通过 WOPI 配合 OnlyOffice 打开文档](../../../../assets/posts/why-asterdrive/wopi-onlyoffice.webp)
 
 <figcaption>AsterDrive 通过 WOPI 配合 OnlyOffice 打开文档</figcaption>
 </figure>
@@ -88,7 +88,7 @@ AsterDrive 的第一个 alpha 版本，其实只是一个 file browser。
 
 <figure>
 
-![AsterDrive v0.4.0 下载中心重构](./download-center.webp)
+![AsterDrive v0.4.0 下载中心重构](../../../../assets/posts/why-asterdrive/download-center.webp)
 
 <figcaption>AsterDrive v0.4.0 下载中心重构</figcaption>
 </figure>
