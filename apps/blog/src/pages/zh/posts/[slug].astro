@@ -1,0 +1,25 @@
+---
+import PostPage from "@/components/PostPage.astro";
+import {
+	findTranslation,
+	getPostsByLang,
+	type ResolvedPost,
+} from "@/lib/posts";
+
+export async function getStaticPaths() {
+	const posts = await getPostsByLang("zh");
+	return Promise.all(
+		posts.map(async (post) => ({
+			params: { slug: post.slug },
+			props: { post, translation: await findTranslation(post) },
+		})),
+	);
+}
+
+const { post, translation } = Astro.props as {
+	post: ResolvedPost;
+	translation: ResolvedPost | null;
+};
+---
+
+<PostPage post={post} translation={translation} />

@@ -1,0 +1,73 @@
+---
+import PageShell from "@/components/PageShell.astro";
+import PostListItem from "@/components/PostListItem.astro";
+import { type TagSlug, tagLabel } from "@/i18n/tags";
+import { type Lang, SITE_URL, t, tagPath, tagsIndexPath } from "@/i18n/ui";
+import { getTagCounts, type ResolvedPost } from "@/lib/posts";
+
+interface Props {
+	lang: Lang;
+	tag: TagSlug;
+	posts: ResolvedPost[];
+}
+
+const { lang, tag, posts } = Astro.props;
+const m = t(lang);
+const label = tagLabel(tag, lang);
+const description = m.tags.tag.description.replace("{tag}", label);
+
+// 另一语言存在同标签页才配对；否则语言切换回另一语言的标签总览
+const otherLang: Lang = lang === "en" ? "zh" : "en";
+const otherCounts = await getTagCounts(otherLang);
+const hasOtherTag = otherCounts.some((entry) => entry.slug === tag);
+const otherHref = hasOtherTag
+	? tagPath(otherLang, tag)
+	: tagsIndexPath(otherLang);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "CollectionPage",
+	name: `${label} — ${m.meta.title}`,
+	description,
+	url: new URL(tagPath(lang, tag), SITE_URL).href,
+	inLanguage: lang === "zh" ? "zh-CN" : "en",
+};
+---
+
+<PageShell
+	lang={lang}
+	section="tags"
+	title={`${label} — ${m.meta.title}`}
+	description={description}
+	altLangHref={otherHref}
+	counterpartHref={hasOtherTag ? otherHref : undefined}
+	jsonLd={jsonLd}
+>
+	<section class="mx-auto max-w-6xl px-6 pt-20 pb-10 lg:pt-28">
+		<header class="max-w-3xl">
+			<p class="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+				{m.tags.kicker}
+			</p>
+			<h1
+				class="mt-4 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance"
+			>
+				{label}
+			</h1>
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+				{posts.length} {m.tags.countUnit}
+			</p>
+			<a
+				href={tagsIndexPath(lang)}
+				class="mt-6 inline-flex text-sm text-muted-foreground transition-colors hover:text-foreground"
+			>
+				← {m.tags.tag.back}
+			</a>
+		</header>
+	</section>
+
+	<section class="mx-auto max-w-6xl px-6 pb-24 lg:pb-32">
+		<ol class="max-w-3xl divide-y divide-border border-t border-border">
+			{posts.map((post) => <PostListItem post={post} displayLang={lang} />)}
+		</ol>
+	</section>
+</PageShell>

@@ -1,0 +1,129 @@
+---
+import "@/styles/global.css";
+import { defaultLang, type Lang, rssPath, t } from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+	title: string;
+	description: string;
+	/** 当前页面的另一语言对应页（列表页或有译文的文章）；缺失时不输出 hreflang 也不自动跳转 */
+	counterpartHref?: string | undefined;
+	ogType?: "website" | "article" | undefined;
+	/** 分享图；文章有头图时传入，缺省用组织默认 og.png */
+	ogImage?: string | undefined;
+	jsonLd?: Record<string, unknown> | undefined;
+}
+
+const {
+	lang,
+	title,
+	description,
+	counterpartHref,
+	ogType = "website",
+	ogImage: ogImageOverride,
+	jsonLd,
+} = Astro.props;
+const m = t(lang);
+const canonicalPath = Astro.url.pathname;
+const site = Astro.site ?? new URL("https://blog.astercosm.com");
+const canonical = new URL(canonicalPath, site);
+
+// 另一语言的 hreflang 只在对应页存在时输出
+const enPath = lang === "en" ? canonicalPath : counterpartHref;
+const zhPath = lang === "zh" ? canonicalPath : counterpartHref;
+const enUrl = enPath ? new URL(enPath, site) : undefined;
+const zhUrl = zhPath ? new URL(zhPath, site) : undefined;
+const ogImage = new URL(ogImageOverride ?? "/og.png", site);
+
+// 中文浏览器 / 记住 zh 选择的访问者自动进入 zh 页：仅默认语言页且存在对应 zh 页时启用
+const redirectTarget =
+	lang === defaultLang && counterpartHref ? counterpartHref : undefined;
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<link rel="canonical" href={canonical} />
+		{enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+		{zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
+		{enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={`${m.meta.title} RSS`}
+			href={rssPath(lang)}
+		/>
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9fb" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1815" />
+
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content="AsterCosmos Blog" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:locale" content={lang === "zh" ? "zh_CN" : "en_US"} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		{jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+
+		{/* 主题：localStorage 手动覆盖 > 跟随系统；无覆盖时监听系统变化。inline 防 FOUC */}
+		<script is:inline>
+			(() => {
+				document.documentElement.classList.add("js");
+				const stored = localStorage.getItem("theme");
+				const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.classList.toggle(
+					"dark",
+					stored ? stored === "dark" : systemDark,
+				);
+			})();
+		</script>
+		{
+			/* 语言自动切换：仅默认语言页且存在对应 zh 页时启用；显式手动选择（写 localStorage）
+			   优先，未选择过时按浏览器语言跳一次，不写记录 */
+		}
+		{
+			redirectTarget && (
+				<script is:inline define:vars={{ target: redirectTarget }}>
+					(() => {
+						const pref = localStorage.getItem("lang");
+						if (pref === "zh") {
+							location.replace(target);
+							return;
+						}
+						if (!pref && navigator.language.toLowerCase().startsWith("zh")) {
+							location.replace(target);
+						}
+					})();
+				</script>
+			)
+		}
+	</head>
+	<body class="flex min-h-screen flex-col">
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface-3 focus:px-4 focus:py-2 focus:text-sm"
+		>
+			{m.a11y.skipToContent}
+		</a>
+		<slot />
+		{/* 导航语言切换：手动选择写 localStorage，和自动跳转口径共用 */}
+		<script is:inline>
+			(() => {
+				const toggle = document.getElementById("lang-toggle");
+				toggle?.addEventListener("click", () => {
+					const target = toggle.dataset.targetLang;
+					if (target) localStorage.setItem("lang", target);
+				});
+			})();
+		</script>
+	</body>
+</html>

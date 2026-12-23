@@ -1,5 +1,6 @@
 /**
- * AsterCosmos 设计 tokens —— D9 骨架 + ESAP 三色 accent。
+ * AsterCosmos 组织站点设计 tokens —— D9 骨架 + ESAP 三色 accent。
+ * 使用方：apps/www（组织门面）、apps/blog（博客）。
  *
  * 骨架事实源：AsterDrive frontend-panel/src/index.css（D9 无框化设计体系），
  * 经 AsterDriveLanding packages/tokens/base.css 裁剪同步；surface-1/2/3 为
