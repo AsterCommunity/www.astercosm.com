@@ -9,6 +9,8 @@ interface Props {
 	/** 当前页面的另一语言对应页（列表页或有译文的文章）；缺失时不输出 hreflang 也不自动跳转 */
 	counterpartHref?: string | undefined;
 	ogType?: "website" | "article" | undefined;
+	/** 分享图；文章有头图时传入，缺省用组织默认 og.png */
+	ogImage?: string | undefined;
 	jsonLd?: Record<string, unknown> | undefined;
 }
 
@@ -18,6 +20,7 @@ const {
 	description,
 	counterpartHref,
 	ogType = "website",
+	ogImage: ogImageOverride,
 	jsonLd,
 } = Astro.props;
 const m = t(lang);
@@ -30,7 +33,7 @@ const enPath = lang === "en" ? canonicalPath : counterpartHref;
 const zhPath = lang === "zh" ? canonicalPath : counterpartHref;
 const enUrl = enPath ? new URL(enPath, site) : undefined;
 const zhUrl = zhPath ? new URL(zhPath, site) : undefined;
-const ogImage = new URL("/og.png", site);
+const ogImage = new URL(ogImageOverride ?? "/og.png", site);
 
 // 中文浏览器 / 记住 zh 选择的访问者自动进入 zh 页：仅默认语言页且存在对应 zh 页时启用
 const redirectTarget =

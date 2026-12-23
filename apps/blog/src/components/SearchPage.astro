@@ -126,28 +126,45 @@ const otherHref = searchPath(otherLang);
 
 	<template id="search-result-template">
 		<li class="group py-8">
-			<article>
-				<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
-					<time data-field="date"></time>
-					<span
-						data-field="badge"
-						hidden
-						class="rounded-full border border-border px-2 py-0.5 text-[11px]"
+			<article class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+				<div class="min-w-0">
+					<div class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+						<time data-field="date"></time>
+						<span
+							data-field="badge"
+							hidden
+							class="rounded-full border border-border px-2 py-0.5 text-[11px]"
+						>
+						</span>
+					</div>
+					<h2 class="mt-2 text-2xl font-semibold tracking-tight text-balance">
+						<a
+							data-field="link"
+							class="transition-colors group-hover:text-primary"
+						>
+						</a>
+					</h2>
+					<p
+						data-field="description"
+						class="mt-2 max-w-2xl leading-relaxed text-muted-foreground"
 					>
-					</span>
+					</p>
 				</div>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-balance">
-					<a
-						data-field="link"
-						class="transition-colors group-hover:text-primary"
-					>
-					</a>
-				</h2>
-				<p
-					data-field="description"
-					class="mt-2 max-w-2xl leading-relaxed text-muted-foreground"
+				<a
+					data-field="cover-link"
+					hidden
+					tabindex="-1"
+					aria-hidden="true"
+					class="shrink-0 overflow-hidden rounded-xl border border-border sm:w-44"
 				>
-				</p>
+					<img
+						data-field="cover"
+						alt=""
+						loading="lazy"
+						decoding="async"
+						class="aspect-video w-full object-cover"
+					/>
+				</a>
 			</article>
 		</li>
 	</template>
@@ -174,35 +191,43 @@ const otherHref = searchPath(otherLang);
 				return;
 			}
 
+			// 防抖延迟对齐 AsterDrive useDebouncedValue 默认值
+			const DEBOUNCE_MS = 350;
 			const langAttrOf = (value) => (value === "zh" ? "zh-CN" : "en");
+
 			let records = null;
-			let loadPromise = null;
+			let activeController = null;
 			let seq = 0;
 			let timer = 0;
+			let composing = false;
 
-			const loadIndex = () => {
-				if (records) return Promise.resolve(records);
-				if (!loadPromise) {
-					loadPromise = fetch(indexUrl)
-						.then((response) => {
-							if (!response.ok) throw new Error(String(response.status));
-							return response.json();
-						})
-						.then((data) => {
-							records = Array.isArray(data) ? data : [];
-							return records;
-						})
-						.catch(() => {
-							loadPromise = null;
-							throw new Error("search-index-unavailable");
-						});
+			const abortActive = () => {
+				if (activeController) {
+					activeController.abort();
+					activeController = null;
 				}
-				return loadPromise;
 			};
 
 			const clearResults = () => {
 				list.replaceChildren();
 				list.hidden = true;
+			};
+
+			const clearNow = () => {
+				clearTimeout(timer);
+				seq += 1;
+				abortActive();
+				clearResults();
+				hint.hidden = false;
+				status.textContent = "";
+			};
+
+			const fetchIndex = async (signal) => {
+				const response = await fetch(indexUrl, { signal });
+				if (!response.ok) throw new Error(String(response.status));
+				const data = await response.json();
+				records = Array.isArray(data) ? data : [];
+				return records;
 			};
 
 			const renderResults = (query, matches) => {
@@ -226,6 +251,13 @@ const otherHref = searchPath(otherLang);
 					const description = node.querySelector('[data-field="description"]');
 					description.lang = langAttr;
 					description.textContent = record.description;
+					if (record.cover) {
+						const coverLink = node.querySelector('[data-field="cover-link"]');
+						coverLink.hidden = false;
+						coverLink.setAttribute("href", record.href);
+						const cover = node.querySelector('[data-field="cover"]');
+						cover.setAttribute("src", record.cover);
+					}
 					fragment.append(node);
 				}
 				// 每次搜索整体替换结果；追加会随连续输入累积重复条目
@@ -238,7 +270,10 @@ const otherHref = searchPath(otherLang);
 			};
 
 			const run = async () => {
+				clearTimeout(timer);
 				const currentSeq = ++seq;
+				// 新查询到达时取消上一次仍在进行中的索引请求
+				abortActive();
 				const query = input.value.trim();
 				if (!query) {
 					clearResults();
@@ -247,16 +282,19 @@ const otherHref = searchPath(otherLang);
 					return;
 				}
 				hint.hidden = true;
+				const controller = new AbortController();
+				activeController = controller;
 				let index;
 				try {
-					index = await loadIndex();
+					index = records ?? (await fetchIndex(controller.signal));
 				} catch {
-					if (currentSeq !== seq) return;
+					if (controller.signal.aborted || currentSeq !== seq) return;
 					clearResults();
 					status.textContent = errorText;
 					return;
 				}
-				if (currentSeq !== seq) return;
+				if (controller.signal.aborted || currentSeq !== seq) return;
+				activeController = null;
 
 				const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 				const scored = [];
@@ -285,19 +323,34 @@ const otherHref = searchPath(otherLang);
 				renderResults(query, scored.map((entry) => entry.record));
 			};
 
-			form.addEventListener("submit", (event) => event.preventDefault());
-			input.addEventListener(
-				"focus",
-				() => {
-					loadIndex().catch(() => {});
-				},
-				{ once: true },
-			);
-			input.addEventListener("input", () => {
+			const schedule = () => {
 				clearTimeout(timer);
+				if (!input.value.trim()) {
+					clearNow();
+					return;
+				}
 				timer = window.setTimeout(() => {
 					void run();
-				}, 80);
+				}, DEBOUNCE_MS);
+			};
+
+			form.addEventListener("submit", (event) => {
+				event.preventDefault();
+				if (input.value.trim()) {
+					void run();
+				} else {
+					clearNow();
+				}
+			});
+			input.addEventListener("compositionstart", () => {
+				composing = true;
+			});
+			input.addEventListener("compositionend", () => {
+				composing = false;
+				schedule();
+			});
+			input.addEventListener("input", () => {
+				if (!composing) schedule();
 			});
 
 			const initial = new URLSearchParams(window.location.search).get("q");

@@ -12,6 +12,7 @@ interface Props {
 	section?: BlogSection | undefined;
 	counterpartHref?: string | undefined;
 	ogType?: "website" | "article" | undefined;
+	ogImage?: string | undefined;
 	jsonLd?: Record<string, unknown> | undefined;
 }
 
@@ -23,6 +24,7 @@ const {
 	section = "posts",
 	counterpartHref,
 	ogType,
+	ogImage,
 	jsonLd,
 } = Astro.props;
 ---
@@ -33,6 +35,7 @@ const {
 	description={description}
 	counterpartHref={counterpartHref}
 	ogType={ogType}
+	ogImage={ogImage}
 	jsonLd={jsonLd}
 >
 	<Nav lang={lang} altLangHref={altLangHref} section={section} />

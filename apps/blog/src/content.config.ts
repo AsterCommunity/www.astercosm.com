@@ -10,16 +10,19 @@ import { z } from "astro/zod";
  */
 const posts = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
-	schema: z.object({
-		title: z.string().trim().min(1),
-		description: z.string().trim().min(1),
-		publishedAt: z.coerce.date(),
-		updatedAt: z.coerce.date().optional(),
-		tags: z.array(z.string().trim().min(1)).default([]),
-		draft: z.boolean().default(false),
-		/** 跨语言配对键；省略时按同 slug 配对，见 src/lib/posts.ts */
-		translationKey: z.string().trim().min(1).optional(),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string().trim().min(1),
+			description: z.string().trim().min(1),
+			publishedAt: z.coerce.date(),
+			updatedAt: z.coerce.date().optional(),
+			tags: z.array(z.string().trim().min(1)).default([]),
+			/** 文章头图：相对文章文件的本地图片路径，如 `./cover.png` */
+			cover: image().optional(),
+			draft: z.boolean().default(false),
+			/** 跨语言配对键；省略时按同 slug 配对，见 src/lib/posts.ts */
+			translationKey: z.string().trim().min(1).optional(),
+		}),
 });
 
 export const collections = { posts };

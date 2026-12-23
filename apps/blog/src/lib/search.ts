@@ -8,6 +8,8 @@ export interface SearchRecord {
 	title: string;
 	description: string;
 	body: string;
+	/** 封面图 URL；无头图时为 null */
+	cover: string | null;
 	dateLabel: string;
 	publishedAt: string;
 }
@@ -33,6 +35,7 @@ export async function buildSearchIndex(lang: Lang): Promise<SearchRecord[]> {
 		title: post.data.title,
 		description: post.data.description,
 		body: plainText(post.body ?? ""),
+		cover: post.data.cover?.src ?? null,
 		dateLabel: formatDate(postLang, post.data.publishedAt),
 		publishedAt: post.data.publishedAt.toISOString(),
 	}));

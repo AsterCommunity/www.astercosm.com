@@ -14,6 +14,8 @@ const { post, translation } = Astro.props;
 const lang = post.lang;
 const m = t(lang);
 const data = post.post.data;
+const cover = data.cover;
+const coverUrl = cover ? new URL(cover.src, SITE_URL).href : undefined;
 const { Content } = await render(post.post);
 
 const otherLang = lang === "en" ? "zh" : "en";
@@ -31,6 +33,7 @@ const jsonLd = {
 	description: data.description,
 	datePublished: data.publishedAt.toISOString(),
 	...(data.updatedAt ? { dateModified: data.updatedAt.toISOString() } : {}),
+	...(coverUrl ? { image: coverUrl } : {}),
 	inLanguage: lang === "zh" ? "zh-CN" : "en",
 	url: new URL(canonical, SITE_URL).href,
 	publisher: {
@@ -52,6 +55,7 @@ const showUpdated =
 	altLangHref={altLangHref}
 	counterpartHref={counterpartHref}
 	ogType="article"
+	ogImage={coverUrl}
 	jsonLd={jsonLd}
 >
 	<article class="mx-auto max-w-3xl px-6 pt-20 pb-24 lg:pt-28">
@@ -93,6 +97,21 @@ const showUpdated =
 				)
 			}
 		</header>
+
+		{
+			cover && (
+				<figure class="mt-10">
+					<img
+						src={cover.src}
+						width={cover.width}
+						height={cover.height}
+						alt={data.title}
+						class="w-full rounded-2xl border border-border object-cover"
+						decoding="async"
+					/>
+				</figure>
+			)
+		}
 
 		<div class="prose mt-12 border-t border-border pt-10">
 			<Content />
