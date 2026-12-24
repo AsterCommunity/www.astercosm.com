@@ -10,7 +10,7 @@ export interface AuthorDefinition {
  */
 export const AUTHORS = {
 	"apts-1547": {
-		name: "AptS:1547",
+		name: "Yuhan Bian",
 		url: "https://github.com/AptS-1547",
 	},
 } as const satisfies Record<string, AuthorDefinition>;
