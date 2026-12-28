@@ -16,6 +16,7 @@ export const en = {
 		protocol: "Protocol",
 		status: "Status",
 		start: "Get started",
+		demo: "Demo",
 		github: "GitHub",
 	},
 	a11y: {
@@ -68,7 +69,7 @@ export const en = {
 			},
 			{
 				label:
-					"Site accounts — passkeys, external auth (GitHub, Google, QQ, OIDC), invitations, captcha",
+					"Site accounts — passkeys, external auth (GitHub, Google, Microsoft, QQ, OIDC), email-code login, invitations, image captcha",
 				state: "available",
 			},
 			{
@@ -98,7 +99,7 @@ export const en = {
 			},
 			{
 				label:
-					"Configurable Argon2 concurrency cap (merged, ships in the next release)",
+					"Configurable Argon2 concurrency cap (friendly to small-memory instances)",
 				state: "inDevelopment",
 			},
 		] as { label: string; state: "available" | "inDevelopment" }[],
@@ -106,7 +107,7 @@ export const en = {
 	},
 	start: {
 		title: "Grow your server a login.",
-		body: "One binary serves the skin site and the Yggdrasil API on the same port. Start from SQLite and local storage, move to PostgreSQL/MySQL and S3/MinIO when you need to.",
+		body: "One binary serves the skin site and the Yggdrasil API on the same port. Start from SQLite and local storage, move to PostgreSQL/MySQL and S3/MinIO when you need to, or go one-click with the Railway template.",
 		step1: "Run from source",
 		step2: "Or run the container",
 		step2Body:

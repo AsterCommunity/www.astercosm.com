@@ -13,6 +13,7 @@ export const zh: Messages = {
 		protocol: "协议",
 		status: "现状",
 		start: "开始使用",
+		demo: "在线 Demo",
 		github: "GitHub",
 	},
 	a11y: {
@@ -64,7 +65,7 @@ export const zh: Messages = {
 			},
 			{
 				label:
-					"站点账号——Passkey、外部登录（GitHub、Google、QQ、OIDC)、邀请、验证码",
+					"站点账号——Passkey、外部登录（GitHub、Google、Microsoft、QQ、OIDC）、邮箱验证码登录、邀请、图形验证码",
 				state: "available",
 			},
 			{
@@ -92,15 +93,15 @@ export const zh: Messages = {
 				state: "available",
 			},
 			{
-				label: "Argon2 并发上限可配置（已合并，随下个版本发布）",
-				state: "inDevelopment",
+				label: "Argon2 并发上限可配置（小内存实例友好）",
+				state: "available",
 			},
 		],
 		cta: "查看更新日志",
 	},
 	start: {
 		title: "给你的服务器种一棵登录树",
-		body: "一个二进制在同一端口上同时服务皮肤站与 Yggdrasil API。从 SQLite 与本地存储起步，需要时再迁到 PostgreSQL/MySQL 与 S3/MinIO",
+		body: "一个二进制在同一端口上同时服务皮肤站与 Yggdrasil API。从 SQLite 与本地存储起步，需要时再迁到 PostgreSQL/MySQL 与 S3/MinIO，或者用 Railway 模板一键托管",
 		step1: "从源码运行",
 		step2: "或者用容器",
 		step2Body: "仓库自带 docker-compose.yml;卷布局与反代配置见文档",
