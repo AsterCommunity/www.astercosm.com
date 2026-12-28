@@ -30,6 +30,7 @@ export const en = {
 		subtitle:
 			"AsterYggdrasil is a self-hosted Minecraft skin site and Yggdrasil/authlib-injector authentication server. Site accounts, player profiles, launcher login, join verification, skin and cape hosting, and a public texture library — one single Rust binary.",
 		primaryCta: "Get started",
+		demoCta: "Live Demo",
 		secondaryCta: "Star on GitHub",
 		note: "authlib-injector compatible · MIT OR Apache-2.0",
 	},
@@ -112,6 +113,10 @@ export const en = {
 		step2: "Or run the container",
 		step2Body:
 			"docker-compose.yml ships with the repo; the docs cover volumes and reverse proxying.",
+		stepRailway: "Or host it on Railway",
+		stepRailwayCta: "Deploy on Railway",
+		stepRailwayBody:
+			"The official template provisions PostgreSQL and a persistent volume; after deploy, work through the pre-launch checklist in the docs",
 		step3: "Point your launcher at it",
 		step3Body:
 			"Add a server by URL in any authlib-injector launcher — PCL, HMCL, and friends all speak it. The API root is:",

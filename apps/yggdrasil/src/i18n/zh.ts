@@ -27,6 +27,7 @@ export const zh: Messages = {
 		subtitle:
 			"AsterYggdrasil 是自托管的 Minecraft 皮肤站与 Yggdrasil/authlib-injector 认证服务器。站点账号、玩家档案、启动器登录、进服校验、皮肤与披风托管，以及公共材质库——一个 Rust 单二进制",
 		primaryCta: "快速开始",
+		demoCta: "在线 Demo",
 		secondaryCta: "GitHub 加星",
 		note: "兼容 authlib-injector · MIT OR Apache-2.0",
 	},
@@ -105,6 +106,10 @@ export const zh: Messages = {
 		step1: "从源码运行",
 		step2: "或者用容器",
 		step2Body: "仓库自带 docker-compose.yml;卷布局与反代配置见文档",
+		stepRailway: "或者用 Railway 一键托管",
+		stepRailwayCta: "用 Railway 一键托管",
+		stepRailwayBody:
+			"官方模板预配 PostgreSQL 与持久卷，部署完成后回到文档站过一遍上线前检查",
 		step3: "把启动器指向它",
 		step3Body:
 			"任何 authlib-injector 启动器（PCL、HMCL 等）都能按 URL 添加服务器。API 根地址是：",
