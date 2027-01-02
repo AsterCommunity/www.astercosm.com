@@ -6,6 +6,7 @@ import type { Lang } from "@/i18n/ui";
  */
 export const TAGS = {
 	asterdrive: { en: "AsterDrive", zh: "AsterDrive" },
+	architecture: { en: "Architecture", zh: "架构" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type TagSlug = keyof typeof TAGS;
